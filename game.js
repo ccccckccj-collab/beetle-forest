@@ -475,7 +475,7 @@ function uiDex() {
   ${D.dry && dx.st.length == 1 ? `<label class="sm" for="wet" style="display:block;margin-top:10px">空氣濕度：越高鞘翅越黑</label><input id="wet" type="range" min="0" max="100" value="${dx.wet * 100}">` : ''}
   <div class="sk"><b>${D.sk.n}</b><span>用${HANDS[D.sk.h]}發動。${D.sk.txt}。</span></div><p style="margin:0">${itS(D.fact)}</p>${CONS[dx.sp] ? `<p class="sm" style="margin:8px 0 0">保育名單：${CONS[dx.sp]}。野外遇到的機率是一般的 1/10，野生個體售價再乘 ${CONS_X}。</p>` : ''}
   <dl><dt>等級</dt><dd>${rkB(dx.sp)}</dd><dt>產地</dt><dd>${D.from}</dd><dt>雄蟲體長</dt><dd>${D.m.join('–')} mm</dd><dt>雌蟲體長</dt><dd>${D.f.join('–')} mm</dd><dt>成蟲季</dt><dd>${D.mon ? D.mon[0] + '–' + D.mon[D.mon.length - 1] + ' 月' : '遊戲中全年'}</dd><dt>採集時段</dt><dd>${D.day ? '只在白天' : '白天、夜晚皆可'}</dd><dt>生活史</dt><dd>${D.d.map((n, i) => `${{ egg: '卵', L1: '一齡', L2: '二齡', L3: '三齡', pre: '前蛹', pupa: '蛹', dorm: '蟄伏', adult: '成蟲' }[STAGES[i]]} ${n} 天`).join('、')}</dd><dt>我的紀錄</dt><dd>${d ? `遇過 ${d.n} 次${d.max ? `，最大 ${d.max.toFixed(1)} mm` : ''}` : '還沒遇過'}</dd></dl>
-  <p class="sm">${itS(`等級依戰鬥力、稀有性與顏值評定。有資料依據：${D.src}。其餘天數是遊戲估計值。建模參考：${D.ref}。`)}</p>
+  <p class="sm">${itS(`等級依戰鬥力、稀有性與顏值評定。有資料依據：${D.src}。其餘天數是遊戲估計值。建模參考：${D.ref}。`)}${BKW.includes(dx.sp) ? I18N.tr('雄蟲最大體長依 BE-KUWA 紀錄。') : ''}</p>
   `;
   $('sheet').querySelector('.hs').scrollLeft = hs; if ($('wet')) $('wet').oninput = e => { dx.wet = e.target.value / 100; };
 }

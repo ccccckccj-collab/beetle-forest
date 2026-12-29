@@ -793,4 +793,5 @@ CITES 附錄二|CITES Appendix II|CITES附属書II
 幼蟲是每一齡最後的體重。「—」是帶回飼育前的階段，沒有紀錄。|Larval figures are the final weight of each instar. A dash means that stage came before you had it.|幼虫は各齢の最後の体重です。「—」は飼育を始める前の段階で、記録がありません。
 這一隻沒有幼蟲時期的體重紀錄。|There is no larval weight record for this one.|この個体には幼虫期の体重の記録がありません。
 {0}，體重 {1}。|{0}, {1}.|{0}、体重{1}。
+雄蟲最大體長依 BE-KUWA 紀錄。| Maximum male length follows the BE-KUWA records.|オスの最大体長はBE-KUWAのレコードによります。
 `);

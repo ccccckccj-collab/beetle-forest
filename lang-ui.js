@@ -107,7 +107,7 @@ Bull 血統|Bull line|ブル血統
 鞘翅是青藍色的！這種個體非常少見。|Its wing cases are blue! Very few look like this.|上翅が青い！とても珍しい個体です。
 {0}，體長 {1} mm{2}。|{0}, {1} mm{2}.|{0}、体長{1} mm{2}。
 ，個人紀錄|, a personal best|、自己記録
-{0}，性別要等長大才看得出來。|{0}. Its sex shows only when it is older.|{0}。性別は成長しないとわかりません。
+{0}，性別要到二齡才看得出來。|{0}. Its sex shows from the second instar.|{0}。性別は2齢になるとわかります。
 採集箱或飼育架已滿，這次只能記錄後放走。|Your box or shelf is full, so you can only record it and let it go.|採集箱か飼育棚がいっぱいです。今回は記録して逃がします。
 記錄後放走|Record and release|記録して逃がす
 帶回飼育|Take it home|持ち帰る
@@ -125,12 +125,12 @@ Bull 血統|Bull line|ブル血統
 {0}（{1}）沒有撐過來。檢查溫度、濕度與食物，下次會更好。|{0} ({1}) did not make it. Check temperature, humidity and food for next time.|{0}（{1}）は生き残れませんでした。温度・湿度・エサを見直しましょう。
 {0} {1} mm 走完一生，已製成標本，收進標本櫃。|{0}, {1} mm, reached the end of its life and now rests in your case.|{0} {1} mmは一生を終え、標本になりました。
 {0}的卵孵化了，白色小幼蟲開始吃土。|A {0} egg hatched; the little white larva has started eating.|{0}の卵が孵化し、白い幼虫が土を食べはじめました。
-{0}蛻皮，進入二齡。|{0} moulted into its second instar.|{0}が脱皮して2齢になりました。
+{0}蛻皮，進入二齡，看得出是{1}。|{0} moulted into its second instar. Sex: {1}.|{0}が脱皮して2齢になりました。性別は{1}です。
 {0}蛻皮，進入三齡，食量大增。|{0} moulted into its third instar and eats far more.|{0}が脱皮して3齢になり、食べる量が増えました。
 {0}做好蛹室，身體變黃發皺，進入前蛹期。|{0} built its chamber, turned yellow and wrinkled, and is now a prepupa.|{0}が蛹室を作り、体が黄色くしわになって前蛹になりました。
-{0}化蛹了，{1}。|{0} pupated: {1}.|{0}が蛹になりました。{1}。
-看得出角或大顎的雛形，是雄蟲|horns or mandibles are showing, a male|角や大アゴの形が見える、オスです
-沒有長角，是雌蟲|no horns, a female|角がない、メスです
+{0}化蛹了，{1}，蛹重 {2}。|{0} pupated: {1}. Pupal weight {2}.|{0}が蛹になりました。{1}。蛹の体重は{2}。
+看得出角或大顎的雛形|horns or mandibles are taking shape|角や大アゴの形が見えます
+頭胸光滑，沒有長角|smooth, with no horns|頭も胸もなめらかで角はありません
 {0}羽化成功！{1} {2} mm，先讓牠在蛹室裡硬化。|{0} emerged! {1}, {2} mm. Let it harden in the chamber first.|{0}が羽化に成功！{1} {2} mm。蛹室で体が固まるのを待ちましょう。
 {0}結束蟄伏開始進食，可以對戰和配對了。|{0} has started feeding and is ready to battle and breed.|{0}が後食を始めました。対戦とペアリングができます。
 {0}的食物快吃完了。|{0} is almost out of food.|{0}のエサがなくなりそうです。
@@ -316,7 +316,6 @@ CITES 附錄二|CITES Appendix II|CITES附属書II
 換上新的一批了|New stock is in|新しい在庫になりました
 買下{0}？|Buy {0}?|{0}を買いますか？
 {0}，{1} 金幣。|{0}, {1} coins.|{0}、{1}コイン。
-二齡幼蟲，性別要等長大才看得出來|2nd-instar larva; its sex shows only later|2齢幼虫、性別は成長しないとわかりません
 買下|Buy|買う
 已放進飼育架|Placed on your shelf|飼育棚に入れました
 這次用|using|今回使う
@@ -789,4 +788,9 @@ CITES 附錄二|CITES Appendix II|CITES附属書II
 亞齊產的極太系統，大顎又短又厚，像一把鉗子。以大顎寬度為選育目標，百毫米級的個體大顎可以超過 15 mm 寬。只在商店和競標區出現。|A thick-jawed Aceh line with short, heavy mandibles like a pair of pliers, bred for jaw width: around 100 mm long, the mandibles can exceed 15 mm across. Only in the shop and auctions.|アチェ産の極太系統。大アゴは短く厚く、ペンチのよう。アゴ幅を目標に選別され、100 mm級では大アゴの幅が15 mmを超えることもある。ショップと競売にだけ出る。
 胸角和頭角都特別粗的血統，黑斑和一般個體一樣。只在商店和競標區出現。|A line with extra-thick thoracic and head horns; its spots are as usual. Only in the shop and auctions.|胸角も頭角も特に太い血統。黒斑は通常の個体と同じ。ショップと競売にだけ出る。
 大顎特別寬的血統，七十幾毫米的個體大顎可以超過 7 mm 寬，弧度也更圓。只在商店和競標區出現。|A line with extra-wide mandibles: at seventy-odd millimetres long they can exceed 7 mm across, with a rounder curve. Only in the shop and auctions.|大アゴが特に太い血統。70 mm台の個体でアゴ幅が7 mmを超えることもあり、曲がりも丸い。ショップと競売にだけ出る。
+蛹重|Pupal weight|蛹の体重
+成長體重|Growth weights|成長の記録（体重）
+幼蟲是每一齡最後的體重。「—」是帶回飼育前的階段，沒有紀錄。|Larval figures are the final weight of each instar. A dash means that stage came before you had it.|幼虫は各齢の最後の体重です。「—」は飼育を始める前の段階で、記録がありません。
+這一隻沒有幼蟲時期的體重紀錄。|There is no larval weight record for this one.|この個体には幼虫期の体重の記録がありません。
+{0}，體重 {1}。|{0}, {1}.|{0}、体重{1}。
 `);

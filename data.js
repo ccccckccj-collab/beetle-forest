@@ -232,17 +232,43 @@ const SP = {
   gcac: { zh: '銀背大王花金龜', sci: 'Goliathus cacicus', fam: '金龜', from: '西非：象牙海岸、迦納等', m: [50, 100], f: [48, 75], mon: 0, t: [23, 28], d: [14, 20, 30, 130, 16, 45, 60, 170], src: '雄蟲體長、分布', hand: [5, 1, 4], atk: 1.17, hp: 1.26,
     sk: { n: '銀翼轟炸', h: 0, a: 'bomber', mul: .95, hits: 3, txt: '展開銀白鞘翅盤旋，三次俯衝轟炸' }, fact: '橙褐色前胸配黑縱紋，鞘翅是珍珠銀白，肩膀各有一塊大黑斑。頭上的角又黑又寬，像一把短鏟。', ref: '古典圖版雄蟲俯視圖' },
   greg: { zh: '帝王大角花金龜', sci: 'Goliathus regius', fam: '金龜', from: '西非：象牙海岸、迦納、布吉納法索等', m: [50, 115], f: [56, 82], mon: 0, t: [23, 28], d: [14, 20, 30, 135, 16, 45, 60, 180], src: '體長、分布', hand: [5, 1, 4], atk: 1.2, hp: 1.32,
-    sk: { n: '帝王重錘', h: 0, a: 'hammer', mul: .92, hits: 3, txt: '跳起來用全身重量連砸三下，一下比一下重' }, fact: '大王花金龜屬裡體型最大的之一。白底黑紋，前胸有兩條很寬的黑帶，鞘翅外側大片全黑，中間像灑了一片雪。', ref: '古典圖版雄蟲俯視圖' }
+    sk: { n: '帝王重錘', h: 0, a: 'hammer', mul: .92, hits: 3, txt: '跳起來用全身重量連砸三下，一下比一下重' }, fact: '大王花金龜屬裡體型最大的之一。白底黑紋，前胸有兩條很寬的黑帶，鞘翅外側大片全黑，中間像灑了一片雪。', ref: '古典圖版雄蟲俯視圖' },
+  gter: { zh: '黑武士豎角兜蟲', sci: 'Golofa tersander', fam: '兜蟲', from: '墨西哥到哥斯大黎加', m: [25, 45], f: [25, 35], mon: 0, t: [21, 26], d: [18, 25, 40, 235, 45, 90, 30, 60], src: '雄蟲體長、分布、幼蟲期與蛹期、成蟲壽命', hand: [2, 6, 2], atk: 1.0, hp: 0.98,
+    sk: { n: '居合拔刀', h: 1, a: 'katana', mul: 2.3, eva: 1, txt: '收刀靜立，一瞬間穿過對手身後，刀光隨後才閃現；並躲開下一次攻擊' }, fact: '全身黑亮，前胸只剩一個小突起，頭角又細又長，往後彎成一把武士刀。蛹期特別長，前蛹加蛹要四、五個月。', ref: '活體側面照' },
+  loha: { zh: '厄瓜多巾兜蟲', sci: 'Lycomedes ohausi', fam: '兜蟲', from: '厄瓜多安地斯山區', m: [24, 34], f: [24, 28], mon: 0, t: [16, 22], d: [20, 28, 45, 220, 14, 30, 30, 90], src: '雄蟲體長、產地', hand: [4, 1, 5], atk: 0.97, hp: 1.04,
+    sk: { n: '黃巾翻捲', h: 2, a: 'turban', mul: 0.78, hits: 3, guard: 1, txt: '頂著金色頭巾像陀螺般旋轉，把對手捲進去甩三圈；下一次受傷減半' }, fact: '全身披著天鵝絨般的金色短毛。胸角又寬又厚，直直立起來像一頂頭巾，頭角末端分成兩叉。體型只有三公分左右。', ref: '活體斜側照' },
+  apla: { zh: '星肥角鍬形蟲', sci: 'Aegus platyodon', fam: '鍬形蟲', from: '印尼摩鹿加群島', m: [20, 57], f: [18, 26], mon: 0, t: [20, 26], d: [16, 22, 35, 170, 14, 28, 45, 300], src: '雄蟲體長、分布', hand: [2, 6, 2], atk: 1.0, hp: 1.06,
+    sk: { n: '八星連陣', h: 1, a: 'star', mul: 0.48, hits: 5, txt: '大顎上的星形齒亮起，在空中連出五顆星，最後一起砸下' }, fact: '大顎基部內側有一支突起，末端像星星一樣往外長出尖角，名字就是這樣來的。不是每隻雄蟲都長得出漂亮的星星。鞘翅刻著很深的縱溝。', ref: '雄蟲標本俯視照' },
+  trot: { zh: '台灣扇角金龜', sci: 'Trigonophorus rothschildi varians', fam: '金龜', from: '臺灣全島中低海拔山區', m: [25, 35], f: [25, 34], mon: [6, 7, 8, 9, 10, 11], t: [20, 27], d: [14, 22, 35, 150, 14, 30, 40, 90], src: '體長、分布、出現月份', hand: [2, 2, 6], atk: 0.97, hp: 0.97,
+    sk: { n: '四色扇舞', h: 2, a: 'fan', mul: 0.56, hits: 4, reveal: 1, txt: '揮動頭上的扇角，綠、紅、藍、紫四道扇風輪流掃過；並看穿對手下一手' }, fact: '頭楯前端伸出一片小扇子，雌雄都有。最常見的是綠色，也有紅、藍、藍紫等色型，帶著很強的金屬光澤。白天在樹液和腐果上活動。', ref: '綠、紅、藍綠色型標本俯視照' },
+  dmet: { zh: '條紋扁鍬形蟲', sci: 'Dorcus metacostatus', fam: '鍬形蟲', from: '日本奄美大島、德之島', m: [23, 76], f: [26, 47], mon: 0, t: [18, 25], d: [18, 25, 45, 230, 14, 28, 60, 500], src: '雌雄體長、分布、幼蟲期 8–12 個月、成蟲壽命', hand: [3, 6, 1], atk: 1.12, hp: 1.12,
+    sk: { n: '八紋絞鎖', h: 1, a: 'stripe', mul: 1.2, hits: 2, seal: 1, txt: '鞘翅八道條紋化成鎖鏈纏住對手，拉近後夾緊摔下；對手下回合不能出剪刀' }, fact: '扁鍬裡唯一鞘翅有縱條紋的種類，兩邊合起來八條。大型雄蟲的條紋會變淡，小型雄蟲和雌蟲反而比較明顯。', ref: '活體俯視照與斜側照' },
+  pdis: { zh: '奄美鋸鍬形蟲', sci: 'Prosopocoilus dissimilis dissimilis', fam: '鍬形蟲', from: '日本奄美大島與周邊小島', m: [26, 82], f: [28, 41], mon: [6, 7, 8, 9], t: [19, 26], d: [18, 25, 40, 230, 14, 30, 60, 90], src: '雌雄體長、分布、出現月份', hand: [2, 6, 2], atk: 1.14, hp: 1.02,
+    sk: { n: '黑潮鋸浪', h: 1, a: 'tide', mul: 0.86, hits: 3, txt: '踏著黑潮大浪俯衝三次，每一浪都用鋸齒大顎拖割過去' }, fact: '日本最大的鋸鍬，野外紀錄超過八公分。身體漆黑發亮，大顎越大越彎。頭楯末端分成兩個小尖，這是和日本鋸鍬的差別。', ref: '雄蟲標本俯視照' },
+  tsim: { zh: '心酸小兜蟲', sci: 'Trichogomphus simson', fam: '兜蟲', from: '馬來半島、蘇門答臘、婆羅洲', m: [35, 50], f: [32, 40], mon: 0, t: [20, 25], d: [18, 25, 40, 250, 14, 28, 30, 90], src: '雌雄體長、分布', hand: [5, 1, 4], atk: 1.1, hp: 1.16,
+    sk: { n: '六角崩山', h: 0, a: 'hexhorn', mul: 2.45, guard: 1, txt: '六支角同時頂住對手，把地面掀起來連人帶土翻倒；下一次受傷減半' }, fact: '前胸有一支往前彎的大背角，加上兩側的小角和頭角，合起來像有六支角，也叫六角兜蟲。前胸前半凹進去，表面滿是皺紋。中文名是從學名 simson 音譯來的。', ref: '活體側面照兩張' },
+  gcla: { zh: '大雨傘豎角兜蟲', sci: 'Golofa claviger', fam: '兜蟲', from: '南美北部：祕魯、玻利維亞、厄瓜多、巴西等', m: [39, 65], f: [35, 55], mon: 0, t: [20, 25], d: [18, 25, 40, 250, 16, 30, 30, 75], src: '雌雄體長、分布、幼蟲期、成蟲壽命', hand: [4, 1, 5], atk: 1.1, hp: 1.08,
+    sk: { n: '撐傘天降', h: 2, a: 'umbrella', mul: 2.4, eva: 1, txt: '撐開胸角當傘飄上天，再收傘直直插下來；並躲開下一次攻擊' }, fact: '胸角是整個屬裡最誇張的，末端往前張開像一把黑亮的雨傘，內側長滿金毛。身體是蜂蜜般的金黃色，前胸兩側各一個黑點。成蟲常在竹子上活動。', ref: '活體斜側照兩張' },
+  hfor: { zh: '佛氏叉角鍬形蟲', sci: 'Hexarthrius forsteri', fam: '鍬形蟲', from: '西藏墨脫、印度東北、緬甸', m: [51, 89], f: [28, 38], mon: 0, t: [17, 22], d: [20, 25, 40, 230, 12, 30, 45, 180], src: '雌雄體長、分布', hand: [2, 6, 2], atk: 1.16, hp: 1.02,
+    sk: { n: '赤刃斷魂', h: 1, a: 'crimson', mul: 0.92, hits: 3, txt: '紅光一閃左右各斬一刀，最後把對手挑到半空交叉剪下' }, fact: '全身暗紅發亮。大顎平直，前端一大一小的齒最醒目，後面還排著一列小齒。觸角鰓葉有六節，同屬多半是五節。', ref: '活體俯視照兩張' },
+  mocc: { zh: '平胸象兜蟲', sci: 'Megasoma occidentale', fam: '兜蟲', from: '墨西哥西北部海岸', m: [53, 125], f: [61, 73], mon: [10, 11, 12], t: [23, 28], d: [28, 45, 60, 480, 20, 35, 45, 120], src: '雌雄體長、分布、出現月份', hand: [7, 1, 2], atk: 1.18, hp: 1.32,
+    sk: { n: '平胸重砲', h: 0, a: 'cannon', mul: 1.35, hits: 2, guard: 1, txt: '兩支側角架住對手，直接用胸口像大砲一樣轟出去，再追上去補一撞；下一次受傷減半' }, fact: '和毛象大兜很像，但前胸兩側的角是平平往左右伸，毛象則是往前伸。身上的短毛顏色比較淡，頭角也比較直。', ref: '活體斜俯視照' },
+  gaeg: { zh: '愛琴海豎角兜蟲', sci: 'Golofa aegeon', fam: '兜蟲', from: '哥倫比亞、厄瓜多、祕魯', m: [50, 65], f: [30, 55], mon: 0, t: [18, 23], d: [18, 25, 40, 260, 16, 30, 30, 90], src: '雌雄體長、分布', hand: [3, 2, 5], atk: 1.17, hp: 1.08,
+    sk: { n: '神殿雙柱', h: 2, a: 'pillar', mul: 1.3, hits: 2, reveal: 1, txt: '兩支直立的角化成神殿石柱，把對手夾在中間抬高再推倒；並看穿對手下一手' }, fact: '頭角和胸角幾乎都筆直往上，頭角後緣有鋸齒，胸角前面長著金毛。前腳很長。中文名來自學名 aegeon，實際上住在南美，和愛琴海沒有關係。', ref: '活體側面照與俯視照' },
+  ceng: { zh: '恩加諾南洋大兜蟲', sci: 'Chalcosoma engganensis', fam: '兜蟲', from: '印尼恩加諾島', m: [35, 63], f: [32, 42], mon: 0, t: [20, 25], d: [22, 30, 45, 300, 18, 30, 30, 90], src: '雄蟲體長、分布', hand: [4, 4, 2], atk: 1.18, hp: 1.12,
+    sk: { n: '孤島黑曜', h: 0, a: 'obsidian', mul: 1.0, hits: 3, txt: '全身硬化成黑曜石，三支角連續三次撞擊，碎片四散' }, fact: '南洋大兜屬裡最小的一種，2004 年才發表，只住在蘇門答臘西南外海的恩加諾島。鞘翅亮得像黑曜石，胸角短，幾乎平行往前。', ref: '雄蟲標本俯視照與側面照' },
+  gpor: { zh: '波特瑞豎角兜蟲', sci: 'Golofa porteri', fam: '兜蟲', from: '哥倫比亞、委內瑞拉的高海拔山林', m: [50, 105], f: [30, 65], mon: 0, t: [17, 22], d: [20, 28, 45, 300, 18, 32, 35, 100], src: '雌雄體長、分布', hand: [2, 3, 5], atk: 1.27, hp: 1.14,
+    sk: { n: '長臂天鋸', h: 2, a: 'skysaw', mul: 0.98, hits: 3, seal: 2, txt: '長長的前腳扣住對手，頭角上的鋸齒由下往上連鋸三次，再高高拋出；對手下回合不能出布' }, fact: '豎角兜屬裡最大的種類。頭角後緣排滿鋸齒，胸角往前彎成一道弧線，雄蟲的前腳長得誇張。野外成蟲會在竹林裡吸食嫩竹的汁液。', ref: '活體側面照與俯視照' }
 };
 // 前 13 位是第一輪，接著 15 位是遠征賽，再 15 位是霸主賽，之後都是傳說賽（順序不可更動，舊存檔靠名次對應）
-const LADDER = ['drec', 'apfe', 'pinc', 'tdic', 'dtit', 'bbec', 'dtis', 'hpar', 'dgra', 'pgir', 'catl', 'mele', 'dhh', 'pfab', 'nmax', 'epan', 'aros', 'dgrn', 'acen', 'ofem', 'manu', 'obur', 'dsat', 'dtip', 'mact', 'dnep', 'cchi', 'dhl', 'ehar', 'esia', 'dhop', 'oimp', 'egra', 'mgya', 'olac', 'hrhi', 'oalc', 'cmoe', 'oint', 'dtiy', 'hman', 'mjan', 'mmar', 'dcur', 'cmet', 'rdid', 'dsch', 'pcon', 'dant', 'mreg', 'mtar', 'cela', 'rwes', 'dho', 'dhs', 'dhe', 'offe', 'ccbe', 'cckm', 'ccja', 'dhyl', 'cala', 'dmay', 'cgra', 'ocas', 'sfei', 'dmor', 'dtno', 'dhr', 'dtim', 'dhp', 'dhm', 'lfor', 'lmac', 'hbuq', 'lcer', 'lakb', 'dalc', 'dnro', 'ljud', 'dtty', 'drub', 'rneb', 'ddby', 'hmel', 'tvir', 'pwal', 'dnpl', 'mbab', 'rcre', 'pmul', 'phas', 'ogig', 'mugd', 'mpol', 'cjam', 'cfor', 'lher', 'ggol', 'mtyp', 'cres', 'xpub', 'xgid', 'noki', 'dcba', 'cmon', 'dhch', 'cimp', 'cjan', 'gcac', 'dbuc', 'dtmi', 'greg', 'dhb', 'dht'];
+const LADDER = ['drec', 'apfe', 'pinc', 'tdic', 'dtit', 'bbec', 'dtis', 'hpar', 'dgra', 'pgir', 'catl', 'mele', 'dhh', 'pfab', 'nmax', 'epan', 'aros', 'dgrn', 'acen', 'ofem', 'manu', 'obur', 'dsat', 'dtip', 'mact', 'dnep', 'cchi', 'dhl', 'ehar', 'esia', 'dhop', 'oimp', 'egra', 'mgya', 'olac', 'hrhi', 'oalc', 'cmoe', 'oint', 'dtiy', 'hman', 'mjan', 'mmar', 'dcur', 'cmet', 'rdid', 'dsch', 'pcon', 'dant', 'mreg', 'mtar', 'cela', 'rwes', 'dho', 'dhs', 'dhe', 'offe', 'ccbe', 'cckm', 'ccja', 'dhyl', 'cala', 'dmay', 'cgra', 'ocas', 'sfei', 'dmor', 'dtno', 'dhr', 'dtim', 'dhp', 'dhm', 'lfor', 'lmac', 'hbuq', 'lcer', 'lakb', 'dalc', 'dnro', 'ljud', 'dtty', 'drub', 'rneb', 'ddby', 'hmel', 'tvir', 'pwal', 'dnpl', 'mbab', 'rcre', 'pmul', 'phas', 'ogig', 'mugd', 'mpol', 'cjam', 'cfor', 'lher', 'ggol', 'mtyp', 'cres', 'xpub', 'xgid', 'noki', 'dcba', 'cmon', 'dhch', 'cimp', 'cjan', 'gcac', 'dbuc', 'dtmi', 'greg', 'dhb', 'dht', 'gter', 'loha', 'apla', 'trot', 'dmet', 'pdis', 'tsim', 'gcla', 'hfor', 'mocc', 'gaeg', 'ceng', 'gpor'];
 // 等級：依戰鬥力、稀有性與顏值，照玩家給的名單。mact 玩家後來指定 SSR；rneb 名單上沒有，先暫定 N
 const RANKS = ['SSR', 'SR', 'R', 'N'];
 Object.entries({
-  SSR: 'mact dsat mjan ccbe ccja dho dnep dhe dhl dhh mtar lcer mreg lakb ljud dtty oint dtiy dtim dtip hman pgir cjan gcac ggol greg',
-  SR: 'cjam cfor mpol mugd cres tvir mmar dhm dhp dhb dht cckm dnro mele cchi egra dhyl dmay dmor cmoe mtyp catl dhr dhs mbab pmul cala noki oimp dnpl cmon aros dcba dbuc hbuq hpar cgra cimp dgra olac rdid dsch dant ocas lher offe rwes ofem dtno cmet dalc dtmi hrhi oalc obur cela pcon',
-  R: 'ddby ogig esia dgrn epan ehar xgid tdic mgya acen manu nmax pfab dtis pwal pinc dhop phas sfei dhch lfor dcur lmac',
-  N: 'apfe dtit xpub bbec drec drub hmel rcre rneb'
+  SSR: 'mact dsat mjan ccbe ccja dho dnep dhe dhl dhh mtar lcer mreg lakb ljud dtty oint dtiy dtim dtip hman pgir cjan gcac ggol greg gpor',
+  SR: 'cjam cfor mpol mugd cres tvir mmar dhm dhp dhb dht cckm dnro mele cchi egra dhyl dmay dmor cmoe mtyp catl dhr dhs mbab pmul cala noki oimp dnpl cmon aros dcba dbuc hbuq hpar cgra cimp dgra olac rdid dsch dant ocas lher offe rwes ofem dtno cmet dalc dtmi hrhi oalc obur cela pcon mocc gaeg ceng',
+  R: 'ddby ogig esia dgrn epan ehar xgid tdic mgya acen manu nmax pfab dtis pwal pinc dhop phas sfei dhch lfor dcur lmac dmet pdis tsim gcla hfor',
+  N: 'apfe dtit xpub bbec drec drub hmel rcre rneb loha gter apla trot'
 }).forEach(([g, l]) => l.split(' ').forEach(k => { SP[k].rk = g; }));
 // 花金龜是日行性，只在白天出現
-'ddby mugd ggol mpol tvir gcac greg'.split(' ').forEach(k => { SP[k].day = 1; });
+'ddby mugd ggol mpol tvir gcac greg trot'.split(' ').forEach(k => { SP[k].day = 1; });

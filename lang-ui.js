@@ -923,6 +923,8 @@ Firebase 還沒啟用電子郵件登入|Email sign-in is not enabled in Firebase
 恢復 {0} 回合|Healing: {0}|回復 あと{0}
 免疫 {0} 回合|Immune: {0}|無効化 あと{0}
 恢復體力|Healing|体力回復
+鬥志至少 {0} 格|Spirit min {0}|闘志 最低{0}
+爆擊|Critical|クリティカル
 一擊決勝|One-hit finish|一撃決着
 對手陷進地面，爬不起來了|The rival is stuck in the ground and cannot get up|相手は地面にめり込んで動けない
 開戰！|Fight!|いざ勝負！

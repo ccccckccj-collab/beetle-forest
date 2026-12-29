@@ -797,6 +797,15 @@ CITES 附錄二|CITES Appendix II|CITES附属書II
 {0} {1} 回合內無法增加鬥志|{0} cannot gain spirit for {1} turns|{0}は{1}ターンの間、闘志が上がりません
 有一方的鬥志被鎖住了|One side's spirit is locked|片方の闘志は封じられている
 鬥志鎖住 {0} 回合|Spirit locked: {0}|闘志封じ あと{0}
+傷害減半 {0} 回合|Half damage: {0}|与ダメージ半減 あと{0}
+流血 {0} 回合|Bleeding: {0}|出血 あと{0}
+流血|Bleeding|出血
+必殺技 −25%|Special −25%|必殺技 −25%
+{0} {1} 回合內造成的傷害減半|{0} deals half damage for {1} turns|{0}の与えるダメージは{1}ターン半減
+{0}接下來 {1} 回合會持續扣血|{0} will bleed for {1} turns|{0}は{1}ターン体力が減り続けます
+{0}這場的必殺技傷害減少 25%|{0}: special damage −25% for this battle|{0}の必殺技ダメージはこの試合中25%減
+一擊決勝|One-hit finish|一撃決着
+對手陷進地面，爬不起來了|The rival is stuck in the ground and cannot get up|相手は地面にめり込んで動けない
 開戰！|Fight!|いざ勝負！
 點一下跳過|Tap to skip|タップでスキップ
 `);

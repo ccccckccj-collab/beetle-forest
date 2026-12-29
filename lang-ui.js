@@ -806,6 +806,12 @@ Firebase 還沒啟用電子郵件登入|Email sign-in is not enabled in Firebase
 {0} {1} 回合內造成的傷害減半|{0} deals half damage for {1} turns|{0}の与えるダメージは{1}ターン半減
 {0}接下來 {1} 回合會持續扣血|{0} will bleed for {1} turns|{0}は{1}ターン体力が減り続けます
 {0}這場的必殺技傷害減少 25%|{0}: special damage −25% for this battle|{0}の必殺技ダメージはこの試合中25%減
+對馬島照葉林|Evergreen forest, Tsushima|対馬の照葉樹林
+日本與朝鮮半島之間，龍良山的常綠老林|Old evergreen forest on Mt. Tatera, between Japan and Korea|日本と朝鮮半島の間、龍良山の常緑の原生林
+柬埔寨博哥山|Mt. Bokor, Cambodia|カンボジア・ボコー山
+西南部靠海的高原，雲霧終年不散|A coastal plateau in the southwest, misty all year|南西部の海に近い高原、一年中霧が晴れない
+坦尚尼亞疏林|Open woodland, Tanzania|タンザニアの疎林
+塔蘭吉雷一帶，雨季時花金龜聚在樹上吸汁|Around Tarangire; flower beetles gather on the trees to drink sap in the rains|タランギーレ周辺、雨季にはハナムグリが木に集まり樹液を吸う
 一擊決勝|One-hit finish|一撃決着
 對手陷進地面，爬不起來了|The rival is stuck in the ground and cannot get up|相手は地面にめり込んで動けない
 開戰！|Fight!|いざ勝負！

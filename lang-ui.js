@@ -595,6 +595,8 @@ CITES 附錄二|CITES Appendix II|CITES附属書II
 登入已過期，請重新登入|Your session has expired. Please log in again|ログインの期限が切れました。もう一度ログインしてください
 這個帳號已停用|This account has been disabled|このアカウントは停止されています
 請先登出再登入一次，才能刪除帳號|Log out and in again before deleting the account|削除するには、一度ログアウトしてからログインし直してください
+資料庫拒絕存取，請確認 Firebase 規則已經發布|The database refused access. Check that the Firebase rules are published|データベースに拒否されました。Firebase のルールが公開済みか確認してください
+Firebase 還沒啟用電子郵件登入|Email sign-in is not enabled in Firebase yet|Firebase でメールログインがまだ有効になっていません
 線上服務暫時有問題，請晚點再試|Online services are having trouble. Try again later|オンラインサービスに問題があります。あとでもう一度お試しください
 甲蟲玩家|Beetle keeper|甲虫プレイヤー
 尋找對手中|Looking for an opponent|対戦相手を探しています

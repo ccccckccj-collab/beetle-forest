@@ -838,7 +838,7 @@ async function finishP(w, why = '') { // 1 贏、0 輸、.5 同時倒下、-1 �
 }
 
 // ═════ 設定與帳號 ═════
-const NERR = { NET: '連不上線，請檢查網路後再試', EMAIL_EXISTS: '這個信箱已經註冊過了，請直接登入', INVALID_LOGIN_CREDENTIALS: '信箱或密碼不對', EMAIL_NOT_FOUND: '信箱或密碼不對', INVALID_PASSWORD: '信箱或密碼不對', INVALID_EMAIL: '信箱格式不對', WEAK_PASSWORD: '密碼至少要 6 個字', MISSING_PASSWORD: '請輸入密碼', TOO_MANY_ATTEMPTS_TRY_LATER: '嘗試太多次，請晚點再試', OUT: '登入已過期，請重新登入', USER_DISABLED: '這個帳號已停用', CREDENTIAL_TOO_OLD_LOGIN_AGAIN: '請先登出再登入一次，才能刪除帳號' }, netMsg = e => NERR[e.code] || '線上服務暫時有問題，請晚點再試';
+const NERR = { DENY: '資料庫拒絕存取，請確認 Firebase 規則已經發布', OPERATION_NOT_ALLOWED: 'Firebase 還沒啟用電子郵件登入', CONFIGURATION_NOT_FOUND: 'Firebase 還沒啟用電子郵件登入', NET: '連不上線，請檢查網路後再試', EMAIL_EXISTS: '這個信箱已經註冊過了，請直接登入', INVALID_LOGIN_CREDENTIALS: '信箱或密碼不對', EMAIL_NOT_FOUND: '信箱或密碼不對', INVALID_PASSWORD: '信箱或密碼不對', INVALID_EMAIL: '信箱格式不對', WEAK_PASSWORD: '密碼至少要 6 個字', MISSING_PASSWORD: '請輸入密碼', TOO_MANY_ATTEMPTS_TRY_LATER: '嘗試太多次，請晚點再試', OUT: '登入已過期，請重新登入', USER_DISABLED: '這個帳號已停用', CREDENTIAL_TOO_OLD_LOGIN_AGAIN: '請先登出再登入一次，才能刪除帳號' }, netMsg = e => NERR[e.code] || '線上服務暫時有問題，請晚點再試';
 const saveIn = t => { const d = JSON.parse(t); if (!load(d)) throw 0; S.bugs[0] && (sel = S.bugs[0].i); I18N.set(S.lang); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
 async function cloudUp() { // 上傳前先看雲端有沒有被別台裝置更新過，有就停下來讓玩家選
   clearTimeout(clT); clT = 0; if (!Net.on || !Net.me()) return false; try { const t = await Net.saveT(); if (t && t !== Net.me().last) { if (!clBad) toast('雲端有另一台裝置的進度，請到設定選擇要用哪一份', 5000); clBad = 1; if (mode == 'set') uiSet(); return false; } await Net.push(JSON.stringify(S)); clBad = 0; clAt = Date.now(); if (mode == 'set') uiSet(); return true; } catch (e) { if (e.code == 'OUT') toast(netMsg(e)); return false; }

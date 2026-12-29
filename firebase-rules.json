@@ -42,8 +42,33 @@
         } } },
         "q": { "$s": {
           ".write": "auth != null && ($s === 'a' || $s === 'b') && root.child('rooms/' + $r + '/' + $s).val() === auth.uid",
-          ".validate": "newData.val() === 1"
+          ".validate": "newData.val() === 1 || newData.val() === 2"
         } },
+        "$x": { ".validate": false }
+      }
+    },
+    "clock": { "$u": { ".write": "auth != null && auth.uid === $u", ".validate": "newData.val() === now" } },
+    "auc": {
+      ".read": "auth != null",
+      ".indexOn": ["t"],
+      "$a": {
+        ".write": "auth != null && ((!data.exists() && newData.child('u').val() === auth.uid && newData.hasChildren(['u', 'n', 'b', 's', 'd', 't']) && !newData.child('top').exists() && !newData.child('got').exists() && !newData.child('paid').exists()) || (data.exists() && !newData.exists() && ((data.child('u').val() === auth.uid && !data.child('top').exists()) || (data.child('got').exists() && data.child('paid').exists()) || data.child('t').val() + 5184000000 < now)))",
+        "u": { ".validate": "newData.val() === auth.uid" },
+        "n": { ".validate": "newData.isString() && newData.val().length < 24" },
+        "b": { ".validate": "newData.isString() && newData.val().length < 900" },
+        "s": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000000" },
+        "d": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 7" },
+        "t": { ".validate": "newData.val() === now" },
+        "top": {
+          ".write": "auth != null && data.parent().child('u').exists() && data.parent().child('u').val() !== auth.uid && now < data.parent().child('t').val() + data.parent().child('d').val() * 86400000 && newData.hasChildren(['u', 'n', 'p', 't']) && newData.child('p').val() >= data.parent().child('s').val() && (!data.exists() || newData.child('p').val() > data.child('p').val())",
+          "u": { ".validate": "newData.val() === auth.uid" },
+          "n": { ".validate": "newData.isString() && newData.val().length < 24" },
+          "p": { ".validate": "newData.isNumber() && newData.val() <= 1000000000000" },
+          "t": { ".validate": "newData.val() === now" },
+          "$x": { ".validate": false }
+        },
+        "got": { ".write": "auth != null && !data.exists() && data.parent().child('top/u').val() === auth.uid && now >= data.parent().child('t').val() + data.parent().child('d').val() * 86400000", ".validate": "newData.val() === 1" },
+        "paid": { ".write": "auth != null && !data.exists() && data.parent().child('u').val() === auth.uid && data.parent().child('top').exists() && now >= data.parent().child('t').val() + data.parent().child('d').val() * 86400000", ".validate": "newData.val() === 1" },
         "$x": { ".validate": false }
       }
     }

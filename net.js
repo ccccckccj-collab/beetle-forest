@@ -13,7 +13,7 @@ const Net = (() => {
     try { const d = await http(`${cfg.tk}/token?key=${cfg.key}`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(A.rt)}` }); tok = d.id_token; exp = Date.now() + (+d.expires_in - 120) * 1000; A.rt = d.refresh_token; keep(); return tok; }
     catch (e) { if (['TOKEN_EXPIRED', 'USER_DISABLED', 'USER_NOT_FOUND', 'INVALID_REFRESH_TOKEN'].includes(e.code)) { A = null; keep(); throw err('OUT'); } throw e; }
   }
-  const db = async (m, p, v) => http(`${cfg.url}/${p}.json?auth=${await auth()}`, { method: m, ...(v === undefined ? {} : { body: JSON.stringify(v) }) });
+  const db = async (m, p, v, qs = '') => http(`${cfg.url}/${p}.json?auth=${await auth()}${qs}`, { method: m, ...(v === undefined ? {} : { body: JSON.stringify(v) }) });
   const N = {
     on: !!(cfg.key && cfg.url), wait, me: () => A, set(o) { if (A) { Object.assign(A, o); keep(); } },
     up: async (mail, password) => got(await idt('signUp', { email: mail, password, returnSecureToken: true }), mail),
@@ -25,6 +25,10 @@ const Net = (() => {
     saveT: () => db('GET', `saves/${A.uid}/t`), pull: () => db('GET', `saves/${A.uid}`),
     async push(d) { const t = Date.now(); await db('PUT', `saves/${A.uid}`, { t, d }); N.set({ last: t }); return t; },
     hash: async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(x => x.toString(16).padStart(2, '0')).join(''),
+    // 玩家競標：時間一律以伺服器為準。clock 寫入後會傳回伺服器時間，用來校正這台裝置的時鐘
+    off: 0, now: () => Date.now() + N.off, async clock() { const a = Date.now(), t = await db('PUT', `clock/${A.uid}`, { '.sv': 'timestamp' }); if (t > 0) N.off = t - (a + Date.now()) / 2; },
+    aucs: () => db('GET', 'auc', undefined, '&orderBy=%22t%22&limitToLast=150'), auc1: id => db('GET', `auc/${id}`),
+    aucPut: (id, o) => db('PUT', `auc/${id}`, { ...o, u: A.uid, t: { '.sv': 'timestamp' } }), aucBid: (id, name, p) => db('PUT', `auc/${id}/top`, { u: A.uid, n: name, p, t: { '.sv': 'timestamp' } }), aucMark: (id, k) => db('PUT', `auc/${id}/${k}`, 1), aucDel: id => db('DELETE', `auc/${id}`),
     // 配對：每個人都排進 queue；uid 較大的一方先把自己標成 x（不能再被別人選），再去認領 uid 較小的對手。規則保證 m 只能寫一次
     async match(pay, pw, live) {
       const u = A.uid, q = `queue/${u}`, enter = () => db('PUT', q, { t: { '.sv': 'timestamp' }, pw, p: pay }); await enter(); const t0 = Date.now(); let bad = 0;
@@ -49,12 +53,13 @@ const Net = (() => {
     async turn(R, n, h, live) {
       const o = R.s == 'a' ? 'b' : 'a', salt = [...crypto.getRandomValues(new Uint8Array(12))].map(x => x.toString(16).padStart(2, '0')).join(''), mine = `${h}:${salt}`;
       const put = async (p, v) => { for (let i = 0; ; i++) try { return await db('PUT', p, v); } catch (e) { if (e.code == 'DENY' && i && await db('GET', p).catch(() => 0) === v) return; if (i > 5) throw err('NET'); await wait(900); } };
-      const see = async (p, ms) => { const t = Date.now(); let ok = Date.now(); while (live()) { try { const x = await db('GET', `rooms/${R.r}`); ok = Date.now(); if (!x) throw err('LEFT'); if (x[p]?.[n]?.[o]) return x[p][n][o]; if (x.q?.[o]) throw err('LEFT'); } catch (e) { if (e.code == 'LEFT' || e.code == 'OUT') throw e; if (e.code == 'DENY') throw err('LEFT'); if (Date.now() - ok > 25000) throw err('NET'); } if (Date.now() - t > ms) throw err('LEFT'); await wait(800); } throw err('QUIT'); };
+      const see = async (p, ms) => { const t = Date.now(); let ok = Date.now(); while (live()) { try { const x = await db('GET', `rooms/${R.r}`); ok = Date.now(); if (!x) throw err('LEFT'); if (x[p]?.[n]?.[o]) return x[p][n][o]; if (x.q?.[o]) throw err(x.q[o] == 2 ? 'GAVE' : 'LEFT'); } catch (e) { if (e.code == 'LEFT' || e.code == 'GAVE' || e.code == 'OUT') throw e; if (e.code == 'DENY') throw err('LEFT'); if (Date.now() - ok > 25000) throw err('NET'); } if (Date.now() - t > ms) throw err('LEFT'); await wait(800); } throw err('QUIT'); };
       await put(`rooms/${R.r}/c/${n}/${R.s}`, await N.hash(mine)); const c = await see('c', 60000); await put(`rooms/${R.r}/v/${n}/${R.s}`, mine); const v = await see('v', 25000);
       if (typeof v != 'string' || !/^[0-2]:[0-9a-f]{24}$/.test(v) || await N.hash(v) !== c) throw err('CHEAT');
       const s = await N.hash(R.s == 'a' ? mine + v : v + mine); return { o: +v[0], seed: parseInt(s.slice(0, 8), 16) };
     },
-    async leave(R) { const o = R.s == 'a' ? 'b' : 'a'; try { const x = await db('GET', `rooms/${R.r}/q/${o}`); x ? await db('DELETE', `rooms/${R.r}`) : await db('PUT', `rooms/${R.r}/q/${R.s}`, 1); } catch (e) { } }
+    async leave(R, v = 1) { // v：1 離開，2 投降
+      const o = R.s == 'a' ? 'b' : 'a'; try { const x = await db('GET', `rooms/${R.r}/q/${o}`); if (x) await db('DELETE', `rooms/${R.r}`); else try { await db('PUT', `rooms/${R.r}/q/${R.s}`, v); } catch (e) { if (v != 1 && e.code == 'DENY') await db('PUT', `rooms/${R.r}/q/${R.s}`, 1); } } catch (e) { } }
   };
   return N;
 })();

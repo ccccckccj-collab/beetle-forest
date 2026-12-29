@@ -815,6 +815,103 @@ Firebase 還沒啟用電子郵件登入|Email sign-in is not enabled in Firebase
 西南部靠海的高原，雲霧終年不散|A coastal plateau in the southwest, misty all year|南西部の海に近い高原、一年中霧が晴れない
 坦尚尼亞疏林|Open woodland, Tanzania|タンザニアの疎林
 塔蘭吉雷一帶，雨季時花金龜聚在樹上吸汁|Around Tarangire; flower beetles gather on the trees to drink sap in the rains|タランギーレ周辺、雨季にはハナムグリが木に集まり樹液を吸う
+看標本|View|見る
+整理|Arrange|並べ替え
+販賣|Sell|売る
+再點一格放下。那一格有標本的話會互換位置，也可以先翻到別箱再放。|Tap a slot to place it. If that slot is taken, the two swap. You can turn to another box first.|置きたいマスをタップしてください。標本があれば入れ替わります。先に別の箱へ移ってもかまいません。
+拖曳標本到想放的格子，或先點一隻、再點要放的位置。|Drag a specimen to any slot, or tap one and then tap where it should go.|標本を好きなマスへドラッグするか、標本をタップしてから置く場所をタップします。
+點選要賣的標本，可以跨箱一起選。標本的價錢是活體的六折。|Tap the specimens to sell; you can pick from several boxes. A specimen is worth 60% of a live beetle.|売る標本をタップします。複数の箱から選べます。標本の値段は生きた個体の6割です。
+出售 {0} 件，得 {1} 金幣|Sell {0} for {1} coins|{0}点を売る（{1}コイン）
+空格|Empty slot|空きマス
+賣掉這件|Sell this one|この標本を売る
+賣掉 {0} 件標本？|Sell {0} specimens?|標本を{0}点売りますか？
+今天還能零售 {0}／{1} 隻，批發不限數量。賣掉後就要不回來了。|You can still retail {0}/{1} today; wholesale is unlimited. Sales cannot be undone.|今日の小売はあと{0}／{1}匹、卸売は無制限です。売ると元に戻せません。
+擊敗！|Knockout!|撃破！
+被擊敗了|Defeated|倒された
+勝利|Victory|勝利
+戰敗|Defeat|敗北
+敗|L|敗
+對手：{0}|Rival: {0}|相手：{0}
+回合|Rounds|ラウンド
+造成傷害|Damage dealt|与えたダメージ
+承受傷害|Damage taken|受けたダメージ
+最大一擊|Biggest hit|最大の一撃
+剩餘體力|Health left|残り体力
+累積 {0} 勝|{0} wins in total|通算{0}勝
+擂台進度 {0}／{1}|Arena {0}/{1}|闘技場 {0}／{1}
+這場沒有獎勵。|No reward for this match.|この試合の報酬はありません。
+投降|Surrender|降参
+要投降嗎？|Surrender?|降参しますか？
+繼續打|Keep fighting|戦い続ける
+你的甲蟲逃離了擂台，沒有受傷。|Your beetle fled the arena unhurt.|あなたの甲虫は無傷で闘技場から逃げました。
+你的甲蟲會直接逃離擂台，這場算輸，而且沒有獎勵。|Your beetle will flee the arena. It counts as a loss with no reward.|甲虫はそのまま逃げ出します。負け扱いで、報酬はありません。
+這回合已經出拳了，下一回合再投降|You already played this round. Surrender next round.|このラウンドはもう手を出しました。次のラウンドで降参してください。
+對手投降了，這場算你贏。|Your rival surrendered. You win.|相手が降参しました。あなたの勝ちです。
+對手逃走了|Rival fled|相手は逃げた
+玩家競標|Players|プレイヤー
+這個版本沒有連線功能，要和其他玩家競標請用網站版。|This version is offline. Use the website version to bid against other players.|この版はオフライン専用です。他のプレイヤーとの競りはウェブサイト版をご利用ください。
+登入帳號後，可以把甲蟲或標本拿出來給其他玩家競標。|Sign in to auction your beetles and specimens to other players.|ログインすると、甲虫や標本を他のプレイヤーの競りに出せます。
+逛標案|Browse|出品一覧
+我的 {0}|Mine {0}|自分 {0}
+上架|List|出品
+出價時會先扣住金幣，被超越就退回；時間到了出價最高的人得標。|Coins are held when you bid and returned if you are outbid. The highest bid wins when time runs out.|入札するとコインを預かり、上回られると返します。時間が来たら最高額の人が落札します。
+更新中…|Refreshing…|更新中…
+重新整理|Refresh|更新
+正在讀取標案…|Loading auctions…|出品を読み込み中…
+目前 {0} 金幣|Now {0} coins|現在 {0}コイン
+你的標案|Your auction|自分の出品
+你最高|You lead|あなたが最高額
+現在沒有玩家上架。你可以當第一個。|No player auctions right now. You can be the first.|今は出品がありません。最初の一人になれます。
+我上架的 {0}／{1}|My listings {0}/{1}|自分の出品 {0}／{1}
+還沒有上架。|Nothing listed yet.|まだ出品していません。
+我出價的 {0}|My bids {0}|入札中 {0}
+還沒有出價。|No bids yet.|まだ入札していません。
+你出 {0} 金幣|You bid {0} coins|あなた {0}コイン
+選一隻成蟲、幼蟲或一件標本，自己定起標價和天數。同時最多上架 {0} 件；有人出價後就不能撤回。|Choose an adult, larva or specimen, then set the starting price and days. Up to {0} listings at once; no withdrawal after a bid.|成虫、幼虫、標本から選び、開始価格と日数を決めます。同時に{0}件まで。入札が入ると取り下げできません。
+上架{0}|List {0}|{0}を出品
+起標價（金幣）|Starting price (coins)|開始価格（コイン）
+競標天數|Auction length|競りの日数
+起標價要在 1 到 10 億之間|The starting price must be 1 to 1,000,000,000|開始価格は1〜10億の間にしてください
+請選擇天數|Choose the number of days|日数を選んでください
+這一隻已經不在了|That one is no longer here|その個体はもういません
+零售價是 {0} 金幣。上架後會離開{1}，沒有人出價就退還。|Retail value is {0} coins. It leaves the {1} once listed and comes back if nobody bids.|小売価格は{0}コインです。出品すると{1}から離れ、入札がなければ戻ります。
+飼育架|shelf|飼育棚
+上架之後就沒有雄蟲可以上場了。|You will have no male left to battle.|出品すると戦えるオスがいなくなります。
+已上架，其他玩家看得到了|Listed. Other players can see it now.|出品しました。他のプレイヤーに表示されます
+連線不穩，稍後會自動確認有沒有上架成功|Connection is unstable. The listing will be checked again shortly.|接続が不安定です。出品できたか後で自動確認します
+這件標案已經結束了|This auction has ended|この競りは終了しました
+目前最高|Highest bid|現在の最高額
+賣家|Seller|出品者
+時間|Time|時間
+參考價|Value|参考価格
+來源|Origin|由来
+戰績|Record|戦績
+目前你出價最高。|You have the highest bid.|今はあなたが最高額です。
+撤回標案|Withdraw|取り下げる
+自訂金額|Other amount|金額を指定
+自訂出價|Your bid|入札額を指定
+至少 {0} 金幣|At least {0} coins|{0}コイン以上
+至少要出 {0} 金幣|Bid at least {0} coins|{0}コイン以上で入札してください
+金幣不夠|Not enough coins|コインが足りません
+已撤回，個體回來了|Withdrawn. It is back with you.|取り下げました。個体が戻りました
+剛剛有人出價，不能撤回了|Someone just bid, so you cannot withdraw|入札が入ったため取り下げできません
+請稍等一下再試|Please wait a moment and try again|少し待ってからもう一度試してください
+出價 {0} 金幣，目前你最高|Bid {0} coins. You are leading.|{0}コインで入札。今はあなたが最高額です
+連線不穩，稍後會自動確認這次出價|Connection is unstable. Your bid will be checked again shortly.|接続が不安定です。入札は後で自動確認します
+有人搶先出了更高的價錢，或已經結標|Someone bid higher first, or the auction has ended|先に高い入札があったか、すでに終了しています
+已結標|Ended|終了
+剩 {0} 分|{0} min left|残り{0}分
+剩 {0} 小時 {1} 分|{0} h {1} min left|残り{0}時間{1}分
+剩 {0} 天 {1} 小時|{0} d {1} h left|残り{0}日{1}時間
+{0}沒有上架成功，已退還|{0} was not listed and has been returned|{0}は出品できず、戻りました
+{0}以 {1} 金幣賣出|{0} sold for {1} coins|{0}が{1}コインで売れました
+{0}沒有人出價，已退還|{0} got no bids and has been returned|{0}は入札がなく、戻りました
+{0}的出價被超越，退回 {1} 金幣|You were outbid on {0}; {1} coins returned|{0}の入札が上回られ、{1}コイン戻りました
+飼育架滿了，得標的個體要先有空位才能領|The shelf is full. Free a slot to collect the beetle you won|飼育棚がいっぱいです。落札した個体は空きができると受け取れます
+得標！{0}以 {1} 金幣到手|Won! {0} is yours for {1} coins|落札！{0}を{1}コインで手に入れました
+還有 {0} 則|{0} more|ほか{0}件
+資料庫拒絕存取。玩家競標需要新版的 Firebase 規則，請重新貼上並發布|The database refused access. Player auctions need the new Firebase rules; paste and publish them again.|データベースに拒否されました。プレイヤー競りには新しいFirebaseルールが必要です。貼り直して公開してください
+標本・{0}|Specimen · {0}|標本・{0}
 一擊決勝|One-hit finish|一撃決着
 對手陷進地面，爬不起來了|The rival is stuck in the ground and cannot get up|相手は地面にめり込んで動けない
 開戰！|Fight!|いざ勝負！

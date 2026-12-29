@@ -59,7 +59,7 @@ dhe|Hercules beetle ssp. ecuatorianus|Eastern Ecuador, southern Colombia, northe
 offe|Femoralis stag (nominate)|Malay Peninsula, Sumatra|Redfoot Ring|Rings the rival and rolls it twice, halving the next damage taken|Broader than the Borneo form, with shorter, more curved mandibles and only a small dark red mark on the head. Netted tan wing cases and red legs.
 ccbe|Caucasus beetle, Indochina ssp.|Thailand, Vietnam and Indochina, NE India, Langkawi|Bronze Cyclone|Spirals up with the rival and drops it; it cannot play paper next turn|Horn curve and thickness sit between the Malayan and Sumatran forms. Not common; specimens often show a violet-bronze or blue sheen.
 cckm|Caucasus beetle, Malayan ssp.|Malay Peninsula, best known from the Cameron Highlands|Full Moon Squeeze|Rounded horns tighten three times and throw|A round, broad body with thick horns. The game shows the popular rounded-horn form; some are straighter. Long head horn with a faint blade near the tip.
-ccja|Caucasus beetle, Sumatran ssp.|Sumatra, Bangka, Nias|Tyrant Rush|Drives the rival along on three horns and hurls it, tiring itself|A deep body, a strongly upcurved head horn and two thick, nearly parallel thoracic horns.
+ccja|Caucasus beetle, Sumatran ssp.|Sumatra, Bangka, Nias|Tyrant Rush|Drives the rival along on three horns and hurls it, tiring itself|The largest subspecies and Asia's largest beetle. A deep body, a strongly upcurved head horn and two thick, nearly parallel thoracic horns.
 dhyl|Hyllus Hercules beetle|Sierra Madre of Mexico to Guatemala and Honduras|Golden Boomerang|Throws the rival, then catches it on the horn as it returns|Olive-yellow thorax and wing cases, a gold-haired horn and a small forward point on each side. Turns black in damp air.
 cala|Alagar's stag|Mountains of Palawan, Philippines|Swallow Flip|Weaves in, flips the rival over its back, and dodges the next attack|Named in 1968 after the Filipino entomologist Alagar. The mandibles of large males rise, then bend down, with a big tooth midway and saw teeth at the tip.
 dmay|Maya Hercules beetle|Chiapas in Mexico, Guatemala, Honduras|Stone Axe|Three chops with the blade on its horn, the last flipping the rival|The only one of its group with an axe-like plate on the head horn. A short thick thoracic horn with clear side points. The thorax is tan to black; the game shows tan.
@@ -189,7 +189,7 @@ dhe|ヘラクレス・エクアトリアヌス|エクアドル東部・コロン
 offe|フェモラリスツヤクワガタ 原名亜種|マレー半島・スマトラ|赤足の輪|大アゴで輪を作って捕らえ、横に2回転する。次に受けるダメージを半減|ボルネオ亜種より幅広く、大アゴは短く強く曲がる。頭の赤い紋はごく小さい。黄褐色の上翅にメロンの皮のような細かい模様、脚は赤い。
 ccbe|コーカサスオオカブト インドシナ亜種|タイ・ベトナムなどインドシナ各国、インド北東部、ランカウイ島|紫銅の竜巻|挟んで旋回しながら上昇して落とし、相手は次のターンにパーを出せない|胸角の曲がりも太さもマレー亜種とスマトラ亜種の中間。数は多くなく、標本は紫銅や青の光沢を帯びることが多い。
 cckm|コーカサスオオカブト マレー亜種|マレー半島、キャメロンハイランドが有名|満月の絞め|丸い角を3段階で締めてから投げる|体は幅広く丸く、胸角は太い。ゲームでは人気の丸く曲がった角。まっすぐな個体もいる。頭角は長く、先の板状の突起は目立たない。
-ccja|コーカサスオオカブト スマトラ亜種|スマトラ・バンカ島・ニアス島|暴君の突進|3本の巨大な角で押しながら突っ走って投げ飛ばす。自分も疲れる|体は厚く、頭角は強く反り、太い2本の胸角がほぼ平行に前へ伸びる。
+ccja|コーカサスオオカブト スマトラ亜種|スマトラ・バンカ島・ニアス島|暴君の突進|3本の巨大な角で押しながら突っ走って投げ飛ばす。自分も疲れる|コーカサス最大の亜種で、アジア最大の甲虫。体は厚く、頭角は強く反り、太い2本の胸角がほぼ平行に前へ伸びる。
 dhyl|ヒルスシロカブト|メキシコのシエラマドレからグアテマラ・ホンジュラス|黄金ブーメラン|投げた相手が戻ってくるところを胸角で受け止める|胸も上翅もオリーブ黄色。胸角には金色の毛が密生し、付け根の両側に小さな角が前へ出る。湿ると黒くなる。
 cala|アラガールホソアカクワガタ|フィリピン・パラワン島の山地|燕返し|蛇行して近づき、頭越しに投げ、次の攻撃をかわす|1968年、フィリピンの昆虫学者アラガールにちなんで命名。大型のオスの大アゴは一度反ってから下へ曲がり、中ほどに大きな歯、先に小さなノコギリ歯。
 dmay|マヤシロカブト|メキシコのチアパス、グアテマラ、ホンジュラス|石斧くずし|頭角の斧刃で3回叩き、最後にはね返す|頭角の上に斧のような薄い板があるのは、シロカブトの仲間でこの種だけ。胸角は短く太い。胸の色は黄褐色から黒まであり、ゲームでは黄褐色型。

@@ -288,3 +288,5 @@ Object.entries({
 }).forEach(([g, l]) => l.split(' ').forEach(k => { SP[k].rk = g; }));
 // 花金龜是日行性，只在白天出現
 'ddby mugd ggol mpol tvir gcac greg gori trot'.split(' ').forEach(k => { SP[k].day = 1; });
+// 只在夜晚活動：白天遇不到成蟲，但朽木和腐葉裡的卵、幼蟲、蛹還是找得到
+'noki cjam'.split(' ').forEach(k => { SP[k].ngt = 1; });

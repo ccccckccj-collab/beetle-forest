@@ -69,6 +69,8 @@ Bull 血統|Bull line|ブル血統
 未採集|Not collected|未採集
 保育|Protected|保護
 限白天|day only|昼限定
+限夜晚|night only|夜限定
+白天只有幼蟲|Larvae only by day|昼は幼虫のみ
 走進林子…|Entering the forest…|森へ入っています…
 朽木|Rotten log|朽ち木
 腐葉層|Leaf litter|落ち葉
@@ -426,6 +428,7 @@ CITES 附錄二|CITES Appendix II|CITES附属書II
 {0} 月|Months {0}|{0}月
 遊戲中全年|All year in the game|ゲーム内では一年中
 只在白天|Day only|昼のみ
+只在夜晚|Night only|夜のみ
 白天、夜晚皆可|Day or night|昼も夜も
 {0} {1} 天|{0} {1} days|{0}{1}日
 遇過 {0} 次，最大 {1} mm|Met {0} times, largest {1} mm|{0}回遭遇、最大{1} mm

@@ -912,6 +912,17 @@ Firebase 還沒啟用電子郵件登入|Email sign-in is not enabled in Firebase
 還有 {0} 則|{0} more|ほか{0}件
 資料庫拒絕存取。玩家競標需要新版的 Firebase 規則，請重新貼上並發布|The database refused access. Player auctions need the new Firebase rules; paste and publish them again.|データベースに拒否されました。プレイヤー競りには新しいFirebaseルールが必要です。貼り直して公開してください
 標本・{0}|Specimen · {0}|標本・{0}
+{0} {1} 回合內不能使用必殺技|{0} cannot use its special for {1} turns|{0}は{1}ターンの間、必殺技を使えません
+{0} {1} 回合內鬥志不會減少|{0} keeps its spirit for {1} turns|{0}の闘志は{1}ターン減りません
+{0} {1} 回合內持續恢復，並免疫負面效果|{0} heals and ignores harmful effects for {1} turns|{0}は{1}ターン回復し、悪い効果を受けません
+{0}吸取了 {1} 點體力|{0} absorbed {1} health|{0}が体力を{1}吸い取りました
+{0}恢復了全部體力|{0} recovered all health|{0}の体力が全回復しました
+{0}免疫了負面效果|{0} ignored the harmful effect|{0}は悪い効果を受けませんでした
+封必殺 {0} 回合|No special: {0}|必殺技封じ あと{0}
+鬥志不減 {0} 回合|Spirit kept: {0}|闘志維持 あと{0}
+恢復 {0} 回合|Healing: {0}|回復 あと{0}
+免疫 {0} 回合|Immune: {0}|無効化 あと{0}
+恢復體力|Healing|体力回復
 一擊決勝|One-hit finish|一撃決着
 對手陷進地面，爬不起來了|The rival is stuck in the ground and cannot get up|相手は地面にめり込んで動けない
 開戰！|Fight!|いざ勝負！

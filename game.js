@@ -113,7 +113,13 @@ const sxZ = s => s == 'm' ? '雄' : '雌', isL = s => s[0] == 'L', adults = (f =
 const stageDays = b => { const D = SP[b.sp].d[STAGES.indexOf(b.st)]; return Math.round(D * (b.st == 'L3' && b.sex == 'f' ? .78 : 1) * (b.st == 'adult' ? .85 + b.gene * .4 : 1)) + (b.st == 'adult' ? b.ext || 0 : 0); };
 const newBug = (sp, o) => Object.assign({ i: S.nid++, sp, sex: Math.random() < .5 ? 'm' : 'f', st: 'adult', age: 0, size: 0, gene: Math.random(), qs: 0, qn: 0, hum: 74, food: 80, temp: Math.round((SP[sp].t[0] + SP[sp].t[1]) / 2), hp: 100, win: 0, from: '', ate: 0 }, o);
 const see = (sp, size, v) => { const d = S.dex[sp] || (S.dex[sp] = { n: 0, max: 0 }); d.n++; if (size > d.max) d.max = size; if (v && !(d.vs ||= []).includes(v)) d.vs.push(v); };
-const label = b => b.st == 'adult' || b.st == 'dorm' ? `${sxZ(b.sex)} ${b.size.toFixed(1)} mm` : STZH[b.st];
+const label = b => b.st == 'adult' || b.st == 'dorm' ? `${sxZ(b.sex)} ${b.size.toFixed(1)} mm` : isL(b.st) ? `${STZH[b.st]} ${gram(b)}` : STZH[b.st];
+// 幼蟲體重（公克）：各屬以最大個體的終齡體重為基準，依預估羽化體長、齡期進度與照顧成績推算；b.wx 是飼料帶來的額外倍率
+const WK = { Dynastes: 52, Chalcosoma: 85, Megasoma: 113, Golofa: 40, Goliathus: 75, Cyclommatus: 17, Chiasognathus: 22, Lucanus: 38, Hexarthrius: 32, Prosopocoilus: 34, Lamprima: 30, Phalacrognathus: 34 }, W_E = 1.3;
+const wMax = b => { const D = SP[b.sp], f = b.sex == 'f', g = D.fam == '金龜'; return (WK[D.sci.split(' ')[0]] || { 兜蟲: 55, 鍬形蟲: 44, 金龜: 75 }[D.fam]) * Math.pow(D.m[1] / 100, g ? 2.6 : 1.9) * (f ? g ? .85 : .6 : 1); };
+const grow = b => { const r = rng_(b), q = b.qn ? b.qs / b.qn : .8; return r[0] + (r[1] - r[0]) * clamp(.06 + .38 * b.gene + .52 * Math.pow(Math.min(1, q + (b.bt || 0) * .12), 1.6)); }; // 不算飼料與運氣的預估體長
+const weigh = b => { const t = clamp(b.age / stageDays(b)), k = b.st == 'L1' ? mix(.002, .015, t) : b.st == 'L2' ? mix(.015, .12, t) : t < .7 ? mix(.12, 1, Math.sin(t / .7 * Math.PI / 2)) : mix(1, .9, (t - .7) / .3); return wMax(b) * Math.pow(grow(b) / SP[b.sp][b.sex == 'f' ? 'f' : 'm'][1], W_E) * k * (b.wx || 1); };
+const gF = w => (w < 1 ? w.toFixed(2) : w.toFixed(1)) + ' g', gram = b => gF(weigh(b));
 
 // ───── 場景狀態 ─────
 let tuneT = 0, mode = 'home', scene = null, cam = { yaw: .7, pitch: .5, dist: 1 }, view = {}, tab = 'home', T = 0;
@@ -209,6 +215,9 @@ $('quit').onclick = async () => { if (!await dialog(`<h2>下山回家？</h2><p>
 let rf = 'all'; const RF = { all: ['全部', () => 1], ad: ['成蟲', b => b.st == 'adult'], la: ['幼蟲', b => isL(b.st)], q: ['卵與蛹', b => ['egg', 'pre', 'pupa', 'dorm'].includes(b.st)], sos: ['要照顧', b => b.hp < 40 || b.hum < 55 || !okT(b) || (b.food < 20 && (isL(b.st) || b.st == 'adult'))] };
 let sel = S.bugs[0]?.i; const cur = () => S.bugs.find(b => b.i == sel) || (sel = S.bugs[0]?.i, S.bugs[0]);
 const okT = b => { const [a, c] = SP[b.sp].t; return b.temp >= a && b.temp <= c; }, okH = b => b.hum >= 55 && b.hum <= 88;
+function medEnd(b, ev) { // 飼料用滿一個月（或提早做蛹室）時判定一次
+  const { k } = b.md, n = ITEMS[k][0]; delete b.md; if (Math.random() < MED[k].p) { const x = rnd(.1, .2); b.wx = (b.wx || 1) * (1 + x); cnt('fat'); ev.push({ stop: S.bugs.length <= 24, t: `${nm(b)}吃${n}長得特別好，體重額外增加 ${Math.round(x * 100)}%！`, i: b.i }); } else ev.push({ t: `${nm(b)}的${n}用完了，這次體重沒有額外增加。`, i: b.i });
+}
 function stepDay(n) { // 推進 n 天；回傳事件
   const ev = []; for (let d = 0; d < n && !ev.some(e => e.stop); d++) {
     if (d || n > 1 || arguments[1]) S.day++;
@@ -216,12 +225,12 @@ function stepDay(n) { // 推進 n 天；回傳事件
       const L = isL(b.st), eat = L ? { L1: .7, L2: 1.1, L3: 1.55 }[b.st] : b.st == 'adult' ? 2.1 : 0; b.hum = Math.max(0, b.hum - .75); b.food = Math.max(0, b.food - eat);
       if (S.auto) { if (b.hum < 62) b.hum = 74; if (b.food < 28 && eat) b.food = 78; if (!okT(b)) b.temp = SP[b.sp].t[0] + 2; }
       const c = (okH(b) ? .34 : 0) + (okT(b) ? .33 : 0) + (b.food > 0 || !eat ? .33 * (eat ? Math.min(1, .5 + b.food / 60) : 1) : 0); b.hp = clamp(b.hp + (c > .85 ? 1.5 : c > .6 ? -.6 : -2.6), 0, 100);
-      if (L) { b.qs += S.auto ? Math.min(c, .82) : c; b.qn++; } b.age++;
+      if (L) { b.qs += S.auto ? Math.min(c, .82) : c; b.qn++; if (b.md && --b.md.d <= 0) medEnd(b, ev); } b.age++;
       const zh = nm(b); if (b.hp <= 0) { S.bugs = S.bugs.filter(q => q != b); ev.push({ stop: 1, t: `${zh}（${STZH[b.st]}）沒有撐過來。檢查溫度、濕度與食物，下次會更好。` }); continue; }
       if (b.age >= stageDays(b)) {
         if (b.st == 'adult') { S.bugs = S.bugs.filter(q => q != b); S.spec.unshift({ sp: b.sp, v: b.v, sex: b.sex, size: b.size, win: b.win, day: S.day, from: b.from, age: b.age }); ev.push({ stop: 1, t: `${zh} ${b.size.toFixed(1)} mm 走完一生，已製成標本，收進標本櫃。` }); continue; }
-        b.st = STAGES[STAGES.indexOf(b.st) + 1]; b.age = 0; if (isL(b.st)) b.food = Math.max(b.food, 45);
-        if (b.st == 'dorm') { const r = rng_(b), q = b.qn ? b.qs / b.qn : .6; b.size = r[0] + (r[1] - r[0]) * clamp(.06 + .38 * b.gene + .52 * Math.pow(Math.min(1, q + (b.bt || 0) * .12), 1.6) + rnd(-.04, .04)); }
+        b.st = STAGES[STAGES.indexOf(b.st) + 1]; b.age = 0; if (isL(b.st)) b.food = Math.max(b.food, 45); if (b.st == 'pre' && b.md) medEnd(b, ev);
+        if (b.st == 'dorm') { const r = rng_(b), q = b.qn ? b.qs / b.qn : .6; b.size = r[0] + (r[1] - r[0]) * clamp(.06 + .38 * b.gene + .52 * Math.pow(Math.min(1, q + (b.bt || 0) * .12), 1.6) + rnd(-.04, .04)); if (b.wx) b.size = Math.min(r[1], b.size * Math.pow(b.wx, 1 / W_E)); }
         if (b.st == 'adult') { b.food = 60; see(b.sp, b.size, b.v); cnt('raise'); }
         ev.push({ stop: S.bugs.length <= 24 && ['pupa', 'dorm', 'adult', 'L1'].includes(b.st), t: { L1: `${zh}的卵孵化了，白色小幼蟲開始吃土。`, L2: `${zh}蛻皮，進入二齡。`, L3: `${zh}蛻皮，進入三齡，食量大增。`, pre: `${zh}做好蛹室，身體變黃發皺，進入前蛹期。`, pupa: `${zh}化蛹了，${b.sex == 'm' ? '看得出角或大顎的雛形，是雄蟲' : '沒有長角，是雌蟲'}。`, dorm: `${nm(b)}羽化成功！${sxZ(b.sex)}蟲 ${b.size.toFixed(1)} mm，先讓牠在蛹室裡硬化。`, adult: `${zh}結束蟄伏開始進食，可以對戰和配對了。` }[b.st], i: b.i });
       } else if (!S.auto) { if (eat && b.food < 12 && b.food + eat >= 12) ev.push({ stop: 1, t: `${zh}的食物快吃完了。`, i: b.i }); if (b.hum < 50 && b.hum + .75 >= 50) ev.push({ stop: 1, t: `${zh}的飼育箱太乾了，該噴水。`, i: b.i }); }
@@ -229,6 +238,10 @@ function stepDay(n) { // 推進 n 天；回傳事件
   } return ev;
 }
 function pass(n) { const ev = stepDay(n, 1), a = ev.find(e => e.i); if (ev.length) { toast(ev.slice(-2).map(e => e.t).join(' ') + (ev.length > 2 ? `另外還有 ${ev.length - 2} 件變化。` : ''), 4200); const s = ev.filter(e => e.stop).pop(); if (s?.i) sel = s.i; sound.ok(); } uiRaise(); save(); }
+function medUI(b) { // 幼蟲飼料：只列這一種能吃的；一次用一份，用滿 30 天才能換下一份
+  if (b.md) { const M_ = MED[b.md.k]; return `<div class="med"><b>正在使用${ITEMS[b.md.k][0]}</b><span>剩 ${b.md.d} 天。期滿有 ${M_.p * 100}% 機率讓體重額外增加 10–20%。</span></div>`; }
+  const own = Object.keys(MED).filter(k => MED[k].ok(b) && S.inv[k]).map(k => toolBtn(k)).join(''), g = SP[b.sp].fam == '鍬形蟲' ? '菌瓶和木屑' : '兜土和木屑'; return own ? `<div class="row" style="margin-top:8px">${own}</div>` : `<p class="sm" style="margin:8px 0 0">商店有賣幼蟲飼料，牠可以用${g}，有機率讓體重額外增加。</p>`;
+}
 function uiRaise() {
   head('飼育', dateS().t); const b = cur(); if (!b) { $('sheet').innerHTML = '<h2>飼育箱是空的</h2><p class="sm">到森林裡找成蟲或幼蟲，帶回來就能開始養。</p><div class="row"><button class="btn" data-a="go">進森林採集</button></div>'; return; }
   const D = SP[b.sp], i = STAGES.indexOf(b.st), dy = stageDays(b), quiet = ['egg', 'pre', 'pupa', 'dorm'].includes(b.st), L = isL(b.st), q = b.qn ? Math.round(b.qs / b.qn * 100) : 0, sc = $('sheet').scrollTop, hs = $('sheet').querySelector('.hs')?.scrollLeft || 0;
@@ -238,10 +251,10 @@ function uiRaise() {
   <div class="life">${STAGES.map((s, k) => `<div class="${k < i ? 'dn' : k == i ? 'on' : ''}" style="--p:${Math.round(b.age / dy * 100)}%">${{ egg: '卵', L1: '一齡', L2: '二齡', L3: '三齡', pre: '前蛹', pupa: '蛹', dorm: '蟄伏', adult: '成蟲' }[s]}</div>`).join('')}</div>
   <p class="sm" style="margin:0 0 6px">${b.st == 'adult' ? `羽化出土第 ${b.age} 天，壽命約 ${dy} 天` : `這個階段第 ${b.age} 天，約 ${dy} 天後${{ egg: '孵化', L1: '蛻皮', L2: '蛻皮', L3: '做蛹室', pre: '化蛹', pupa: '羽化', dorm: '開始進食' }[b.st]}`}</p>
   <div class="row"><button class="btn b3" data-p="1">過 1 天</button><button class="btn b3" data-p="7">過 1 週</button><button class="btn b3" data-p="30">過 1 個月</button></div>
-  <div style="margin-top:10px">${bar('濕度', b.hum, !okH(b), Math.round(b.hum) + '%')}${quiet ? '' : bar(L ? '腐植土' : '果凍', b.food, b.food < 15, Math.round(b.food) + '%')}${bar('健康', b.hp, b.hp < 40, Math.round(b.hp) + '%')}${L && b.qn ? bar('成長', q + (b.bt || 0) * 12, q < 60, q + (b.bt ? `+${b.bt * 12}` : '') + '分') : ''}</div>
+  <div style="margin-top:10px">${bar('濕度', b.hum, !okH(b), Math.round(b.hum) + '%')}${L ? `<div class="wt"><span>體重</span><b>${gram(b)}</b>${b.wx ? `<em>額外 +${Math.round((b.wx - 1) * 100)}%</em>` : ''}</div>` : ''}${quiet ? '' : bar(L ? b.md ? MED[b.md.k].g : '腐植土' : '果凍', b.food, b.food < 15, Math.round(b.food) + '%')}${bar('健康', b.hp, b.hp < 40, Math.round(b.hp) + '%')}${L && b.qn ? bar('成長', q + (b.bt || 0) * 12, q < 60, q + (b.bt ? `+${b.bt * 12}` : '') + '分') : ''}</div>
   <div class="bar" style="grid-template-columns:4.2em 1fr 3.4em"><label for="tmp">溫度</label><input id="tmp" type="range" min="14" max="32" value="${b.temp}"><span style="color:${okT(b) ? 'inherit' : '#c43a1d'}">${b.temp}°C</span></div><p class="sm" style="margin:0 0 10px">適溫 ${D.t[0]}–${D.t[1]}°C，濕度 55–88%。幼蟲期照顧得越好，羽化後體型越大。</p>
   <div class="row"><button class="btn" data-a="spray">噴水</button><button class="btn" data-a="feed" ${b.st == 'egg' ? 'disabled' : ''}>${b.st == 'adult' ? '換果凍' : '換腐植土'}</button>${b.st == 'adult' ? `<button class="btn" data-a="mate" ${mate ? '' : 'disabled'}>選擇配對</button>` : ''}</div>
-  <div class="row" style="margin-top:8px"><button class="btn b2" data-a="auto">自動照顧：${S.auto ? '開' : '關'}</button><button class="btn b2" data-a="sell1">出售：${price(b)} 金幣</button><button class="btn b2" data-a="free">野放</button></div>${L && toolBtn('fungus') || b.st == 'adult' && toolBtn('life') ? `<div class="row" style="margin-top:8px">${L ? toolBtn('fungus') : toolBtn('life')}</div>` : ''}
+  <div class="row" style="margin-top:8px"><button class="btn b2" data-a="auto">自動照顧：${S.auto ? '開' : '關'}</button><button class="btn b2" data-a="sell1">出售：${price(b)} 金幣</button><button class="btn b2" data-a="free">野放</button></div>${L ? medUI(b) : b.st == 'adult' && toolBtn('life') ? `<div class="row" style="margin-top:8px">${toolBtn('life')}</div>` : ''}
   <h3 style="margin-top:18px">飼育架 ${S.bugs.length}／${slots()}</h3><div class="row" style="margin:8px 0"><button class="btn b3" data-a="slots">擴充格數</button><button class="btn b3" data-a="sprayall">全部噴水</button><button class="btn b3" data-a="feedall">全部餵食</button></div><div class="seg">${Object.entries(RF).map(([k, r]) => `<button data-rf="${k}" class="${rf == k ? 'on' : ''}" style="padding-left:2px;padding-right:2px">${r[0]} ${S.bugs.filter(r[1]).length}</button>`).join('')}</div>${S.bugs.some(RF[rf][1]) ? '' : '<p class="sm">這一類目前沒有。</p>'}<div class="hs rack">${S.bugs.filter(RF[rf][1]).map(o => `<button class="card ${o.i == b.i ? 'on' : ''}" data-b="${o.i}">${o.st == 'adult' || o.st == 'dorm' ? thumb(vk(o), o.sex) : rkB(o.sp) + stagePic(o.st)}<b>${nm(o)}</b><span>${label(o)}${o.hp < 40 ? '，虛弱' : o.food < 15 && (isL(o.st) || o.st == 'adult') ? '，餓了' : ''}</span></button>`).join('')}</div>`;
   $('sheet').scrollTop = sc; const h = $('sheet').querySelector('.hs'); if (h) h.scrollLeft = hs;
   $('tmp').oninput = e => { b.temp = +e.target.value; const o = e.target.nextElementSibling; o.textContent = b.temp + '°C'; o.style.color = okT(b) ? 'inherit' : '#c43a1d'; save(); };
@@ -269,7 +282,7 @@ function lay(f, m) {
 async function raiseAct(a) {
   const b = cur(); if (!b) return; const zh = nm(b);
   if (a == 'spray') { b.hum = Math.min(96, b.hum + 16); sound.z(.3, .1, 5000); if (b.hum > 88) toast('有點太濕了，會悶'); }
-  if (a == 'feed') { if (b.st == 'pre' || b.st == 'pupa' || b.st == 'dorm') { if (await dialog(`<h2>現在換土會弄壞蛹室</h2><p>${STZH[b.st]}期要靜置，震動和翻動都可能造成羽化不全。這個階段牠不進食，不需要換土。</p>`, [['好，不動牠', 0], ['還是要換', 1, 'b2']])) { b.hp = Math.max(4, b.hp - 45); b.gene *= .7; toast('蛹室塌了，牠受到驚擾'); } } else { b.food = 100; sound.z(.25, .15, 900); toast(b.st == 'adult' ? '換上新鮮果凍' : '換上新的腐植土，並清掉糞便'); } }
+  if (a == 'feed') { if (b.st == 'pre' || b.st == 'pupa' || b.st == 'dorm') { if (await dialog(`<h2>現在換土會弄壞蛹室</h2><p>${STZH[b.st]}期要靜置，震動和翻動都可能造成羽化不全。這個階段牠不進食，不需要換土。</p>`, [['好，不動牠', 0], ['還是要換', 1, 'b2']])) { b.hp = Math.max(4, b.hp - 45); b.gene *= .7; toast('蛹室塌了，牠受到驚擾'); } } else { b.food = 100; sound.z(.25, .15, 900); toast(b.st == 'adult' ? '換上新鮮果凍' : b.md ? `補上新的${ITEMS[b.md.k][0]}，並清掉糞便` : '換上新的腐植土，並清掉糞便'); } }
   if (a == 'sprayall') { S.bugs.forEach(q => { q.hum = Math.max(q.hum, 82); }); sound.z(.4, .12, 5000); toast('每一箱都噴到剛好的濕度'); }
   if (a == 'feedall') { let n = 0; S.bugs.forEach(q => { if (isL(q.st) || q.st == 'adult') { q.food = 100; n++; } }); sound.z(.25, .15, 900); toast(`${n} 隻都換上新食物，前蛹和蛹沒有驚動`); }
   if (['spray', 'feed', 'sprayall', 'feedall'].includes(a)) cnt('care');
@@ -286,8 +299,12 @@ async function raiseAct(a) {
 const ITEMS = {
   jelly: ['強化果凍', 60, '下一場對戰體力多 20%', '對戰'], spirit: ['鬥志果凍', 120, '下一場開場就有 2 格鬥志', '對戰'], bait: ['香蕉誘餌', 90, '下次採集蟲比較多，也比較不怕吵', '採集'],
   net: ['指定採集捕蟲網', 1000, '指定一種甲蟲，這趟遇到的成蟲都會是牠（保育類只有一成），而且比較容易遇到大型個體。指定長戟時，青藍型態機率提高到 4 倍。只能在白天用，用一次就消耗', '白天採集'], lamp: ['指定採集昆蟲燈', 1000, '指定一種甲蟲，這趟遇到的成蟲都會是牠（保育類只有一成），而且比較容易遇到大型個體。指定長戟時，青藍型態機率提高到 4 倍。只能在夜晚用，用一次就消耗', '夜晚採集'],
-  fungus: ['高級菌瓶', 150, '給一隻幼蟲，羽化體型加大。每隻最多 2 瓶', '飼育'], life: ['長壽果凍', 180, '給一隻成蟲，壽命延長 30 天。每隻最多 2 份', '飼育'], med: ['活力噴霧', 40, '買下立刻使用，所有蟲的健康回到 100%', '立即']
+  life: ['長壽果凍', 180, '給一隻成蟲，壽命延長 30 天。每隻最多 2 份', '飼育'], med: ['活力噴霧', 40, '買下立刻使用，所有蟲的健康回到 100%', '立即']
 };
+// 幼蟲飼料：每份給一隻幼蟲用 30 天，期滿有 p 的機率讓體重額外增加 10–20%（高級菌瓶沿用舊代號 fungus，舊存檔的庫存可以繼續用）
+const isStag = b => SP[b.sp].fam == '鍬形蟲', MED = {};
+[['菌瓶', '限鍬形蟲', isStag, ['fg1', '初級菌瓶'], ['fg2', '中級菌瓶'], ['fungus', '高級菌瓶']], ['兜土', '限兜蟲與金龜', b => !isStag(b), ['so1', '基礎土'], ['so2', '大兜土'], ['so3', '黃金大兜土']], ['木屑', '所有幼蟲', () => true, ['wd1', '產木屑'], ['wd2', '一次發酵木屑'], ['wd3', '高發酵木屑']]]
+  .forEach(([g, w, ok, ...L]) => L.forEach(([k, n], i) => { const p = [.05, .1, .15][i]; MED[k] = { g, w, ok, p }; ITEMS[k] = [n, [60, 100, 120][i], `下一個月有 ${p * 100}% 機率讓幼蟲體重額外增加 10–20%`, w]; }));
 const rarity = sp => { const i = LADDER.indexOf(sp); return i < 115 ? 1 + i / 115 * .7 : { N: 1.05, R: 1.25, SR: 1.5, SSR: 1.7 }[SP[sp].rk]; }, nice = v => Math.max(5, Math.round(v / 5) * 5);
 // 未成熟期的收購價：越接近成蟲越高，成長分數好再加一點；不會透露看不到的性別與青藍型態
 const SELLK = { egg: .12, L1: .2, L2: .3, L3: .5, pre: .6, pupa: .7 };
@@ -297,7 +314,7 @@ const CONS = {
   dsat: 'CITES 附錄二', cjam: '日本國指定天然紀念物、國內稀有野生動植物種', noki: '日本國內稀有野生動植物種', dsch: '臺灣第二級保育類（珍貴稀有）', cfor: '臺灣第三級保育類', cjan: '中國國家二級保護', lher: '中國國家二級保護', dant: '中國國家二級保護', ehar: '中國國家二級保護', egra: '中國國家二級保護', pgir: '泰國保護類昆蟲', dhh: '法國瓜德羅普保護昆蟲', dhr: '法國馬丁尼克保護昆蟲', dhp: '巴西巴伊亞州瀕危物種名單（易危）', mgya: '巴西巴伊亞州瀕危物種名單（易危）', lcer: '歐盟棲地指令附錄二', lakb: '所屬的歐洲深山鍬形蟲列入歐盟棲地指令附錄二', ljud: '所屬的歐洲深山鍬形蟲列入歐盟棲地指令附錄二'
 }, CONS_P = .1, CONS_X = 100, coB = sp => CONS[sp.split('~')[0]] ? '<u class="rk co">保育</u>' : '';
 const wildOf = b => { const k = b.from && Object.keys(SITES).find(k => ['採集', '朽木', '腐葉層'].some(t => b.from == SITES[k].zh + t)); if (!k) return null; const [n, x] = wildR(k); return [n, CONS[b.sp] ? x * CONS_X : x]; };
-function price(b) { const wm = wildOf(b)?.[1] || 1, D = SP[b.sp], vx = shown(b) ? VAR[b.v].x : 1; if (SELLK[b.st]) return nice(wm * vx * (10 + D.m[1] * .6) * rarity(b.sp) * SELLK[b.st] * (b.qn ? .7 + .6 * Math.min(1, b.qs / b.qn) : 1)); const [lo, hi] = rng_(b), r = clamp((b.size - lo) / (hi - lo)); return nice(wm * vx * (b.st == 'dorm' ? .9 : 1) * (10 + D.m[1] * .6) * (.5 + 1.5 * Math.pow(r, 1.6)) * rarity(b.sp) * (b.sex == 'f' ? .7 : 1) * (1 + Math.min(.5, (b.win || 0) * .05))); }
+function price(b) { const wm = wildOf(b)?.[1] || 1, D = SP[b.sp], vx = shown(b) ? VAR[b.v].x : 1; if (SELLK[b.st]) return nice(wm * vx * (10 + D.m[1] * .6) * rarity(b.sp) * SELLK[b.st] * (b.qn ? .7 + .6 * Math.min(1, b.qs / b.qn) : 1) * (b.wx || 1)); const [lo, hi] = rng_(b), r = clamp((b.size - lo) / (hi - lo)); return nice(wm * vx * (b.st == 'dorm' ? .9 : 1) * (10 + D.m[1] * .6) * (.5 + 1.5 * Math.pow(r, 1.6)) * rarity(b.sp) * (b.sex == 'f' ? .7 : 1) * (1 + Math.min(.5, (b.win || 0) * .05))); }
 const PROT = ['dsch', 'ehar', 'cjam', 'cfor', 'noki', 'cjan']; // 現實中受保護，不放進店裡賣，出售時提醒
 const NA = 10, NL = 10; // 成蟲、幼蟲各 10 隻
 function stock() { // 每 7 天換一批活體
@@ -315,7 +332,7 @@ function uiShop() {
   head('商店', dateS().t); const seg = `<div class="seg"><button data-sh="buy" class="${stab == 'buy' ? 'on' : ''}">買東西</button><button data-sh="draw" class="${stab == 'draw' ? 'on' : ''}">抽獎</button><button data-sh="sell" class="${stab == 'sell' ? 'on' : ''}">賣甲蟲</button></div>`;
   if (stab == 'draw') return drawUI(seg);
   if (stab == 'buy') { const L = stock(), left = 7 - S.day % 7;
-    $('sheet').innerHTML = `${seg}<h3 style="margin-top:14px">道具</h3><div class="list">${Object.entries(ITEMS).map(([k, [n, p, t, w]]) => `<button class="site it" data-buy="${k}" ${S.coin < p ? 'disabled' : ''}><b>${n}</b><em>${p.toLocaleString('zh-TW')} 金幣</em><span>${w}：${t}</span>${S.inv[k] ? `<span>手上有 ${S.inv[k]} 份</span>` : ''}</button>`).join('')}</div><p class="sm" style="margin:16px 0 0">再過 ${left} 天換一批，也可以花金幣馬上換。Bull 血統和檸檬血統只在這裡買得到。</p><div class="row" style="margin-top:8px"><button class="btn b3" data-a="reroll" ${S.coin < REROLL ? 'disabled' : ''}>立即換一批：${REROLL} 金幣</button></div>${[['成蟲', 0, NA], ['幼蟲', NA, NA + NL]].map(([t, x, y]) => `<h3 style="margin-top:12px">${t} ${L.slice(x, y).filter(q => !q.sold).length}／${y - x}</h3><div class="hs rack two">${L.slice(x, y).map((q, k) => `<button class="card" data-live="${x + k}" ${q.sold || S.coin < q.p ? 'disabled' : ''}>${q.b.st == 'adult' ? thumb(vk(q.b), q.b.sex) : rkB(q.b.sp) + stagePic(q.b.st)}<b>${nm(q.b)}</b><span>${q.b.st == 'adult' ? `${sxZ(q.b.sex)} ${q.b.size.toFixed(1)} mm` : '二齡幼蟲'}<br>${q.sold ? '已售出' : `${q.p.toLocaleString('zh-TW')} 金幣`}</span></button>`).join('')}</div>`).join('')}`; return; }
+    $('sheet').innerHTML = `${seg}${[['道具', k => !MED[k]], ...['菌瓶', '兜土', '木屑'].map(g => [`幼蟲飼料：${g}`, k => MED[k]?.g == g])].map(([h, f]) => `<h3 style="margin-top:14px">${h}</h3><div class="list">${Object.entries(ITEMS).filter(([k]) => f(k)).map(([k, [n, p, t, w]]) => `<button class="site it" data-buy="${k}" ${S.coin < p ? 'disabled' : ''}><b>${n}</b><em>${p.toLocaleString('zh-TW')} 金幣</em><span>${w}：${t}</span>${S.inv[k] ? `<span>手上有 ${S.inv[k]} 份</span>` : ''}</button>`).join('')}</div>`).join('')}<p class="sm" style="margin:16px 0 0">再過 ${left} 天換一批，也可以花金幣馬上換。Bull 血統和檸檬血統只在這裡買得到。</p><div class="row" style="margin-top:8px"><button class="btn b3" data-a="reroll" ${S.coin < REROLL ? 'disabled' : ''}>立即換一批：${REROLL} 金幣</button></div>${[['成蟲', 0, NA], ['幼蟲', NA, NA + NL]].map(([t, x, y]) => `<h3 style="margin-top:12px">${t} ${L.slice(x, y).filter(q => !q.sold).length}／${y - x}</h3><div class="hs rack two">${L.slice(x, y).map((q, k) => `<button class="card" data-live="${x + k}" ${q.sold || S.coin < q.p ? 'disabled' : ''}>${q.b.st == 'adult' ? thumb(vk(q.b), q.b.sex) : rkB(q.b.sp) + stagePic(q.b.st)}<b>${nm(q.b)}</b><span>${q.b.st == 'adult' ? `${sxZ(q.b.sex)} ${q.b.size.toFixed(1)} mm` : '二齡幼蟲'}<br>${q.sold ? '已售出' : `${q.p.toLocaleString('zh-TW')} 金幣`}</span></button>`).join('')}</div>`).join('')}`; return; }
   const A = S.bugs.filter(SF[sf][1]).sort((x, y) => price(y) - price(x)); cart = new Set([...cart].filter(i => S.bugs.some(b => b.i == i))); const C = S.bugs.filter(b => cart.has(b.i)), sum = C.reduce((t, b) => t + price(b), 0);
   $('sheet').innerHTML = `${seg}<p class="sm" style="margin:12px 0 8px">點選要賣的個體，可以跨分類一起選。成蟲體型越大、勝場越多越值錢；卵、幼蟲和蛹越接近成蟲，價錢越高。野生個體比飼育品貴：${Object.values(WILD).map(([n, x]) => `${n} ${x} 倍`).join('、')}；列入保育名單的種類再乘 ${CONS_X}。</p><div class="seg" style="margin-bottom:10px">${Object.entries(SF).map(([k, r]) => `<button data-sf="${k}" class="${sf == k ? 'on' : ''}">${r[0]} ${S.bugs.filter(r[1]).length}</button>`).join('')}</div>${A.length || C.length ? `<div class="row sticky"><button class="btn" data-a="sellgo" ${C.length ? '' : 'disabled'}>${C.length ? `出售 ${C.length} 個，得 ${sum.toLocaleString('zh-TW')} 金幣` : '還沒選'}</button></div><div class="hs rack">${A.map(b => `<button class="card ${cart.has(b.i) ? 'on' : ''}" data-ct="${b.i}">${b.st == 'adult' || b.st == 'dorm' ? thumb(vk(b), b.sex) : rkB(b.sp) + stagePic(b.st)}<b>${nm(b)}</b><span>${label(b)}${b.st == 'dorm' ? '，蟄伏' : ''}${b.win ? `，${b.win} 勝` : ''}${wildOf(b) ? `<br>野生・${wildOf(b)[0]}` : ''}<br>${price(b).toLocaleString('zh-TW')} 金幣</span></button>`).join('')}</div>` : '<p class="sm">這一類目前沒有可以賣的。</p>'}`;
 }
@@ -345,8 +362,9 @@ const spend = k => { if (!S.use[k] || !S.inv[k]) return false; S.inv[k]--; S.use
 function tool(k) {
   if (k == 'net' || k == 'lamp') { aimDlg().then(() => { uiGo(); $('sheet').scrollTop = 0; }); return; }
   if (k == 'bait' || k == 'jelly' || k == 'spirit') { S.use[k] = !S.use[k]; k == 'bait' ? uiGo() : uiFight(); save(); return; }
-  const b = cur(); if (!b || !S.inv[k]) return; const key = k == 'fungus' ? 'bt' : 'lx'; if ((b[key] || 0) >= 2) { toast('這一隻已經用過 2 份了'); return; }
-  b[key] = (b[key] || 0) + 1; S.inv[k]--; if (k == 'fungus') { b.food = 100; toast('換進高級菌瓶，羽化時會更大隻'); } else { b.ext = (b.ext || 0) + 30; toast('壽命延長 30 天'); } sound.ok(); uiRaise(); save();
+  const b = cur(); if (!b || !S.inv[k]) return; if (MED[k]) { if (!isL(b.st) || b.md || !MED[k].ok(b)) return; S.inv[k]--; b.md = { k, d: 30 }; b.food = 100; sound.ok(); toast(`換上${ITEMS[k][0]}，可以用 30 天`); uiRaise(); save(); return; }
+  const key = 'lx'; if ((b[key] || 0) >= 2) { toast('這一隻已經用過 2 份了'); return; }
+  b[key] = (b[key] || 0) + 1; S.inv[k]--; b.ext = (b.ext || 0) + 30; toast('壽命延長 30 天'); sound.ok(); uiRaise(); save();
 }
 
 // ═════ 抽獎 ═════
@@ -782,6 +800,6 @@ function frame(now) {
   if (mode != 'field' && mode != 'battle' && Math.floor(now / 90) != gp) { gp = Math.floor(now / 90); doThumb(); }
 }
 const h = window.claude?.hot; h?.snapshot?.(() => S);
-const boot = d => { if (d && d.v) load(d); sel = S.bugs[0]?.i; show('home'); if (S.gift) { toast(`新增金幣與商店！依你打過的 ${S.rank} 關，補發 ${S.gift.toLocaleString('zh-TW')} 金幣`, 6000); delete S.gift; save(); } requestAnimationFrame(frame); if (location.protocol == 'file:') window.__g = { S: () => S, E, enter, F: () => F, P: () => P, lookAt, grab, macro: () => macro, startFight, play, B: () => B, show, stepDay, uiRaise, dx, newBug, uiDex, uiFight, setSel: i => { sel = i; }, special, fit: () => fitScale(), FX, uiShop, price, finish, buy, sell, tool, load, prize, mateDlg, lay, childV, stock, vk, nm, blueP, wildOf, cnt, tasks, claim, draw, rollG, slots, mkBug, uiTask, prizePool, weekly, EVENTS, DAILY, GOALS, rwTxt, thumb }; };
+const boot = d => { if (d && d.v) load(d); sel = S.bugs[0]?.i; show('home'); if (S.gift) { toast(`新增金幣與商店！依你打過的 ${S.rank} 關，補發 ${S.gift.toLocaleString('zh-TW')} 金幣`, 6000); delete S.gift; save(); } requestAnimationFrame(frame); if (location.protocol == 'file:') window.__g = { S: () => S, E, enter, F: () => F, P: () => P, lookAt, grab, macro: () => macro, startFight, play, B: () => B, show, stepDay, uiRaise, dx, newBug, uiDex, uiFight, setSel: i => { sel = i; }, special, fit: () => fitScale(), FX, uiShop, price, finish, buy, sell, tool, load, prize, mateDlg, lay, childV, stock, vk, nm, blueP, wildOf, cnt, tasks, claim, draw, rollG, slots, mkBug, uiTask, prizePool, weekly, EVENTS, DAILY, GOALS, rwTxt, thumb, weigh, gram, MED, wMax }; };
 h?.ready ? h.ready(boot) : boot(h?.data);
 }

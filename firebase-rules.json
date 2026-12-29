@@ -1,0 +1,51 @@
+{
+  "rules": {
+    "saves": {
+      "$u": {
+        ".read": "auth != null && auth.uid === $u",
+        ".write": "auth != null && auth.uid === $u",
+        "t": { ".validate": "newData.isNumber()" },
+        "d": { ".validate": "newData.isString() && newData.val().length < 1500000" },
+        "$x": { ".validate": false }
+      }
+    },
+    "queue": {
+      ".read": "auth != null",
+      "$u": {
+        ".write": "auth != null && (auth.uid === $u || (!newData.exists() && data.child('t').val() < now - 60000))",
+        "t": { ".validate": "newData.val() === now" },
+        "pw": { ".validate": "newData.isNumber()" },
+        "p": { ".validate": "newData.isString() && newData.val().length < 400" },
+        "m": {
+          ".write": "auth != null && !data.exists() && data.parent().child('p').exists() && newData.isString()",
+          ".validate": "!data.exists() && newData.isString() && newData.val().length < 40"
+        },
+        "$x": { ".validate": false }
+      }
+    },
+    "rooms": {
+      "$r": {
+        ".read": "auth != null && (data.child('a').val() === auth.uid || data.child('b').val() === auth.uid)",
+        ".write": "auth != null && ((!data.exists() && newData.child('b').val() === auth.uid && newData.child('a').val() !== auth.uid) || (!newData.exists() && (data.child('a').val() === auth.uid || data.child('b').val() === auth.uid)))",
+        "a": { ".validate": "newData.isString() && newData.val().length < 130" },
+        "b": { ".validate": "newData.isString() && newData.val().length < 130" },
+        "pa": { ".validate": "newData.isString() && newData.val().length < 400" },
+        "pb": { ".validate": "newData.isString() && newData.val().length < 400" },
+        "t": { ".validate": "newData.val() === now" },
+        "c": { "$n": { "$s": {
+          ".write": "auth != null && !data.exists() && ($s === 'a' || $s === 'b') && root.child('rooms/' + $r + '/' + $s).val() === auth.uid",
+          ".validate": "newData.isString() && newData.val().length === 64"
+        } } },
+        "v": { "$n": { "$s": {
+          ".write": "auth != null && !data.exists() && ($s === 'a' || $s === 'b') && root.child('rooms/' + $r + '/' + $s).val() === auth.uid && root.child('rooms/' + $r + '/c/' + $n + '/a').exists() && root.child('rooms/' + $r + '/c/' + $n + '/b').exists()",
+          ".validate": "newData.isString() && newData.val().length === 26"
+        } } },
+        "q": { "$s": {
+          ".write": "auth != null && ($s === 'a' || $s === 'b') && root.child('rooms/' + $r + '/' + $s).val() === auth.uid",
+          ".validate": "newData.val() === 1"
+        } },
+        "$x": { ".validate": false }
+      }
+    }
+  }
+}

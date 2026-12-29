@@ -1,0 +1,780 @@
+// 介面翻譯：中文|English|日本語，{0} 是會變動的部分
+I18N.ui(String.raw`
+起始夥伴|Starter partner|最初の相棒
+青藍型態|Blue form|ブルー型
+鞘翅底色變成青藍色，非常少見。野外白天比較容易遇到，但機率仍然很低，用指定採集捕蟲網或昆蟲燈找長戟時會提高到 4 倍；也可能在繁殖時出現。|The wing cases turn blue. Very rare. Slightly easier to meet by day, but still unlikely; hunting a Hercules with the targeted net or lamp makes it 4 times likelier. It can also appear through breeding.|上翅の地色が青くなる、とても珍しい型。昼のほうが出会いやすいものの確率は低く、指定採集の網やライトでヘラクレスを狙うと4倍になる。繁殖で生まれることもある。
+Bull 血統|Bull line|ブル血統
+人工選育的血統，胸角極短極粗，體長也比較短。野外遇不到，只在商店出現。|A captive-bred line with a very short, very thick thoracic horn and a shorter body. Never found wild, only in the shop.|人工的に選別された血統。胸角が極端に短く太く、体長も短め。野外にはおらず、ショップにだけ出る。
+檸檬血統|Lemon line|レモン血統
+鞘翅是乾淨的檸檬黃，幾乎沒有黑斑。野外遇不到，只在商店出現。外觀是遊戲依名稱設計的。|Clean lemon-yellow wing cases with almost no black spots. Never found wild, only in the shop. Its look is the game's own take on the name.|上翅はきれいなレモン色で、黒斑がほとんどない。野外にはおらず、ショップにだけ出る。見た目は名前をもとにしたゲーム独自のもの。
+紅色型|Red form|レッド型
+藍色型|Blue form|ブルー型
+紫色型|Purple form|パープル型
+綠色型|Green form|グリーン型
+全身帶金屬光澤的紅色。比綠色少見，野外大約每 6 隻有 1 隻，售價是綠色的 5 倍。|Metallic red all over. Rarer than green: about 1 in 6 in the wild, and worth 5 times as much.|全身が金属光沢のある赤。グリーンより珍しく、野外では約6匹に1匹。値段はグリーンの5倍。
+寶藍色的個體。野外大約每 30 隻有 1 隻，售價是綠色的 25 倍。|Sapphire blue. About 1 in 30 in the wild, worth 25 times a green one.|サファイアブルーの個体。野外では約30匹に1匹。値段はグリーンの25倍。
+藍紫色的個體，最難遇到，野外大約每 150 隻才有 1 隻，售價是綠色的 125 倍。|Violet-blue and the hardest to find: about 1 in 150 in the wild, worth 125 times a green one.|青紫色で最も出会いにくい。野外では約150匹に1匹。値段はグリーンの125倍。
+這台裝置的瀏覽器不支援 WebGL2，無法顯示 3D 畫面。|This browser does not support WebGL2, so the 3D view cannot be shown.|このブラウザはWebGL2に対応していないため、3D画面を表示できません。
+第 {0} 年 {1} 月 {2} 日|Year {0}, month {1}, day {2}|{0}年目 {1}月{2}日
+雄|Male|オス
+雌|Female|メス
+雄蟲|Male|オス
+雌蟲|Female|メス
+金龜|Scarabs|コガネムシ
+採集|Collect|採集
+飼育|Rear|飼育
+對戰|Battle|対戦
+商店|Shop|お店
+圖鑑|Guide|図鑑
+標本|Case|標本
+任務|Tasks|任務
+甲蟲山林|Beetle Forest|甲虫の森
+飼育中 {0} 隻，圖鑑 {1}／{2} 種，擂台勝過 {3}／{4} 位對手，身上有 {5} 金幣。|{0} in your care, {1}/{2} species recorded, {3}/{4} rivals beaten, {5} coins in hand.|飼育中{0}匹、図鑑{1}／{2}種、勝ち抜き{3}／{4}人、所持金{5}コイン。
+飼育中 {0} 隻，圖鑑 {1}／{2} 種，身上有 {3} 金幣|{0} in your care, {1}/{2} species recorded, {3} coins|飼育中{0}匹、図鑑{1}／{2}種、所持金{3}コイン
+進森林採集|Go collecting|森へ採集に行く
+看看飼育箱|Check the rearing shelf|飼育箱を見る
+逛商店|Visit the shop|ショップへ
+進度存在這台裝置的瀏覽器裡。|Progress is stored in this device's browser.|進行状況はこの端末のブラウザに保存されます。
+進度會自動同步到你的帳號。|Progress syncs to your account automatically.|進行状況は自動でアカウントに同期されます。
+備份或還原存檔|Back up or restore|バックアップ・復元
+林子裡有動靜|Something stirs in the woods|森で何かが動いた
+從採集開始|Start by collecting|まずは採集から
+備份或還原|Back up or restore|バックアップ・復元
+複製下面的存檔碼收好。要還原時，把碼貼進來再按「還原」。|Copy the save code below and keep it safe. To restore, paste a code here and press Restore.|下のセーブコードをコピーして保管してください。復元するときはコードを貼り付けて「復元」を押します。
+還原|Restore|復元
+複製|Copy|コピー
+關閉|Close|閉じる
+已複製存檔碼|Save code copied|セーブコードをコピーしました
+無法自動複製，請長按文字手動複製|Could not copy. Press and hold the text to copy it.|自動でコピーできません。文字を長押ししてコピーしてください
+存檔已還原|Save restored|セーブを復元しました
+存檔碼無法讀取，請確認有完整貼上|That code could not be read. Check that you pasted all of it.|コードを読み取れません。全部貼り付けたか確認してください
+指定要找的甲蟲|Choose your target|狙う甲虫を選ぶ
+用掉 1 份{0}。選好後進森林才會消耗，可以先更換或取消。|Uses 1 {0}. It is only spent when you enter the forest, so you can still change or cancel.|{0}を1つ使います。消費されるのは森に入ったときなので、変更や取消もできます。
+全部|All|すべて
+{0} 月才有成蟲|Adults only in months {0}|成虫は{0}月のみ
+已記錄|Recorded|記録済み
+尚未採集|Not collected yet|未採集
+取消指定|Clear target|指定を取り消す
+關上|Close|閉じる
+要去哪座林子？|Which forest?|どの森へ行く？
+白天|Day|昼
+夜晚（成蟲較多）|Night (more adults)|夜（成虫が多い）
+選擇甲蟲|Choose a beetle|甲虫を選ぶ
+下面只列出有{0}的林子，也比較容易遇到大型個體。{1}|Only forests with {0} are listed, and large ones are more likely. {1}|{0}がいる森だけを表示しています。大型個体にも出会いやすくなります。{1}
+這趟每隻是青藍型態的機率提高到 {0}%。|This trip, each one has a {0}% chance of being the blue form.|今回は1匹ごとに{0}%の確率でブルー型になります。
+牠是保育類，就算指定，每次遇到成蟲也只有一成機會是牠，可能整趟都沒遇到。|It is protected: even when targeted, only 1 adult in 10 will be this species, so you may not meet one at all.|保護種のため、指定しても成虫に出会うたび1割の確率でしか現れません。1匹も会えないこともあります。
+白天才有|Day only|昼のみ
+成蟲季|Adult season|成虫の時期
+只有幼蟲|Larvae only|幼虫のみ
+未採集|Not collected|未採集
+保育|Protected|保護
+限白天|day only|昼限定
+走進林子…|Entering the forest…|森へ入っています…
+朽木|Rotten log|朽ち木
+腐葉層|Leaf litter|落ち葉
+指定：{0}|Target: {0}|指定：{0}
+怎麼找甲蟲|How to find beetles|甲虫の探し方
+左下搖桿移動，拖曳畫面轉頭。樹液發酵味越濃，代表離採集點越近。|Move with the stick at lower left and drag to look around. The stronger the smell of fermenting sap, the closer you are.|左下のスティックで移動し、画面をドラッグして見回します。樹液の匂いが濃いほど採集ポイントに近づいています。
+走太快會嚇到牠們。甲蟲受驚會縮腳掉落，所以靠近時請輕推搖桿慢慢走。|Moving fast scares them, and a startled beetle tucks its legs and drops. Push the stick gently as you get close.|速く歩くと驚かせてしまい、甲虫は脚を縮めて落ちます。近づくときはスティックを軽く倒してゆっくり歩きましょう。
+開始找|Start looking|探しはじめる
+{0}，採集箱 {1}／{2}|{0}, box {1}/{2}|{0}、採集箱 {1}／{2}
+{0}，採集箱 {1}／{2}。{3}|{0}, box {1}/{2}. {3}|{0}、採集箱 {1}／{2}。{3}
+夜晚|Night|夜
+腳步太重，甲蟲縮腳掉進草叢了|Too heavy a step: the beetle dropped into the grass|足音が大きすぎて、甲虫が草むらに落ちた
+翻找朽木|Search the log|朽ち木を探す
+撥開落葉|Part the leaves|落ち葉をかき分ける
+靠近看|Look closer|近くで見る
+太吵了，放慢腳步|Too loud, slow down|うるさい、ゆっくり歩こう
+發酵味很濃，就在附近|Strong sap smell, very close|匂いが濃い、すぐ近くだ
+聞到淡淡發酵味|A faint smell of sap|かすかに樹液の匂いがする
+味道很淡，換個方向走|Barely any smell, try another way|匂いが薄い、別の方向へ
+這片林子都找過了|You have searched this whole forest|この森はもう探し終えた
+牠已經跑掉了|It has already gone|もう逃げてしまった
+只有螞蟻和蛾在吸樹液|Only ants and moths at the sap|樹液にはアリとガだけ
+白布上只有小蛾|Only small moths on the sheet|白い布には小さなガだけ
+木屑裡沒有蟲，把樹皮蓋回去|Nothing in the wood; you put the bark back|木くずの中には何もいない。樹皮を戻した
+落葉底下是空的，把葉子鋪回去|Nothing under the leaves; you spread them back|落ち葉の下は空だった。葉を戻した
+{0}，指針進入金色區時出手|{0}. Grab when the needle is in the gold zone|{0}。針が金色に入ったら捕まえよう
+{0}，動作放輕|{0}. Be gentle|{0}。そっと扱おう
+是蛹室|A pupal chamber|蛹室だ
+蛹的身體正在重組，挖出來很容易羽化失敗。把木頭輕輕蓋回去，讓牠留在原地。|A pupa is rebuilding its body, and digging it out often ruins emergence. Put the wood back gently and leave it be.|蛹の体は作り変わる途中で、掘り出すと羽化に失敗しやすい。木をそっと戻して、そのままにしておこう。
+蓋回去|Cover it up|元に戻す
+牠鬆腳掉落，鑽進落葉裡了|It let go and vanished into the leaves|脚を離して落ち、落ち葉にもぐった
+牠抓緊樹皮不放，還有 {0} 次機會|It clings to the bark. {0} tries left|樹皮にしがみついている。あと{0}回
+再輕一點，還有 {0} 次機會|Gently! {0} tries left|もっとやさしく。あと{0}回
+極稀有！|Extremely rare! |超レア！
+新發現：|New find: |新発見：
+鞘翅是青藍色的！這種個體非常少見。|Its wing cases are blue! Very few look like this.|上翅が青い！とても珍しい個体です。
+{0}，體長 {1} mm{2}。|{0}, {1} mm{2}.|{0}、体長{1} mm{2}。
+，個人紀錄|, a personal best|、自己記録
+{0}，性別要等長大才看得出來。|{0}. Its sex shows only when it is older.|{0}。性別は成長しないとわかりません。
+採集箱或飼育架已滿，這次只能記錄後放走。|Your box or shelf is full, so you can only record it and let it go.|採集箱か飼育棚がいっぱいです。今回は記録して逃がします。
+記錄後放走|Record and release|記録して逃がす
+帶回飼育|Take it home|持ち帰る
+放走|Release|逃がす
+下山回家？|Head home?|山を下りる？
+採集箱裡有 {0} 隻。離開後這片林子會重新分布。|You have {0} in the box. The forest resets once you leave.|採集箱に{0}匹います。離れると森の配置は変わります。
+下山|Head home|下りる
+繼續找|Keep looking|探し続ける
+成蟲|Adults|成虫
+幼蟲|Larvae|幼虫
+卵與蛹|Eggs & pupae|卵と蛹
+要照顧|Needs care|世話が必要
+{0}吃{1}長得特別好，體重額外增加 {2}%！|{0} thrived on {1}: {2}% extra weight!|{0}は{1}でよく育ち、体重が{2}%多く増えました！
+{0}的{1}用完了，這次體重沒有額外增加。|{0} has used up its {1}. No extra weight this time.|{0}の{1}がなくなりました。今回は体重の上乗せなし。
+{0}（{1}）沒有撐過來。檢查溫度、濕度與食物，下次會更好。|{0} ({1}) did not make it. Check temperature, humidity and food for next time.|{0}（{1}）は生き残れませんでした。温度・湿度・エサを見直しましょう。
+{0} {1} mm 走完一生，已製成標本，收進標本櫃。|{0}, {1} mm, reached the end of its life and now rests in your case.|{0} {1} mmは一生を終え、標本になりました。
+{0}的卵孵化了，白色小幼蟲開始吃土。|A {0} egg hatched; the little white larva has started eating.|{0}の卵が孵化し、白い幼虫が土を食べはじめました。
+{0}蛻皮，進入二齡。|{0} moulted into its second instar.|{0}が脱皮して2齢になりました。
+{0}蛻皮，進入三齡，食量大增。|{0} moulted into its third instar and eats far more.|{0}が脱皮して3齢になり、食べる量が増えました。
+{0}做好蛹室，身體變黃發皺，進入前蛹期。|{0} built its chamber, turned yellow and wrinkled, and is now a prepupa.|{0}が蛹室を作り、体が黄色くしわになって前蛹になりました。
+{0}化蛹了，{1}。|{0} pupated: {1}.|{0}が蛹になりました。{1}。
+看得出角或大顎的雛形，是雄蟲|horns or mandibles are showing, a male|角や大アゴの形が見える、オスです
+沒有長角，是雌蟲|no horns, a female|角がない、メスです
+{0}羽化成功！{1} {2} mm，先讓牠在蛹室裡硬化。|{0} emerged! {1}, {2} mm. Let it harden in the chamber first.|{0}が羽化に成功！{1} {2} mm。蛹室で体が固まるのを待ちましょう。
+{0}結束蟄伏開始進食，可以對戰和配對了。|{0} has started feeding and is ready to battle and breed.|{0}が後食を始めました。対戦とペアリングができます。
+{0}的食物快吃完了。|{0} is almost out of food.|{0}のエサがなくなりそうです。
+{0}的飼育箱太乾了，該噴水。|{0}'s box is too dry and needs misting.|{0}の飼育箱が乾いています。霧吹きをしましょう。
+另外還有 {0} 件變化。|And {0} more changes.|ほかに{0}件の変化があります。
+正在使用{0}|Using {0}|{0}を使用中
+剩 {0} 天。期滿有 {1}% 機率讓體重額外增加 10–20%。|{0} days left. When it ends there is a {1}% chance of 10–20% extra weight.|残り{0}日。終了時に{1}%の確率で体重が10〜20%多く増えます。
+鍬形蟲|Stag beetles|クワガタ
+菌瓶和木屑|fungus jars and wood flakes|菌糸ビンと木くず
+兜土和木屑|beetle soil and wood flakes|マットと木くず
+商店有賣幼蟲飼料，牠可以用{0}，有機率讓體重額外增加。|The shop sells larva food. This one can use {0} for a chance at extra weight.|ショップで幼虫のエサを売っています。この幼虫には{0}が使え、体重が多く増えることがあります。
+飼育箱是空的|The shelf is empty|飼育箱は空です
+到森林裡找成蟲或幼蟲，帶回來就能開始養。|Find an adult or larva in the forest and bring it home to begin.|森で成虫か幼虫を見つけて持ち帰れば飼育を始められます。
+過 1 天|1 day|1日進める
+過 1 週|1 week|1週間
+過 1 個月|1 month|1か月
+溫度|Temp.|温度
+適溫 {0}–{1}°C，濕度 55–88%。幼蟲期照顧得越好，羽化後體型越大。|Best at {0}–{1}°C and 55–88% humidity. The better a larva is cared for, the larger the adult.|適温{0}〜{1}°C、湿度55〜88%。幼虫期の世話が良いほど、大きな成虫になります。
+噴水|Mist|霧吹き
+自動照顧：{0}|Auto care: {0}|おまかせ世話：{0}
+出售：{0} 金幣|Sell: {0} coins|売る：{0}コイン
+野放|Release|野に放す
+飼育架 {0}／{1}|Shelf {0}/{1}|飼育棚 {0}／{1}
+擴充格數|Add slots|枠を増やす
+全部噴水|Mist all|全部に霧吹き
+全部餵食|Feed all|全部にエサ
+野生{0}個體，售價 {1} 倍|Wild, from {0}: price ×{1}|野生（{0}）、売値{1}倍
+保育類|Protected|保護種
+卵|Egg|卵
+一齡|1st|1齢
+二齡|2nd|2齢
+三齡|3rd|3齢
+一齡幼蟲|1st-instar larva|1齢幼虫
+二齡幼蟲|2nd-instar larva|2齢幼虫
+三齡幼蟲|3rd-instar larva|3齢幼虫
+前蛹|Prepupa|前蛹
+蛹|Pupa|蛹
+蟄伏|Resting|休眠
+羽化|Emerged|羽化
+羽化・蟄伏|Emerged, resting|羽化・休眠
+羽化出土第 {0} 天，壽命約 {1} 天|Day {0} as an adult; lives about {1} days|成虫になって{0}日目、寿命は約{1}日
+這個階段第 {0} 天，約 {1} 天後{2}|Day {0} of this stage; about {1} days until it {2}|この段階の{0}日目、約{1}日後に{2}
+孵化|hatches|孵化
+蛻皮|moults|脱皮
+做蛹室|builds its chamber|蛹室づくり
+化蛹|pupates|蛹化
+開始進食|starts feeding|後食開始
+濕度|Humidity|湿度
+體重|Weight|体重
+額外 +{0}%|+{0}% extra|上乗せ +{0}%
+腐植土|Soil|マット
+果凍|Jelly|ゼリー
+健康|Health|健康
+成長|Growth|成長
+{0} 分|{0} pts|{0}点
+換果凍|New jelly|ゼリー交換
+換腐植土|New soil|マット交換
+換{0}|Change {0}|{0}を交換
+選擇配對|Choose a mate|ペアリング
+開|On|オン
+關|Off|オフ
+這一類目前沒有。|Nothing here right now.|今はいません。
+虛弱|weak|衰弱
+餓了|hungry|空腹
+要先吃飽|must eat first|先に食べさせて
+已產完卵|has finished laying|産卵終了
+選雄蟲|Choose a male|オスを選ぶ
+選雌蟲|Choose a female|メスを選ぶ
+還能產卵 {0} 次|can lay {0} more times|あと{0}回産卵可
+{0} 勝|{0} wins|{0}勝
+雌雄各選一隻。|Pick one male and one female.|オスとメスを1匹ずつ選んでください。
+子代的顏色各有 35% 像爸爸或媽媽，其餘照野外機率出現。|Each young has a 35% chance of the father's colour and 35% of the mother's; the rest follow wild odds.|子の色は35%ずつ父親似・母親似になり、残りは野外と同じ確率です。
+子代全部是 {0}。|All young will be {0}.|子はすべて{0}になります。
+子代約 {0}% 會是青藍型態。{1}|About {0}% of the young will be the blue form. {1}|子の約{0}%がブルー型になります。{1}
+子代約 {0}% 會是青藍型態。|About {0}% of the young will be the blue form.|子の約{0}%がブルー型になります。
+血統要雙親相同才會留下。|A line is kept only if both parents share it.|血統は両親が同じときだけ受け継がれます。
+另一隻不是 {0}，子代不會保留血統。|The other is not {0}, so the young will not keep the line.|相手が{0}ではないため、血統は残りません。
+雙親體型越好，子代越有機會長得大。|The better the parents, the better the young's chance to grow large.|両親の体格が良いほど、子も大きく育ちやすくなります。
+{0}配對|Pair {0}|{0}のペアリング
+配對產卵|Pair and lay|ペアリングして産卵
+取消|Cancel|キャンセル
+飼育架滿了，先整理出空位|The shelf is full. Make some room first|飼育棚がいっぱいです。先に空きを作ってください
+自家累代|Home-bred|自家累代
+配對成功，雌蟲鑽進土裡產下 {0} 顆卵|Paired! The female dug in and laid {0} eggs|ペアリング成功。メスが土にもぐり{0}個の卵を産みました
+有點太濕了，會悶|A bit too wet and stuffy|少し湿りすぎです
+現在換土會弄壞蛹室|Changing soil now would break the chamber|今マットを替えると蛹室が壊れます
+{0}期要靜置，震動和翻動都可能造成羽化不全。這個階段牠不進食，不需要換土。|Leave a {0} undisturbed: shaking or turning can spoil emergence. It is not eating, so it needs no new soil.|{0}の時期は動かさないこと。振動や掘り返しは羽化不全の原因になります。エサも食べないのでマット交換は不要です。
+好，不動牠|OK, leave it|そっとしておく
+還是要換|Change it anyway|それでも替える
+蛹室塌了，牠受到驚擾|The chamber collapsed and it was disturbed|蛹室が崩れ、驚かせてしまった
+換上新鮮果凍|Fresh jelly added|新しいゼリーに替えました
+補上新的{0}，並清掉糞便|Topped up {0} and cleared the droppings|新しい{0}を足し、フンを取り除きました
+換上新的腐植土，並清掉糞便|New soil in, droppings cleared|新しいマットに替え、フンを取り除きました
+每一箱都噴到剛好的濕度|Every box misted to the right humidity|すべての箱をちょうどよい湿度にしました
+{0} 隻都換上新食物，前蛹和蛹沒有驚動|Fresh food for {0}; prepupae and pupae left alone|{0}匹のエサを交換。前蛹と蛹には触れていません
+助手會維持基本環境，但成長分數上限較低|A helper keeps things steady, but the growth score is capped lower|助手が環境を保ちますが、成長点の上限は低めです
+改回親自照顧|Back to hands-on care|自分で世話をします
+野放這隻{0}？|Release this {0}?|この{0}を放しますか？
+放走後就不能再找回來。真實世界裡，養過的蟲或外來種請不要野放，會影響當地族群。|You cannot get it back. In real life, never release captive or non-native beetles; they can harm local populations.|放すと戻ってきません。現実では、飼育した虫や外来種を放さないでください。地元の個体群に影響します。
+在遊戲中野放|Release in the game|ゲーム内で放す
+牠爬進林子裡了|It crawled off into the woods|森の中へ歩いていきました
+強化果凍|Power jelly|パワーゼリー
+下一場對戰體力多 20%|20% more stamina in the next battle|次の対戦で体力+20%
+鬥志果凍|Spirit jelly|闘志ゼリー
+下一場開場就有 2 格鬥志|Start the next battle with 2 spirit|次の対戦を闘志2で開始
+香蕉誘餌|Banana bait|バナナトラップ
+下次採集蟲比較多，也比較不怕吵|More beetles next trip, and they scare less|次の採集で虫が増え、音にも驚きにくい
+指定採集捕蟲網|Targeted net|指定採集の網
+指定一種甲蟲，這趟遇到的成蟲都會是牠（保育類只有一成），而且比較容易遇到大型個體。指定長戟時，青藍型態機率提高到 4 倍。只能在白天用，用一次就消耗|Pick a species and every adult this trip will be it (1 in 10 if protected), with better odds of a large one. For Hercules, the blue form is 4 times likelier. Day only, single use|1種を指定すると、その回の成虫はすべてその種になり（保護種は1割）、大型にも出会いやすい。ヘラクレスならブルー型の確率が4倍。昼専用、1回で消費
+白天採集|Day trip|昼の採集
+指定採集昆蟲燈|Targeted lamp|指定採集のライト
+指定一種甲蟲，這趟遇到的成蟲都會是牠（保育類只有一成），而且比較容易遇到大型個體。指定長戟時，青藍型態機率提高到 4 倍。只能在夜晚用，用一次就消耗|Pick a species and every adult this trip will be it (1 in 10 if protected), with better odds of a large one. For Hercules, the blue form is 4 times likelier. Night only, single use|1種を指定すると、その回の成虫はすべてその種になり（保護種は1割）、大型にも出会いやすい。ヘラクレスならブルー型の確率が4倍。夜専用、1回で消費
+夜晚採集|Night trip|夜の採集
+長壽果凍|Longevity jelly|長寿ゼリー
+給一隻成蟲，壽命延長 30 天。每隻最多 2 份|Gives one adult 30 more days. Up to 2 each|成虫1匹の寿命を30日延ばす。1匹2個まで
+活力噴霧|Vitality spray|元気スプレー
+買下立刻使用，所有蟲的健康回到 100%|Used at once; restores everyone to 100% health|買うとすぐ使用。全個体の健康が100%に戻る
+立即|Instant|即時
+菌瓶|Fungus jars|菌糸ビン
+限鍬形蟲|Stag beetles only|クワガタ専用
+初級菌瓶|Basic fungus jar|初級菌糸ビン
+中級菌瓶|Mid-grade fungus jar|中級菌糸ビン
+高級菌瓶|Premium fungus jar|高級菌糸ビン
+兜土|Beetle soil|カブトマット
+限兜蟲與金龜|Rhinos and scarabs only|カブト・コガネ専用
+基礎土|Basic soil|基本マット
+大兜土|Giant-beetle soil|大型カブトマット
+黃金大兜土|Golden giant-beetle soil|黄金カブトマット
+木屑|Wood flakes|木くず
+所有幼蟲|All larvae|すべての幼虫
+產木屑|Laying-wood flakes|産卵木くず
+一次發酵木屑|Once-fermented flakes|一次発酵木くず
+高發酵木屑|Fully fermented flakes|完熟発酵木くず
+下一個月有 {0}% 機率讓幼蟲體重額外增加 10–20%|{0}% chance of 10–20% extra larval weight after one month|1か月後、{0}%の確率で幼虫の体重が10〜20%多く増える
+CITES 附錄二|CITES Appendix II|CITES附属書II
+日本國指定天然紀念物、國內稀有野生動植物種|Japanese Natural Monument and nationally rare species|日本の天然記念物・国内希少野生動植物種
+日本國內稀有野生動植物種|Japanese nationally rare species|国内希少野生動植物種（日本）
+臺灣第二級保育類（珍貴稀有）|Taiwan protected species, category II|台湾の保護種・第2級
+臺灣第三級保育類|Taiwan protected species, category III|台湾の保護種・第3級
+中國國家二級保護|China national protection, class II|中国の国家二級保護動物
+泰國保護類昆蟲|Protected insect in Thailand|タイの保護昆虫
+法國瓜德羅普保護昆蟲|Protected in Guadeloupe, France|仏領グアドループの保護昆虫
+法國馬丁尼克保護昆蟲|Protected in Martinique, France|仏領マルティニークの保護昆虫
+巴西巴伊亞州瀕危物種名單（易危）|Bahia (Brazil) threatened list, Vulnerable|ブラジル・バイーア州の絶滅危惧種リスト（危急）
+歐盟棲地指令附錄二|EU Habitats Directive, Annex II|EU生息地指令 附属書II
+所屬的歐洲深山鍬形蟲列入歐盟棲地指令附錄二|Its species, the European stag beetle, is on EU Habitats Directive Annex II|所属種のヨーロッパミヤマがEU生息地指令の附属書IIに掲載
+商店購入|Bought in the shop|ショップで購入
+競標得標|Won at auction|オークションで落札
+任務獎勵|Task reward|任務の報酬
+買東西|Buy|買う
+抽獎|Draw|くじ
+賣甲蟲|Sell|売る
+競標|Auction|競売
+再過 {0} 天換一批，也可以花金幣馬上換。Bull 血統和檸檬血統只在這裡買得到。|New stock in {0} days, or refresh now for coins. The Bull and Lemon lines are only sold here.|あと{0}日で入れ替え。コインですぐ入れ替えることもできます。ブル血統とレモン血統はここだけの販売です。
+立即換一批：{0} 金幣|Refresh now: {0} coins|今すぐ入れ替え：{0}コイン
+道具|Items|道具
+幼蟲飼料：{0}|Larva food: {0}|幼虫のエサ：{0}
+{0} 金幣|{0} coins|{0}コイン
+手上有 {0} 份|You have {0}|所持 {0}個
+已售出|Sold|売り切れ
+點選要賣的個體，可以跨分類一起選。成蟲體型越大、勝場越多越值錢；卵、幼蟲和蛹越接近成蟲，價錢越高。野生個體比飼育品貴：{0}；列入保育名單的種類再乘 {1}。|Tap the ones to sell, across categories if you like. Larger adults with more wins are worth more; eggs, larvae and pupae gain value as they near adulthood. Wild ones beat captive-bred: {0}; protected species are multiplied by a further {1}.|売る個体をタップ。分類をまたいで選べます。成虫は大きいほど、勝ち数が多いほど高値。卵・幼虫・蛹は成虫に近いほど高くなります。野生は飼育品より高値：{0}。保護種はさらに{1}倍。
+{0} {1} 倍|{0} ×{1}|{0}{1}倍
+出售 {0} 個，得 {1} 金幣|Sell {0} for {1} coins|{0}匹売って{1}コイン
+還沒選|None selected|未選択
+野生・{0}|Wild · {0}|野生・{0}
+這一類目前沒有可以賣的。|Nothing to sell in this category.|この分類に売れるものはありません。
+ {0} 個個體|{0} beetles|{0}匹
+{0} 個個體|{0} beetles|{0}匹
+零售{0}？|Sell {0} at retail?|{0}を小売で売りますか？
+批發{0}？|Sell {0} wholesale?|{0}を卸売で売りますか？
+可以得到 {0} 金幣，賣掉後就要不回來了。|You will get {0} coins. This cannot be undone.|{0}コインになります。売ると取り戻せません。
+賣掉之後就沒有雄蟲可以上場了。|You will have no male left to battle.|売ると対戦に出せるオスがいなくなります。
+{0}在現實中列入保育名單，野生個體不能隨意採集或買賣。這裡只是遊戲。|{0}: protected in real life, where wild ones may not be freely collected or traded. This is only a game.|{0}は現実では保護対象で、野生個体を自由に採集・売買できません。これはゲームの中だけの話です。
+出售|Sell|売る
+收到 {0} 金幣|Received {0} coins|{0}コインを受け取りました
+每隻都很健康，先不用買|Everyone is healthy, no need for that|みんな健康なので、まだ必要ありません
+全部的蟲都恢復活力了|Everyone is full of energy again|みんな元気になりました
+買了{0}，手上有 {1} 份|Bought {0}. You have {1}|{0}を買いました。所持{1}個
+要換掉這一批嗎？|Replace this stock?|この在庫を入れ替えますか？
+店裡還有{0}，換掉就買不到了。|The shop still has {0}. You cannot buy it after a refresh.|まだ{0}がいます。入れ替えると買えなくなります。
+照樣更換|Refresh anyway|入れ替える
+先不要|Not now|やめておく
+換上新的一批了|New stock is in|新しい在庫になりました
+買下{0}？|Buy {0}?|{0}を買いますか？
+{0}，{1} 金幣。|{0}, {1} coins.|{0}、{1}コイン。
+二齡幼蟲，性別要等長大才看得出來|2nd-instar larva; its sex shows only later|2齢幼虫、性別は成長しないとわかりません
+買下|Buy|買う
+已放進飼育架|Placed on your shelf|飼育棚に入れました
+這次用|using|今回使う
+不用|not using|使わない
+換上{0}，可以用 30 天|{0} in place for 30 days|{0}に替えました。30日間使えます
+這一隻已經用過 2 份了|This one has already had 2|この個体にはもう2個使いました
+壽命延長 30 天|Lifespan extended by 30 days|寿命が30日延びました
+{0} 級抽獎券|{0} draw ticket|{0}くじ券
+抽獎獲得|From a draw|くじで獲得
+飼育架空位不夠，需要 {0} 格。可以先賣掉幾隻，或在飼育頁擴充|Not enough room: you need {0} slots. Sell a few or add slots on the Rear page|飼育棚の空きが足りません（{0}枠必要）。何匹か売るか、飼育ページで枠を増やしてください
+抽獎結果|Draw results|くじの結果
+新記錄|New|新記録
+收進飼育架|Put on the shelf|飼育棚に入れる
+金幣抽獎|Coin draw|コインくじ
+抽出一隻成蟲，性別和體型隨機。十連抽保證至少 1 隻 SR 級以上。|Draws one adult of random sex and size. Ten at once guarantees at least one SR or better.|成虫が1匹当たります。性別と大きさはランダム。10連ではSR以上が1匹以上確定。
+抽 1 次：{0} 金幣|Draw 1: {0} coins|1回引く：{0}コイン
+抽 10 次：{0} 金幣|Draw 10: {0} coins|10回引く：{0}コイン
+抽獎券|Draw tickets|くじ券
+完成任務可以拿到。每一級的券只會抽出那一級的甲蟲。|Earned from tasks. Each ticket only draws beetles of its own grade.|任務でもらえます。各ランクの券からは、そのランクの甲虫だけが出ます。
+同一級裡每種機率相同。保育類、Bull 與檸檬血統、青藍型態不在獎池裡。|Within a grade every species is equally likely. Protected species, the Bull and Lemon lines and blue forms are not in the pool.|同じランク内の確率はすべて同じ。保護種、ブル・レモン血統、ブルー型は対象外です。
+{0} 種|{0} species|{0}種
+{0} 張，抽 1 次|{0} held, draw 1|{0}枚、1回引く
+0 張|0 held|0枚
+{0} 張|×{0}|{0}枚
+東亞|East Asia|東アジア
+東南亞|Southeast Asia|東南アジア
+南亞|South Asia|南アジア
+美洲|Americas|アメリカ
+非洲|Africa|アフリカ
+歐洲與大洋洲|Europe & Oceania|欧州・オセアニア
+歐洲・大洋洲|Europe & Oceania|欧州・オセアニア
+澳洲|Australia|オーストラリア
+大洋洲|Oceania|オセアニア
+歐洲|Europe|ヨーロッパ
+金幣|coins|コイン
+大型|large|大型
+採集 5 隻甲蟲|Collect 5 beetles|甲虫を5匹採集
+白天採集 3 隻|Collect 3 by day|昼に3匹採集
+夜晚採集 4 隻|Collect 4 at night|夜に4匹採集
+採到 1 隻大型個體（體長前三成）|Collect 1 large beetle (top 30% in length)|大型個体を1匹採集（体長上位3割）
+採到 2 隻 R 級以上的甲蟲|Collect 2 of grade R or better|R以上の甲虫を2匹採集
+採集 2 隻兜蟲|Collect 2 rhinoceros beetles|カブトムシ類を2匹採集
+採集 3 隻鍬形蟲|Collect 3 stag beetles|クワガタを3匹採集
+對戰獲勝 {0} 場|Win {0} battles|対戦で{0}勝
+賣出 3 隻甲蟲|Sell 3 beetles|甲虫を3匹売る
+配對產卵 1 次|Breed once|ペアリングで産卵1回
+配對產卵 2 次|Breed twice|ペアリングで産卵2回
+噴水或餵食 3 次|Mist or feed 3 times|霧吹きかエサやりを3回
+東亞里山週|East Asian Satoyama Week|東アジア里山ウィーク
+美洲雨林週|American Rainforest Week|アメリカ熱帯雨林ウィーク
+東南亞巨蟲週|Southeast Asian Giants Week|東南アジア巨大虫ウィーク
+非洲草原週|African Savanna Week|アフリカ草原ウィーク
+南亞山麓週|South Asian Foothills Week|南アジア山麓ウィーク
+歐洲與大洋洲週|Europe & Oceania Week|欧州・オセアニアウィーク
+在{0}採集 8 隻|Collect 8 in {0}|{0}で8匹採集
+採到 3 隻大型個體|Collect 3 large beetles|大型個体を3匹採集
+圖鑑記錄 {0} 種|Record {0} species|図鑑に{0}種記録
+擂台勝過 {0} 位對手|Beat {0} rivals|勝ち抜きで{0}人に勝つ
+累計採集 {0} 隻|Collect {0} in total|累計{0}匹採集
+養到羽化 {0} 隻|Raise {0} to adulthood|{0}匹を羽化させる
+自家繁殖 {0} 顆卵|Breed {0} eggs|自家繁殖で卵{0}個
+標本櫃收藏 {0} 件|Keep {0} specimens|標本を{0}点集める
+遇見 {0} 種青藍型態長戟|Meet {0} kinds of blue Hercules|ブルー型ヘラクレスに{0}種出会う
+{0}／{1} 階|Tier {0}/{1}|{0}／{1}段階
+全部完成的加碼獎勵|Bonus for finishing all|全達成ボーナス
+任務，{0} 個獎勵可領|Tasks, {0} rewards ready|任務、受け取れる報酬{0}個
+任務完成！到「任務」領獎勵|Task complete! Claim it under Tasks|任務達成！「任務」で報酬を受け取ろう
+活動任務|Tasks|イベント任務
+完成後記得按「領取」|Press Claim when you finish one|達成したら「受け取る」を押そう
+已領取|Claimed|受取済み
+領取|Claim|受け取る
+每日任務|Daily tasks|デイリー任務
+每天午夜換新，沒領的獎勵會消失。|Renewed at midnight; unclaimed rewards are lost.|毎日0時に更新。受け取っていない報酬は消えます。
+本週活動：{0}|This week: {0}|今週のイベント：{0}
+還有 {0} 天。全部完成可以得到大型的{1}。|{0} days left. Finish them all to win a large {1}.|残り{0}日。すべて達成すると大型の{1}がもらえます。
+長期目標|Long-term goals|長期目標
+沒有期限，領完一階會出現下一階。|No deadline. The next tier appears once you claim one.|期限なし。1段階受け取ると次が現れます。
+獲得 {0}|Received {0}|{0}を獲得
+擴充飼育格|Add rearing slots|飼育枠を増やす
+每格 {0} 金幣，擴充後永久有效。現在有 {1} 格，最多 {2} 格。|{0} coins per slot, kept for good. You have {1}; the limit is {2}.|1枠{0}コイン、ずっと有効です。現在{1}枠、最大{2}枠。
+已經擴充到上限了。|You have reached the limit.|上限まで増やしました。
+金幣不夠，先去賣幾隻甲蟲吧。|Not enough coins. Try selling a few beetles.|コインが足りません。甲虫を売ってみましょう。
+{0} 格：{1} 金幣|{0} slots: {1} coins|{0}枠：{1}コイン
+多了 {0} 格，現在共 {1} 格|{0} slots added, {1} in total|{0}枠増えて、合計{1}枠になりました
+用{0}發動。{1}。|Triggered with {0}. {1}.|{0}で発動。{1}。
+等級|Grade|ランク
+產地|Range|産地
+雄蟲體長|Male length|オスの体長
+雌蟲體長|Female length|メスの体長
+採集時段|Active|活動時間
+生活史|Life cycle|生活史
+我的紀錄|My record|自分の記録
+等級依戰鬥力、稀有性與顏值評定。有資料依據：{0}。其餘天數是遊戲估計值。建模參考：{1}。|Grades weigh battle strength, rarity and looks. Sizes and life-cycle figures follow published or breeding data where available; the rest are game estimates. Models are based on photos of real specimens and living beetles.|ランクは戦闘力・希少性・見た目で決めています。体長や生活史は資料や飼育記録があるものはそれに従い、残りはゲームの推定値です。モデルは実物の標本や生体の写真を参考にしています。
+全部 {0}|All {0}|すべて {0}
+兜蟲|Rhino beetles|カブトムシ
+最大 {0} mm|up to {0} mm|最大{0} mm
+這個分類沒有這個等級的甲蟲。|No beetles of this grade in this group.|この分類にこのランクの甲虫はいません。
+俯視|Top|上から
+側視|Side|横から
+斜視|Angle|斜め
+正面|Front|正面
+顏色型態|Colour forms|色の型
+型態與血統|Forms and lines|型と血統
+一般|Normal|通常
+已記錄。|Recorded.|記録済み。
+空氣濕度：越高鞘翅越黑|Humidity: the higher, the darker the wing cases|空気の湿度：高いほど上翅が黒くなる
+保育名單：{0}。野外遇到的機率是一般的 1/10，野生個體售價再乘 {1}。|Protection: {0}. Wild encounters are 1/10 as likely, and wild ones sell for a further ×{1}.|保護指定：{0}。野外で出会う確率は通常の1/10、野生個体の売値はさらに{1}倍。
+{0} 月|Months {0}|{0}月
+遊戲中全年|All year in the game|ゲーム内では一年中
+只在白天|Day only|昼のみ
+白天、夜晚皆可|Day or night|昼も夜も
+{0} {1} 天|{0} {1} days|{0}{1}日
+遇過 {0} 次，最大 {1} mm|Met {0} times, largest {1} mm|{0}回遭遇、最大{1} mm
+遇過 {0} 次|Met {0} times|{0}回遭遇
+還沒遇過|Not met yet|まだ出会っていない
+標本櫃|Specimen case|標本箱
+展示中：{0}|On show: {0}|展示中：{0}
+還沒有標本|No specimens yet|標本はまだありません
+共 {0} 件，點一下看完整標籤，上方會換成那一隻。體長越大，箱裡看起來也越大。|{0} specimens. Tap one to read its label and show it above. Longer beetles look larger in the box too.|全{0}点。タップするとラベルが読め、上にその個体が表示されます。体長が大きいほど箱の中でも大きく見えます。
+成蟲走完一生後，會製成標本收進這裡。|When an adult reaches the end of its life, its specimen is kept here.|成虫が一生を終えると、標本としてここに収められます。
+第 {0} 箱|Box {0}|{0}箱目
+空箱|Empty box|空き箱
+上一箱|Previous|前の箱
+下一箱|Next|次の箱
+去看飼育箱|See the rearing shelf|飼育箱を見る
+{0}，體長 {1} mm|{0}, {1} mm|{0}、体長{1} mm
+{0}，體長 {1} mm，{2} 勝|{0}, {1} mm, {2} wins|{0}、体長{1} mm、{2}勝
+製成日期：{0}|Prepared: {0}|作製日：{0}
+來源：{0}|Origin: {0}|入手：{0}
+閃避|Dodge|回避
+{0} 連擊|{0} hits|{0}連撃
+{0} mm，產自{1}|{0} mm, from {1}|{0} mm、産地：{1}
+戰力|Power|戦力
+體力|Stamina|体力
+必殺技|Special|必殺技
+，集滿鬥志後用{0}發動。{1}。|: fill your spirit, then use {0}. {1}.|：闘志を満タンにして{0}で発動。{1}。
+出拳習慣|Habits|手のくせ
+最常出{0}，可以多用{1}應對。鬥志集滿後，牠會更常出{2}。|Favours {0}, so answer with {1}. Once its spirit is full it leans on {2}.|{0}をよく出すので{1}で対抗しよう。闘志が満タンになると{2}が増えます。
+和你相同|same as you|あなたと同じ
+（你高 {0}）| (you: +{0})|（あなたが{0}高い）
+（你低 {0}）| (you: −{0})|（あなたが{0}低い）
+對手資訊|Opponent|相手の情報
+回到對戰|Back to battle|対戦に戻る
+已勝過 {0}／{1} 位對手|{0}/{1} rivals beaten|{0}／{1}人に勝利
+還沒有能上場的雄蟲|No male ready to battle|出場できるオスがいません
+只有開始進食的成年雄蟲才會為了樹液和地盤打鬥。|Only adult males that have begun feeding fight over sap and territory.|後食を始めた成虫のオスだけが、樹液や縄張りをめぐって戦います。
+去採集|Collect|採集へ
+去飼育|Rear|飼育へ
+派誰上場？|Who will fight?|誰を出す？
+{0} mm，戰力 {1}|{0} mm, power {1}|{0} mm、戦力{1}
+{0}，{1} mm，戰力 {2}|{0}, {1} mm, power {2}|{0}、{1} mm、戦力{2}
+鬥志集滿後用{0}發動。{1}。|With full spirit, use {0}. {1}.|闘志が満タンのとき{0}で発動。{1}。
+對手資訊・第 {0} 位|Opponent no. {0}|相手の情報・{0}人目
+挑戰第 {0} 位：{1}|Challenge no. {0}: {1}|{0}人目に挑戦：{1}
+隨機練習賽|Practice match|ランダム練習試合
+線上對戰|Online battle|オンライン対戦
+石頭衝撞贏剪刀，剪刀夾擊贏布，布翻摔贏石頭。每種甲蟲有自己愛出的拳，觀察對手架勢再決定。{0}練習賽獲勝得 20 金幣。|Rock rams scissors, scissors pinch paper, paper flips rock. Each species has its habits, so read the stance first. {0} Practice wins pay 20 coins.|グーの突進はチョキに、チョキの挟みはパーに、パーの投げはグーに勝ちます。種ごとに手のくせがあるので、相手の構えを見て決めよう。{0}練習試合は勝つと20コイン。
+打贏這一關可得 {0} 金幣。|This stage pays {0} coins.|この戦いに勝つと{0}コイン。
+全部過關後，每勝一場可得 100 金幣。|With every stage cleared, each win pays 100 coins.|全クリア後は1勝ごとに100コイン。
+牠餓了沒力氣，先換果凍再上場|Too hungry to fight. Give it fresh jelly first|空腹で力が出ません。先にゼリーを替えましょう
+鬥志 {0}／3|Spirit {0}/3|闘志 {0}／3
+資訊|info|情報
+壓低身體，六腳蓄力|crouches low, legs braced|体を低くして力をためている
+張開武器，左右試探|opens its weapons, feinting|武器を開いて様子をうかがう
+前身抬高，像要鑽到下方|rears up, ready to dive under|体を起こし、下にもぐろうとしている
+看穿了！對手這回合要出{0}|You read it! It will play {0}|見抜いた！相手は{0}を出す
+對手{0}…|It {0}…|相手は{0}…
+剪刀|Scissors|チョキ
+石頭|Rock|グー
+布|Paper|パー
+剪刀…|Scissors…|チョキ…
+石頭…|Rock…|グー…
+布…|Paper…|パー…
+衝撞|Ram|突進
+夾擊|Pinch|挟み
+翻摔|Flip|投げ
+平手|Draw|あいこ
+搶到先機|You strike first|先手を取った
+被搶先了|It strikes first|先手を取られた
+僵持|Stalemate|互角
+雙方鬥志上升|Both gain spirit|両者の闘志が上がった
+{0}閃開了|{0} dodged|{0}がかわした
+獲得 {0} 金幣|Received {0} coins|{0}コインを獲得
+獲得 {0} 金幣（含整輪全勝獎金 500）|Received {0} coins (including the 500 round bonus)|{0}コインを獲得（全勝ボーナス500を含む）
+霸主賽全勝！傳說賽開始。第一位是{0}。|Champion round cleared! The Legend round begins with {0}.|覇者戦を全勝！伝説戦の1人目は{0}。
+遠征賽全勝！霸主賽開始。第一位是{0}。|Expedition round cleared! The Champion round begins with {0}.|遠征戦を全勝！覇者戦の1人目は{0}。
+第一輪全勝！遠征賽開始，對手體力更高。第一位是{0}。|First round cleared! The Expedition round begins; rivals have more stamina. First up: {0}.|第1ラウンド全勝！遠征戦では相手の体力が上がります。1人目は{0}。
+{0}守住了樹液，累積 {1} 勝。{2}|{0} held the sap. Total wins: {1}. {2}|{0}が樹液を守りました。通算{1}勝。{2}
+{0}守住了樹液，累積 {1} 勝。|{0} held the sap. Total wins: {1}.|{0}が樹液を守りました。通算{1}勝。
+{0}守住了樹液。|{0} held the sap.|{0}が樹液を守りました。
+{0} 位對手全部擊敗，全世界的樹液都是你的了。|All {0} rivals beaten. Every drop of sap in the world is yours.|{0}人すべてに勝利。世界中の樹液はあなたのものです。
+下一位對手：{0}。|Next rival: {0}.|次の相手：{0}。
+{0}贏得這塊地盤。敗者退下樹幹，沒有大礙。換個拳路，或養出更大的個體再來。|{0} takes the territory. Yours climbs down unharmed. Try other moves, or raise a larger one.|{0}が縄張りを手に入れました。負けた虫は幹を降りただけで無事です。手を変えるか、もっと大きく育てて再挑戦しよう。
+{0}贏得這塊地盤。|{0} takes the territory.|{0}が縄張りを手に入れました。
+獲勝|Victory|勝利
+落敗|Defeat|敗北
+挑戰下一位|Next rival|次の相手へ
+再打一場|Fight again|もう一戦
+回擂台|Back|戻る
+新增金幣與商店！依你打過的 {0} 關，補發 {1} 金幣|Coins and a shop are here! You get {1} coins for the {0} stages you cleared|コインとショップが登場！クリア済みの{0}戦ぶん、{1}コインを進呈
+流樹液的樹幹|Sap-flowing trunk|樹液の出る幹
+腐朽倒木|Rotting fallen log|朽ちた倒木
+燈光誘集的白布|Light-trap sheet|ライトトラップの白い布
+厚厚的落葉堆|Deep leaf pile|厚い落ち葉
+安裝|Install|インストール
+以後再說|Later|あとで
+裝到桌面，沒有網路也能玩|Install it and play offline|ホーム画面に入れるとオフラインでも遊べます
+按瀏覽器的「分享」，再選「加入主畫面」，就能裝到桌面。請先安裝再開始玩，存檔才會留在一起。|Tap Share in the browser, then Add to Home Screen. Install before you start playing so your save stays with the app.|ブラウザの「共有」から「ホーム画面に追加」を選ぶとインストールできます。セーブが分かれないよう、遊ぶ前に入れてください。
+載入森林中…|Loading the forest…|森を読み込み中…
+出手|Grab|つかむ
+出手抓|Grab it|つかまえる
+退開|Back off|離れる
+移動搖桿|Movement stick|移動スティック
+設定|Settings|設定
+聲音|Sound|サウンド
+語言|Language|言語
+背景音樂|Music|BGM
+音效|Sound effects|効果音
+帳號|Account|アカウント
+存檔|Save data|セーブデータ
+線上服務還沒開通。開通後可以註冊帳號、把進度存到雲端，並和其他玩家對戰。|Online services are not open yet. Once they are, you can register, save to the cloud and battle other players.|オンラインサービスはまだ始まっていません。始まると、アカウント登録、クラウド保存、ほかのプレイヤーとの対戦ができます。
+線上服務還沒開通，暫時不能配對。|Online services are not open yet, so matching is unavailable.|オンラインサービスがまだ始まっていないため、マッチングできません。
+註冊後，現在的進度會綁定到帳號，換手機或電腦也能接著玩。|Registering links your current progress to the account, so you can carry on from another phone or computer.|登録すると今の進行状況がアカウントに結び付き、別のスマホやPCでも続きから遊べます。
+註冊並綁定進度|Register and link progress|登録して進行状況を連携
+註冊|Register|登録
+登入|Log in|ログイン
+登入或註冊|Log in or register|ログイン・登録
+要先登入帳號，才能和其他玩家配對。|Log in first to be matched with other players.|ほかのプレイヤーと対戦するにはログインが必要です。
+信箱|Email|メール
+暱稱|Nickname|ニックネーム
+雲端|Cloud|クラウド
+有另一台裝置的進度，請選擇|Has progress from another device; please choose|別の端末の進行状況があります。選んでください
+上次同步 {0}|Last synced {0}|最終同期 {0}
+已綁定，會自動同步|Linked, syncs automatically|連携済み・自動同期
+選擇進度|Choose progress|進行状況を選ぶ
+立即同步|Sync now|今すぐ同期
+改暱稱|Change nickname|ニックネーム変更
+登出|Log out|ログアウト
+登出？|Log out?|ログアウトしますか？
+還是要登出|Log out anyway|それでもログアウト
+這台裝置的進度還沒有存到雲端。|Progress on this device has not been saved to the cloud.|この端末の進行状況はまだクラウドに保存されていません。
+刪除帳號|Delete account|アカウントを削除
+刪除帳號？|Delete account?|アカウントを削除しますか？
+帳號和雲端進度會永久刪除，不能復原。這台裝置上的進度會保留。|Your account and cloud save will be permanently deleted and cannot be recovered. Progress on this device stays.|アカウントとクラウドのデータは完全に削除され、元に戻せません。この端末の進行状況は残ります。
+帳號已刪除|Account deleted|アカウントを削除しました
+密碼|Password|パスワード
+密碼（至少 6 個字）|Password (at least 6 characters)|パスワード（6文字以上）
+暱稱（對戰時會顯示）|Nickname (shown in battles)|ニックネーム（対戦で表示されます）
+信箱只用來登入和重設密碼。|Your email is only used to log in and reset your password.|メールアドレスはログインとパスワード再設定にのみ使います。
+請輸入暱稱|Please enter a nickname|ニックネームを入力してください
+忘記密碼|Forgot password|パスワードを忘れた
+先填信箱，再按忘記密碼|Enter your email first, then press Forgot password|先にメールアドレスを入力してください
+如果這個信箱註冊過，重設密碼的信會寄到那裡|If that email is registered, a reset link will be sent to it|登録済みのアドレスなら、再設定メールが届きます
+儲存|Save|保存
+註冊完成，進度已綁定到帳號|Registered. Your progress is now linked|登録が完了し、進行状況を連携しました
+已登入|Logged in|ログインしました
+已登出，進度仍留在這台裝置|Logged out. Progress stays on this device|ログアウトしました。進行状況はこの端末に残っています
+已同步到雲端|Synced to the cloud|クラウドに同期しました
+這次沒有同步成功|Sync did not go through|同期できませんでした
+要用哪一份進度？|Which progress do you want?|どちらの進行状況を使いますか？
+這台裝置|This device|この端末
+沒選的那一份會被蓋掉，不能復原。|The one you do not choose will be overwritten for good.|選ばなかったほうは上書きされ、元に戻せません。
+讀不到內容|Could not be read|内容を読み取れません
+用雲端的進度|Use the cloud save|クラウドを使う
+用這台的進度|Use this device's|この端末を使う
+先登出|Log out|ログアウト
+晚點再選|Decide later|あとで選ぶ
+已換成雲端的進度|Switched to the cloud save|クラウドの進行状況に切り替えました
+雲端有另一台裝置的進度，請到設定選擇要用哪一份|The cloud has progress from another device. Choose one in Settings|クラウドに別の端末の進行状況があります。設定で選んでください
+連不上線，請檢查網路後再試|Could not connect. Check your network and try again|接続できません。通信環境を確認してください
+這個信箱已經註冊過了，請直接登入|That email is already registered. Please log in|このメールは登録済みです。ログインしてください
+信箱或密碼不對|Wrong email or password|メールアドレスかパスワードが違います
+信箱格式不對|That email address is not valid|メールアドレスの形式が正しくありません
+密碼至少要 6 個字|The password needs at least 6 characters|パスワードは6文字以上にしてください
+請輸入密碼|Please enter your password|パスワードを入力してください
+嘗試太多次，請晚點再試|Too many attempts. Try again later|試行回数が多すぎます。あとでもう一度お試しください
+登入已過期，請重新登入|Your session has expired. Please log in again|ログインの期限が切れました。もう一度ログインしてください
+這個帳號已停用|This account has been disabled|このアカウントは停止されています
+請先登出再登入一次，才能刪除帳號|Log out and in again before deleting the account|削除するには、一度ログアウトしてからログインし直してください
+線上服務暫時有問題，請晚點再試|Online services are having trouble. Try again later|オンラインサービスに問題があります。あとでもう一度お試しください
+甲蟲玩家|Beetle keeper|甲虫プレイヤー
+尋找對手中|Looking for an opponent|対戦相手を探しています
+已等 {0} 秒|{0} seconds|{0}秒経過
+先找戰力接近的玩家，等久了會放寬範圍。|We look for similar power first, then widen the search.|まず戦力の近い相手を探し、時間がたつと範囲を広げます。
+取消配對|Cancel|取り消す
+配對沒有成功，請再試一次|Matching failed. Please try again|マッチングできませんでした。もう一度お試しください
+選一拳，剩 {0} 秒|Choose a move: {0} seconds|手を選んでください：残り{0}秒
+等對手出拳|Waiting for the opponent|相手を待っています
+對手離開了，這場算你贏。|Your opponent left. You win.|相手が退出しました。あなたの勝ちです。
+對手的資料不正確，這場算你贏。|Your opponent sent invalid data. You win.|相手のデータが不正でした。あなたの勝ちです。
+連線中斷，這場不計勝負。|Connection lost. This match does not count.|通信が切れました。この試合は無効です。
+對戰中止|Match stopped|対戦中止
+雙方同時倒下。|Both fell at once.|両者同時に倒れました。
+今天的線上獎勵已經領完了。|You have had all of today's online rewards.|今日のオンライン報酬は上限に達しました。
+線上戰績：{0} 勝 {1} 敗|Online record: {0} wins, {1} losses|オンライン戦績：{0}勝{1}敗
+再配對一場|Find another match|もう一度マッチング
+零售|Retail|小売
+批發收購|Wholesale|卸売
+今天還能零售 {0}／{1} 隻，午夜重新計算。|{0}/{1} retail sales left today; resets at midnight.|今日の小売は残り{0}／{1}匹。0時にリセット。
+批發價是零售價的一半，不限數量。|Wholesale pays half the retail price, with no limit.|卸売は小売の半額で、数の制限はありません。
+今天的零售次數不夠了，可以改用批發或競標|Not enough retail sales left today. Try wholesale or auction|今日の小売枠が足りません。卸売か競売をどうぞ
+怎麼賣？|How will you sell?|どう売りますか？
+今天還能零售 {0}／{1} 隻，批發不限數量。想拿更高的價錢，可以到商店的競標區。|{0}/{1} retail sales left today; wholesale is unlimited. For a better price, try the auction in the shop.|今日の小売は残り{0}／{1}匹、卸売は無制限。もっと高く売りたいならショップの競売へ。
+零售：{0} 金幣|Retail: {0} coins|小売：{0}コイン
+批發：{0} 金幣|Wholesale: {0} coins|卸売：{0}コイン
+標本商老陳|Old Chen the dealer|標本商の陳さん
+夜燈收藏家|The Lamplight Collector|灯火コレクター
+甲蟲研究室|The Beetle Lab|甲虫研究室
+山腳蟲店|Foothill Bug Shop|ふもとの昆虫店
+霧林養蟲人|The Cloud-forest Breeder|霧の森のブリーダー
+港口貿易商|The Harbour Trader|港の貿易商
+商店標案|Shop lots|ショップ出品
+個人標案|My lots|自分の出品
+今天還有 {0}／{1} 件，午夜換新。|{0}/{1} lots left today; renewed at midnight.|今日の残り{0}／{1}点。0時に更新。
+點一件進場，和收藏家輪流加價，喊三次沒人再加就成交。得標才付錢。|Tap a lot to bid against collectors. It sells after three calls with no new bid. You pay only if you win.|出品をタップして参加し、コレクターと競り合います。3回呼んで上乗せがなければ落札。支払いは落札時だけです。
+你以 {0} 金幣得標|You won for {0} coins|{0}コインで落札
+流標|Unsold|不成立
+{0} 金幣賣給別人|Sold to another for {0} coins|{0}コインで他の人が落札
+起標 {0} 金幣|Starts at {0} coins|開始価格 {0}コイン
+今天還能送 {0}／{1} 件，午夜重新計算。|{0}/{1} lots left to list today; resets at midnight.|今日の出品は残り{0}／{1}点。0時にリセット。
+選一隻成蟲或幼蟲送去拍賣，由遊戲裡的收藏家出價。價錢可能比零售高，也可能流標；流標會退還給你，但次數照算。|Send an adult or larva to auction, where the game's collectors bid. It may beat the retail price or go unsold; unsold ones come back, but still use up a lot.|成虫か幼虫を1匹出品すると、ゲーム内のコレクターが入札します。小売より高くなることも、不成立になることもあります。不成立なら戻ってきますが、回数は減ります。
+零售 {0} 金幣|Retail {0} coins|小売 {0}コイン
+飼育架上還沒有可以拍賣的個體。|Nothing on your shelf can be auctioned yet.|飼育棚に出品できる個体がいません。
+還沒有人出價|No bids yet|まだ入札なし
+目前最高：{0}|Highest: {0}|最高入札：{0}
+你|you|あなた
+等待出價|Waiting for bids|入札を待っています
+第一次|Going once|1回目
+第二次|Going twice|2回目
+你出價 {0}|You bid {0}|あなたが{0}で入札
+{0}出價 {1}|{0} bids {1}|{0}が{1}で入札
+出價 {0}|Bid {0}|{0}で入札
+退出|Drop out|降りる
+得標！付了 {0} 金幣，已放進飼育架|You won! Paid {0} coins; it is on your shelf|落札！{0}コインを支払い、飼育棚に入れました
+{0}以 {1} 金幣得標|{0} won for {1} coins|{0}が{1}コインで落札
+沒有人出價，流標了|No bids; unsold|入札がなく、不成立でした
+沒有人出價，流標了，個體已退還|No bids; your beetle has been returned|入札がなく不成立。個体は戻ってきました
+{0}以 {1} 金幣買下|{0} bought it for {1} coins|{0}が{1}コインで買いました
+拍賣{0}？|Auction {0}?|{0}を出品しますか？
+零售價是 {0} 金幣。起標價越高，越保險，但也越容易流標。|Retail is {0} coins. A higher start is safer but more likely to go unsold.|小売価格は{0}コイン。開始価格が高いほど損はしにくいですが、不成立になりやすくなります。
+低價起標：{0}|Low start: {0}|低めで開始：{0}
+中價起標：{0}|Middle start: {0}|中くらいで開始：{0}
+高價起標：{0}|High start: {0}|高めで開始：{0}
+{0}採集|{0}, sap or light|{0}で採集
+{0}朽木|{0}, rotten log|{0}の朽ち木
+{0}腐葉層|{0}, leaf litter|{0}の落ち葉
+臺灣低海拔闊葉林|Lowland broadleaf forest, Taiwan|台湾の低地広葉樹林
+海拔 300–800 公尺，光蠟樹、青剛櫟與構樹|300–800 m; ash, ring-cupped oak and paper mulberry|標高300〜800m、シマトネリコ・アラカシ・カジノキ
+日本里山雜木林|Satoyama woodland, Japan|日本の里山の雑木林
+麻櫟與枹櫟的薪炭林，樹液是昆蟲餐廳|Coppiced oaks whose sap is an insect restaurant|クヌギとコナラの薪炭林、樹液は虫たちの食堂
+東南亞熱帶山林|Tropical hill forest, Southeast Asia|東南アジアの熱帯山林
+蘇門答臘到中南半島的龍腦香林與雲霧帶|Dipterocarp and cloud forest from Sumatra to Indochina|スマトラからインドシナのフタバガキ林と雲霧帯
+新幾內亞山地雨林|Montane rainforest, New Guinea|ニューギニアの山地雨林
+苔蘚覆滿樹幹的濕冷林帶|Cool, wet woods with moss-covered trunks|幹が苔に覆われた冷たく湿った森
+美國東部落葉林|Deciduous forest, eastern US|アメリカ東部の落葉樹林
+橡樹、梣樹與腐朽的樹洞|Oaks, ashes and rotting tree hollows|オーク、トネリコ、朽ちた樹洞
+中美洲低地雨林|Lowland rainforest, Central America|中米の低地雨林
+海拔 0–1000 公尺，巨木與棕櫚交錯|0–1000 m; giant trees among palms|標高0〜1000m、巨木とヤシが入り混じる
+小安地列斯火山雨林|Volcanic rainforest, Lesser Antilles|小アンティル諸島の火山雨林
+瓜德羅普與多米尼克，長戟大兜蟲原名亞種的家|Guadeloupe and Dominica, home of the nominate Hercules|グアドループとドミニカ、ヘラクレス原名亜種のふるさと
+臺灣中海拔霧林|Mid-altitude cloud forest, Taiwan|台湾の中標高の霧林
+海拔 1000–2000 公尺，柳杉、櫟樹與午後雲霧|1000–2000 m; cedar, oak and afternoon mist|標高1000〜2000m、スギとカシ、午後の霧
+爪哇山地雨林|Montane rainforest, Java|ジャワの山地雨林
+火山腰的濕涼林帶，朽木長滿菇蕈|Cool volcanic slopes with fungus-covered logs|火山中腹の涼しい森、朽ち木にはキノコがびっしり
+蘇拉威西東方小島|Small island east of Sulawesi|スラウェシ東方の小島
+貝倫島低地雨林，離本島不遠卻自成一格|Lowland rainforest of Peleng, near the mainland yet unique|ペレン島の低地雨林、本島に近いのに独特
+菲律賓巴拉望雨林|Palawan rainforest, Philippines|フィリピン・パラワンの雨林
+石灰岩丘陵與低地龍腦香林|Limestone hills and lowland dipterocarps|石灰岩の丘と低地のフタバガキ林
+南印度西高止山林|Western Ghats, South India|南インド・西ガーツの森
+尼爾吉里山區的常綠林|Evergreen forest of the Nilgiri Hills|ニルギリ山地の常緑樹林
+西非喀麥隆雨林|Cameroon rainforest|カメルーンの雨林
+火山腳下的巨木與棕櫚|Giant trees and palms below the volcano|火山のふもとの巨木とヤシ
+安地斯東坡雲霧林|Eastern Andean cloud forest|アンデス東斜面の雲霧林
+哥倫比亞到厄瓜多，樹上掛滿苔蘚|Colombia to Ecuador; trees hung with moss|コロンビアからエクアドル、木々に苔が垂れる
+玻利維亞永加斯山林|Yungas forest, Bolivia|ボリビア・ユンガスの森
+安地斯山與亞馬遜之間的陡坡霧林|Steep misty slopes between the Andes and the Amazon|アンデスとアマゾンの間の急斜面の霧林
+亞馬遜低地雨林|Amazon lowland rainforest|アマゾンの低地雨林
+悶熱、陰暗，倒木比人還粗|Hot and dark, with logs thicker than a person|蒸し暑く薄暗い、人より太い倒木
+巴西大西洋森林|Atlantic Forest, Brazil|ブラジルの大西洋岸森林
+沿著東海岸延伸的濕潤林|Moist forest along the east coast|東海岸に沿って続く湿った森
+亞利桑那高地橡樹林|Arizona highland oak woods|アリゾナ高地のオーク林
+海拔 1500 公尺以上，夏季雷雨後最熱鬧|Above 1500 m; liveliest after summer storms|標高1500m以上、夏の雷雨のあとが一番にぎやか
+蘇門答臘巴里杉山區|Barisan Mountains, Sumatra|スマトラ・バリサン山脈
+火山山脈的雲霧林，大型鍬形蟲的寶庫|Volcanic cloud forest, a treasury of large stag beetles|火山山脈の雲霧林、大型クワガタの宝庫
+婆羅洲山地森林|Montane forest, Borneo|ボルネオの山地林
+沙巴的山腰林帶，潮濕而涼爽|Sabah's mid-slope forest, damp and cool|サバの山腹の森、湿って涼しい
+泰北竹林|Bamboo groves, northern Thailand|タイ北部の竹林
+清邁山區，五角大兜在竹子上吸汁|Hills of Chiang Mai, where five-horned beetles sip bamboo sap|チェンマイの山、ゴホンヅノカブトが竹の汁を吸う
+東喜馬拉雅山麓|Eastern Himalayan foothills|東ヒマラヤ山麓
+緬甸北部到尼泊爾的濕潤闊葉林|Moist broadleaf forest from northern Myanmar to Nepal|ミャンマー北部からネパールの湿った広葉樹林
+菲律賓呂宋山林|Luzon hill forest, Philippines|フィリピン・ルソンの山林
+比科爾火山區的低地到山腰|From the lowlands to mid-slope in volcanic Bicol|ビコル火山地帯の低地から中腹
+菲律賓內格羅斯火山林|Negros volcanic forest, Philippines|フィリピン・ネグロスの火山林
+坎拉翁火山的森林|Forest on Kanlaon volcano|カンラオン火山の森
+厄瓜多太平洋岸雨林|Pacific coast rainforest, Ecuador|エクアドル太平洋岸の雨林
+埃斯梅拉達斯一帶，全球最潮濕的森林之一|Around Esmeraldas, among the wettest forests on Earth|エスメラルダス周辺、世界で最も湿った森のひとつ
+巴西東北卡廷加旱林|Caatinga dry forest, NE Brazil|ブラジル北東部カアチンガの乾燥林
+荊棘與灌木，半年不下雨|Thorns and scrub, half a year without rain|いばらと低木、半年雨が降らない
+華南山地闊葉林|Montane broadleaf forest, South China|華南の山地広葉樹林
+福建到雲南的殼斗科老林，朽木充足|Old oak-family forest from Fujian to Yunnan, rich in dead wood|福建から雲南のブナ科の古い森、朽ち木が豊富
+馬來半島高原雲霧林|Highland cloud forest, Malay Peninsula|マレー半島の高原雲霧林
+雲頂與金馬崙，海拔 750 公尺以上|Genting and Cameron Highlands, above 750 m|ゲンティンとキャメロン、標高750m以上
+剛果盆地雨林|Congo Basin rainforest|コンゴ盆地の雨林
+非洲最大的熱帶雨林，倒木上長滿雲芝|Africa's largest rainforest; logs covered in turkey tail|アフリカ最大の熱帯雨林、倒木にはカワラタケ
+蘇拉威西低地森林|Lowland forest, Sulawesi|スラウェシの低地林
+成蟲在嫩芽上吸汁，四到六月最多|Adults sip from young shoots, most of all April to June|成虫は新芽の汁を吸う、4〜6月が最多
+智利南部溫帶雨林|Temperate rainforest, southern Chile|チリ南部の温帯雨林
+南青岡老林，全年濕冷，樹幹爬滿苔蘚|Old southern beech, cold and wet all year, trunks thick with moss|ナンキョクブナの古い森、一年中冷たく湿り、幹は苔だらけ
+墨西哥馬德雷山區|Sierra Madre, Mexico|メキシコ・シエラマドレ
+海拔約 1000 公尺的山地林|Hill forest at about 1000 m|標高約1000mの山地林
+墨西哥洛斯圖斯特拉斯|Los Tuxtlas, Mexico|メキシコ・ロストゥストラス
+靠海的火山群，海拔 500–1500 公尺的雨林|Volcanoes by the sea; rainforest at 500–1500 m|海に近い火山群、標高500〜1500mの雨林
+聖露西亞海島雨林|Island rainforest, Saint Lucia|セントルシアの島の雨林
+小安地列斯群島，海拔 200 公尺以下的林子|Lesser Antilles, woods below 200 m|小アンティル諸島、標高200m以下の森
+歐洲櫟樹林|European oak wood|ヨーロッパのオーク林
+老橡樹、倒木與初夏黃昏，雄蟲成群飛舞|Old oaks, fallen logs and early-summer dusk with males on the wing|古いオークと倒木、初夏の夕暮れにオスが群れ飛ぶ
+土耳其南部山林|Mountain forest, southern Turkey|トルコ南部の山林
+托羅斯山到敘利亞邊境，乾爽的櫟樹與松林|From the Taurus to the Syrian border; dry oak and pine|トロス山脈からシリア国境、乾いたオークとマツの林
+委內瑞拉西北山林|Northwestern hills, Venezuela|ベネズエラ北西部の山林
+安地斯山尾端的雲霧林|Cloud forest at the tail of the Andes|アンデスの端の雲霧林
+沖繩山原森林|Yanbaru forest, Okinawa|沖縄・やんばるの森
+長尾栲老林，大樹洞裡住著珍稀甲蟲|Old chinquapin forest; rare beetles live in the great hollows|スダジイの古い森、大きな樹洞に希少な甲虫が棲む
+澳洲昆士蘭雨林|Queensland rainforest, Australia|オーストラリア・クイーンズランドの雨林
+東北海岸的濕熱帶雨林，倒木上長滿白腐菌|Wet tropics of the northeast coast; logs full of white rot|北東海岸の湿潤熱帯雨林、倒木には白色腐朽菌
+索羅門群島雨林|Solomon Islands rainforest|ソロモン諸島の雨林
+火山島上的低地林，椰子與榕樹交錯|Lowland forest on volcanic islands, coconut and fig|火山島の低地林、ヤシとガジュマル
+哈馬黑拉島雨林|Halmahera rainforest|ハルマヘラ島の雨林
+摩鹿加北部的丁香之島|A clove island of the northern Moluccas|モルッカ北部、丁子の島
+馬達加斯加東岸雨林|East-coast rainforest, Madagascar|マダガスカル東岸の雨林
+旅人蕉與朽倒的棕櫚，幼蟲就在裡面長大|Traveller's palms and rotting palm trunks where larvae grow|タビビトノキと朽ちたヤシ、幼虫はその中で育つ
+烏干達山地森林|Mountain forest, Uganda|ウガンダの山地林
+東非大裂谷旁的雲霧林，花果與樹液都多|Cloud forest by the Great Rift, rich in flowers, fruit and sap|大地溝帯のそばの雲霧林、花も実も樹液も豊富
+南部非洲疏林草原|Savanna woodland, southern Africa|南部アフリカのサバンナ
+相思樹與草地，花金龜在樹冠間來回飛|Acacia and grass, flower beetles flying between the crowns|アカシアと草原、ハナムグリが樹冠を飛び交う
+菲律賓民答那峨山林|Mindanao hill forest, Philippines|フィリピン・ミンダナオの山林
+阿波火山山腰，菲律賓最南的大島|Slopes of Mount Apo on the southernmost large island|アポ火山の中腹、フィリピン最南の大きな島
+越南大叻高原|Da Lat Plateau, Vietnam|ベトナム・ダラット高原
+中南部高地的松林與闊葉林交界|Where pine meets broadleaf in the south-central highlands|中南部高地、松林と広葉樹林の境目
+千里達北嶺雨林|Northern Range rainforest, Trinidad|トリニダード北部山脈の雨林
+離委內瑞拉不遠的熱帶大島|A large tropical island close to Venezuela|ベネズエラに近い熱帯の大きな島
+委內瑞拉玻利瓦高地|Bolívar Highlands, Venezuela|ベネズエラ・ボリバル高地
+海拔 1400–1800 公尺，平頂山腳下的雲霧林|1400–1800 m; cloud forest below the table mountains|標高1400〜1800m、テーブルマウンテンのふもとの雲霧林
+哥斯大黎加雲霧林|Cloud forest, Costa Rica|コスタリカの雲霧林
+中海拔山林，晚上燈光會引來金色甲蟲|Mid-altitude forest where lights draw golden beetles at night|中標高の森、夜の灯りに金色の甲虫が集まる
+西非幾內亞森林|Guinean forest, West Africa|西アフリカ・ギニア森林
+象牙海岸到迦納，大型花金龜在樹冠吸食樹液|Ivory Coast to Ghana; giant flower beetles sip sap in the canopy|コートジボワールからガーナ、大型ハナムグリが樹冠で樹液を吸う
+西新幾內亞鳥頭半島|Bird's Head Peninsula, West New Guinea|西ニューギニア・鳥の頭半島
+阿爾法克山，苔蘚與藤蔓纏滿樹幹|Arfak Mountains; trunks wrapped in moss and vines|アルファク山脈、苔とつるが幹を覆う
+奄美大島森林|Amami Ōshima forest|奄美大島の森
+亞熱帶的長尾栲林，夜裡潮濕悶熱|Subtropical chinquapin forest, humid at night|亜熱帯のスダジイ林、夜は蒸し暑い
+墨西哥西岸乾燥林|Dry forest, western Mexico|メキシコ西岸の乾燥林
+錫那羅亞一帶，雨季一過樹葉就落光|Around Sinaloa; the leaves fall once the rains end|シナロア周辺、雨季が終わると葉が落ちる
+恩加諾島雨林|Enggano Island rainforest|エンガノ島の雨林
+蘇門答臘西南外海約 100 公里的孤島|A lone island about 100 km off southwest Sumatra|スマトラ南西沖約100kmの孤島
+你高 {0}|you: +{0}|あなたが{0}高い
+你低 {0}|you: −{0}|あなたが{0}低い
+{0} 天|{0} days|{0}日
+{0} 級抽獎券 ×{1}|{0} draw ticket ×{1}|{0}くじ券 ×{1}
+野生保育類個體，售價 {0} 倍|Wild and protected: price ×{0}|野生の保護種、売値{0}倍
+最大 {0} mm|up to {0} mm|最大{0} mm
+`);

@@ -4,9 +4,9 @@ I18N.ui(String.raw`
 青藍型態|Blue form|ブルー型
 鞘翅底色變成青藍色，非常少見。野外白天比較容易遇到，但機率仍然很低，用指定採集捕蟲網或昆蟲燈找長戟時會提高到 4 倍；也可能在繁殖時出現。|The wing cases turn blue. Very rare. Slightly easier to meet by day, but still unlikely; hunting a Hercules with the targeted net or lamp makes it 4 times likelier. It can also appear through breeding.|上翅の地色が青くなる、とても珍しい型。昼のほうが出会いやすいものの確率は低く、指定採集の網やライトでヘラクレスを狙うと4倍になる。繁殖で生まれることもある。
 Bull 血統|Bull line|ブル血統
-人工選育的血統，胸角極短極粗，體長也比較短。野外遇不到，只在商店出現。|A captive-bred line with a very short, very thick thoracic horn and a shorter body. Never found wild, only in the shop.|人工的に選別された血統。胸角が極端に短く太く、体長も短め。野外にはおらず、ショップにだけ出る。
+人工選育的血統，胸角極短極粗，體長也比較短。野外遇不到，只在商店和競標區出現。|A captive-bred line with a very short, very thick thoracic horn and a shorter body. Never found wild, only in the shop and auctions.|人工的に選別された血統。胸角が極端に短く太く、体長も短め。野外にはおらず、ショップと競売にだけ出る。
 檸檬血統|Lemon line|レモン血統
-鞘翅是乾淨的檸檬黃，幾乎沒有黑斑。野外遇不到，只在商店出現。外觀是遊戲依名稱設計的。|Clean lemon-yellow wing cases with almost no black spots. Never found wild, only in the shop. Its look is the game's own take on the name.|上翅はきれいなレモン色で、黒斑がほとんどない。野外にはおらず、ショップにだけ出る。見た目は名前をもとにしたゲーム独自のもの。
+鞘翅是乾淨的檸檬黃，幾乎沒有黑斑。野外遇不到，只在商店和競標區出現。外觀是遊戲依名稱設計的。|Clean lemon-yellow wing cases with almost no black spots. Never found wild, only in the shop and auctions. Its look is the game's own take on the name.|上翅はきれいなレモン色で、黒斑がほとんどない。野外にはおらず、ショップと競売にだけ出る。見た目は名前をもとにしたゲーム独自のもの。
 紅色型|Red form|レッド型
 藍色型|Blue form|ブルー型
 紫色型|Purple form|パープル型
@@ -284,7 +284,7 @@ CITES 附錄二|CITES Appendix II|CITES附属書II
 抽獎|Draw|くじ
 賣甲蟲|Sell|売る
 競標|Auction|競売
-再過 {0} 天換一批，也可以花金幣馬上換。Bull 血統和檸檬血統只在這裡買得到。|New stock in {0} days, or refresh now for coins. The Bull and Lemon lines are only sold here.|あと{0}日で入れ替え。コインですぐ入れ替えることもできます。ブル血統とレモン血統はここだけの販売です。
+再過 {0} 天換一批，也可以花金幣馬上換。各種血統主要在這裡和競標區買得到。|New stock in {0} days, or refresh now for coins. Special lines are mostly sold here and at auction.|あと{0}日で入れ替え。コインですぐ入れ替えることもできます。各血統は主にここと競売で手に入ります。
 立即換一批：{0} 金幣|Refresh now: {0} coins|今すぐ入れ替え：{0}コイン
 道具|Items|道具
 幼蟲飼料：{0}|Larva food: {0}|幼虫のエサ：{0}
@@ -336,7 +336,7 @@ CITES 附錄二|CITES Appendix II|CITES附属書II
 抽 10 次：{0} 金幣|Draw 10: {0} coins|10回引く：{0}コイン
 抽獎券|Draw tickets|くじ券
 完成任務可以拿到。每一級的券只會抽出那一級的甲蟲。|Earned from tasks. Each ticket only draws beetles of its own grade.|任務でもらえます。各ランクの券からは、そのランクの甲虫だけが出ます。
-同一級裡每種機率相同。保育類、Bull 與檸檬血統、青藍型態不在獎池裡。|Within a grade every species is equally likely. Protected species, the Bull and Lemon lines and blue forms are not in the pool.|同じランク内の確率はすべて同じ。保護種、ブル・レモン血統、ブルー型は対象外です。
+同一級裡每種機率相同。保育類、各種血統和青藍型態不在獎池裡。|Within a grade every species is equally likely. Protected species, special lines and blue forms are not in the pool.|同じランク内の確率はすべて同じ。保護種、各血統、ブルー型は対象外です。
 {0} 種|{0} species|{0}種
 {0} 張，抽 1 次|{0} held, draw 1|{0}枚、1回引く
 0 張|0 held|0枚
@@ -777,4 +777,16 @@ CITES 附錄二|CITES Appendix II|CITES附属書II
 {0} 級抽獎券 ×{1}|{0} draw ticket ×{1}|{0}くじ券 ×{1}
 野生保育類個體，售價 {0} 倍|Wild and protected: price ×{0}|野生の保護種、売値{0}倍
 最大 {0} mm|up to {0} mm|最大{0} mm
+漆赤血統|Lacquer-red line|漆赤血統
+紅魔鬼血統|Red Devil line|レッドデビル血統
+前齒型|Front-tooth form|前歯型
+少斑血統|Few-spot line|少斑血統
+極太血統|Extra-thick line|極太血統
+全身是紅漆般的深酒紅，暗處看起來接近黑色，燈光或陽光下才透出紅色。人工選育的血統，只在商店和競標區出現。|Deep wine red like red lacquer. It looks almost black in shade and glows red under a lamp or the sun. A captive-bred line, only in the shop and auctions.|赤い漆のような深いワインレッド。暗い所では黒に近く、光を当てると赤く透ける。人工的に選別された血統で、ショップと競売にだけ出る。
+比漆赤更紅更亮，連眼睛都是紅的。只在商店和競標區出現。外觀是遊戲依名稱設計的。|Redder and brighter than the lacquer line, right down to its red eyes. Only in the shop and auctions. Its look is the game's own take on the name.|漆赤よりも赤く明るく、目まで赤い。ショップと競売にだけ出る。見た目は名前をもとにしたゲーム独自のもの。
+大顎比較細長，最大的內齒長在靠近末端的位置。蘇門答臘南部明古魯一帶的個體容易出現這種齒型。野外大約每 5 隻有 1 隻。|Longer, slimmer mandibles with the largest tooth near the tip, a form common around Bengkulu in southern Sumatra. About 1 in 5 in the wild.|大アゴは細長めで、最大の内歯が先端近くにある。スマトラ南部のベンクール周辺に多い型。野外では約5匹に1匹。
+挑選黑斑少的個體一代代培育，鞘翅幾乎是整片乳白。只在商店和競標區出現。|Bred for generations from individuals with few spots, so the wing cases are almost pure cream. Only in the shop and auctions.|黒斑の少ない個体を代々選んで育てた血統で、上翅はほぼ一面の乳白色。ショップと競売にだけ出る。
+亞齊產的極太系統，大顎又短又厚，像一把鉗子。以大顎寬度為選育目標，百毫米級的個體大顎可以超過 15 mm 寬。只在商店和競標區出現。|A thick-jawed Aceh line with short, heavy mandibles like a pair of pliers, bred for jaw width: around 100 mm long, the mandibles can exceed 15 mm across. Only in the shop and auctions.|アチェ産の極太系統。大アゴは短く厚く、ペンチのよう。アゴ幅を目標に選別され、100 mm級では大アゴの幅が15 mmを超えることもある。ショップと競売にだけ出る。
+胸角和頭角都特別粗的血統，黑斑和一般個體一樣。只在商店和競標區出現。|A line with extra-thick thoracic and head horns; its spots are as usual. Only in the shop and auctions.|胸角も頭角も特に太い血統。黒斑は通常の個体と同じ。ショップと競売にだけ出る。
+大顎特別寬的血統，七十幾毫米的個體大顎可以超過 7 mm 寬，弧度也更圓。只在商店和競標區出現。|A line with extra-wide mandibles: at seventy-odd millimetres long they can exceed 7 mm across, with a rounder curve. Only in the shop and auctions.|大アゴが特に太い血統。70 mm台の個体でアゴ幅が7 mmを超えることもあり、曲がりも丸い。ショップと競売にだけ出る。
 `);

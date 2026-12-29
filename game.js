@@ -98,8 +98,9 @@ let AC, amb; const sound = {
 };
 const tune = () => { // 依畫面切換背景音樂
   if (!AC || !window.Music) return; Music.on(AC, S.mus !== false && !document.hidden);
-  Music.play(mode == 'battle' ? (B && !B.spar && (S.rank + 1 >= 43 || [13, 28].includes(S.rank + 1)) ? 'boss' : 'battle') : mode == 'field' ? (night ? 'night' : 'day') : 'home');
+  Music.play(mode == 'battle' ? B?.mus ? B.mus : (B && !B.spar && (S.rank + 1 >= 43 || [13, 28].includes(S.rank + 1)) ? 'boss' : 'battle') : mode == 'field' ? (night ? 'night' : 'day') : 'home');
 };
+const endMus = (b, w) => { b.mus = w == 1 ? 'win' : w == 0 ? 'lose' : 'home'; tune(); if (S.mus === false && w >= 0) setTimeout(() => fx(w == 1 ? 'win' : 'lose'), 150); }; // 結算曲；關掉音樂時改播短音效
 const togM = () => { S.mus = S.mus === false; mAC(); tune(); save(); }, togS = () => { S.snd = !S.snd; sound.on(); save(); };
 $('gear').onclick = () => show('set');
 const mAC = () => { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); } catch (e) { } };
@@ -850,7 +851,7 @@ function settle(b, w, msg, gain, btns, sub = '') {
   <div class="odds s3">${[['回合', u.n], ['造成傷害', u.d[0]], ['承受傷害', u.d[1]], ['最大一擊', u.m[0]], ['必殺技', u.sp[0]], ['剩餘體力', pc + '%']].map(([t, v]) => `<div><span>${t}</span><b>${v}</b></div>`).join('')}</div>${gain.length ? `<ul class="stg">${gain.map(t => `<li>${t}</li>`).join('')}</ul>` : '<p class="sm" style="margin:10px 0 0">這場沒有獎勵。</p>'}${msg ? `<p>${msg}</p>` : ''}</div>`, btns);
 }
 async function finish(win, quit) {
-  const b = B; $('dlg').hidden || $('dl').querySelector('.opd') && ($('dlg').hidden = true); $('hands').hidden = true; if (quit) { say('投降'); await flee(b.me); } if (B != b) return; setTimeout(() => fx(win ? 'win' : 'lose'), 150);
+  const b = B; $('dlg').hidden || $('dl').querySelector('.opd') && ($('dlg').hidden = true); $('hands').hidden = true; if (quit) { say('投降'); await flee(b.me); } if (B != b) return; endMus(b, win ? 1 : 0);
   const me = b.me.b; let ex = ''; const gain = []; if (win) { me.win = (me.win || 0) + 1; cnt('win'); const cup = !b.spar && [13, 28, 43, NSP].includes(S.rank + 1) ? 500 : 0, got = (b.spar ? 20 : S.rank < NSP ? prize(S.rank) : 100) + cup; S.coin += got; gain.push(`獲得 ${got} 金幣${cup ? '（含整輪全勝獎金 500）' : ''}`, `累積 ${me.win} 勝`); coinSnd(); if (!b.spar && S.rank < NSP) { S.rank++; gain.push(`擂台進度 ${S.rank}／${NSP}`); ex = S.rank >= NSP ? `${NSP} 位對手全部擊敗，全世界的樹液都是你的了。` : S.rank == 43 ? `霸主賽全勝！傳說賽開始。第一位是${SP[LADDER[43]].zh}。` : S.rank == 28 ? `遠征賽全勝！霸主賽開始。第一位是${SP[LADDER[28]].zh}。` : S.rank == 13 ? `第一輪全勝！遠征賽開始，對手體力更高。第一位是${SP[LADDER[13]].zh}。` : `下一位對手：${SP[LADDER[S.rank]].zh}。`; } } else ex = quit ? '你的甲蟲逃離了擂台，沒有受傷。' : '你的甲蟲沒有大礙。換個拳路，或養出更大的個體再來。'; save(); const spar = b.spar; say('');
   const r = await settle(b, win ? 1 : 0, ex, gain, [[win && !spar && S.rank < NSP ? '挑戰下一位' : '再打一場', 1], ['回擂台', 0, 'b2']], quit ? '投降' : ''); B = null; FX.reset(); show('fight'); if (r) startFight(spar);
 }
@@ -890,7 +891,7 @@ async function swap(h) { // 和對手交換出拳；失敗時直接結束這一�
   catch (e) { if (B == b) finishP(['LEFT', 'GAVE', 'CHEAT'].includes(e.code) ? 1 : -1, e.code == 'GAVE' ? '對手投降了，這場算你贏。' : e.code == 'LEFT' ? '對手離開了，這場算你贏。' : e.code == 'CHEAT' ? '對手的資料不正確，這場算你贏。' : '連線中斷，這場不計勝負。', ['LEFT', 'GAVE'].includes(e.code) ? b.op : null); return false; }
 }
 async function finishP(w, why = '', run) { // 1 贏、0 輸、.5 同時倒下、-1 不計；run：逃走的那一方
-  const b = B, d = dayK(), quit = run && run == b.me; if (!quit) Net.leave(b.pvp); if (!$('dlg').hidden) $('dlg').hidden = true; $('hands').hidden = true; say(''); if (run) { say(quit ? '投降' : '對手逃走了'); await flee(run); if (B != b) return; say(''); } if (w >= 0) setTimeout(() => fx(w == 1 ? 'win' : 'lose'), 150);
+  const b = B, d = dayK(), quit = run && run == b.me; if (!quit) Net.leave(b.pvp); if (!$('dlg').hidden) $('dlg').hidden = true; $('hands').hidden = true; say(''); if (run) { say(quit ? '投降' : '對手逃走了'); await flee(run); if (B != b) return; say(''); } endMus(b, w);
   if (S.pv?.d !== d) S.pv = { w: 0, l: 0, ...(S.pv || {}), d, n: 0 }; let got = 0; if (w >= 0) { if (!quit && S.pv.n < PV.max) { got = w == 1 ? PV.win : PV.lose; S.pv.n++; } if (w == 1) { S.pv.w++; if (b.real) b.real.win = (b.real.win || 0) + 1; cnt('win'); } else if (w == 0) S.pv.l++; S.coin += got; if (got) coinSnd(); } save();
   const r = await settle(b, w, why || (w == .5 ? '雙方同時倒下。' : '') + (w >= 0 && !got && !quit ? '今天的線上獎勵已經領完了。' : ''), [...(got ? [`獲得 ${got} 金幣`] : []), ...(w >= 0 ? [`線上戰績：${S.pv.w} 勝 ${S.pv.l} 敗`] : [])], [['再配對一場', 1], ['回擂台', 0, 'b2']], quit ? '投降' : ''); B = null; FX.reset(); show('fight'); if (r) goPvp();
 }

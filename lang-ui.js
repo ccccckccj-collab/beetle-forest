@@ -291,7 +291,7 @@ CITES 附錄二|CITES Appendix II|CITES附属書II
 {0} 金幣|{0} coins|{0}コイン
 手上有 {0} 份|You have {0}|所持 {0}個
 已售出|Sold|売り切れ
-點選要賣的個體，可以跨分類一起選。成蟲體型越大、勝場越多越值錢；卵、幼蟲和蛹越接近成蟲，價錢越高。野生個體比飼育品貴：{0}；列入保育名單的種類再乘 {1}。|Tap the ones to sell, across categories if you like. Larger adults with more wins are worth more; eggs, larvae and pupae gain value as they near adulthood. Wild ones beat captive-bred: {0}; protected species are multiplied by a further {1}.|売る個体をタップ。分類をまたいで選べます。成虫は大きいほど、勝ち数が多いほど高値。卵・幼虫・蛹は成虫に近いほど高くなります。野生は飼育品より高値：{0}。保護種はさらに{1}倍。
+點選要賣的個體，可以跨分類一起選。成蟲越接近該種的最大體長越值錢，快到最大時漲得特別快；飼育週期越長、勝場越多也越貴。卵、幼蟲和蛹越接近成蟲，價錢越高。野生個體比飼育品貴：{0}；列入保育名單的種類再乘 {1}。|Tap the ones to sell, across categories if you like. Adults are worth more the closer they get to their species' maximum length, rising steeply near the top; long rearing cycles and more wins also add value. Eggs, larvae and pupae gain value as they near adulthood. Wild ones beat captive-bred: {0}; protected species are multiplied by a further {1}.|売る個体をタップ。分類をまたいで選べます。成虫はその種の最大体長に近いほど高く、最大付近で急上昇。飼育期間が長い種や勝ち数が多い個体も高値。卵・幼虫・蛹は成虫に近いほど高くなります。野生は飼育品より高値：{0}。保護種はさらに{1}倍。
 {0} {1} 倍|{0} ×{1}|{0}{1}倍
 出售 {0} 個，得 {1} 金幣|Sell {0} for {1} coins|{0}匹売って{1}コイン
 還沒選|None selected|未選択

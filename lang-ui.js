@@ -794,4 +794,9 @@ CITES 附錄二|CITES Appendix II|CITES附属書II
 這一隻沒有幼蟲時期的體重紀錄。|There is no larval weight record for this one.|この個体には幼虫期の体重の記録がありません。
 {0}，體重 {1}。|{0}, {1}.|{0}、体重{1}。
 雄蟲最大體長依 BE-KUWA 紀錄。| Maximum male length follows the BE-KUWA records.|オスの最大体長はBE-KUWAのレコードによります。
+{0} {1} 回合內無法增加鬥志|{0} cannot gain spirit for {1} turns|{0}は{1}ターンの間、闘志が上がりません
+有一方的鬥志被鎖住了|One side's spirit is locked|片方の闘志は封じられている
+鬥志鎖住 {0} 回合|Spirit locked: {0}|闘志封じ あと{0}
+開戰！|Fight!|いざ勝負！
+點一下跳過|Tap to skip|タップでスキップ
 `);

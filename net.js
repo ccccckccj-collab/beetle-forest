@@ -29,6 +29,10 @@ const Net = (() => {
     off: 0, now: () => Date.now() + N.off, async clock() { const a = Date.now(), t = await db('PUT', `clock/${A.uid}`, { '.sv': 'timestamp' }); if (t > 0) N.off = t - (a + Date.now()) / 2; },
     aucs: () => db('GET', 'auc', undefined, '&orderBy=%22t%22&limitToLast=150'), auc1: id => db('GET', `auc/${id}`),
     aucPut: (id, o) => db('PUT', `auc/${id}`, { ...o, u: A.uid, t: { '.sv': 'timestamp' } }), aucBid: (id, name, p) => db('PUT', `auc/${id}/top`, { u: A.uid, n: name, p, t: { '.sv': 'timestamp' } }), aucMark: (id, k) => db('PUT', `auc/${id}/${k}`, 1), aucDel: id => db('DELETE', `auc/${id}`),
+    // 玩家市場（鑽石）：mkt 是定價販售，bid 是競標。出價時同時寫入最高價與出價紀錄，規則保證兩者一致
+    mList: q => db('GET', q, undefined, '&orderBy=%22t%22&limitToLast=150'), mGet: (q, id) => db('GET', `${q}/${id}`), mPut: (q, id, o) => db('PUT', `${q}/${id}`, { ...o, u: A.uid, t: { '.sv': 'timestamp' } }), mMark: (q, id, k) => db('PUT', `${q}/${id}/${k}`, 1), mDel: (q, id) => db('DELETE', `${q}/${id}`),
+    mBuy: (id, name) => db('PUT', `mkt/${id}/buy`, { u: A.uid, n: name, t: { '.sv': 'timestamp' } }),
+    mBid(id, name, p) { const k = Date.now().toString(36) + Math.random().toString(36).slice(2, 6).padEnd(4, '0'), o = { u: A.uid, n: name, p, t: { '.sv': 'timestamp' } }; return db('PATCH', `bid/${id}`, { top: { ...o, k }, [`h/${k}`]: o }); },
     // 配對：每個人都排進 queue；uid 較大的一方先把自己標成 x（不能再被別人選），再去認領 uid 較小的對手。規則保證 m 只能寫一次
     async match(pay, pw, live) {
       const u = A.uid, q = `queue/${u}`, enter = () => db('PUT', q, { t: { '.sv': 'timestamp' }, pw, p: pay }); await enter(); const t0 = Date.now(); let bad = 0;

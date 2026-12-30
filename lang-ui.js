@@ -848,7 +848,7 @@ Firebase 還沒啟用電子郵件登入|Email sign-in is not enabled in Firebase
 這回合已經出拳了，下一回合再投降|You already played this round. Surrender next round.|このラウンドはもう手を出しました。次のラウンドで降参してください。
 對手投降了，這場算你贏。|Your rival surrendered. You win.|相手が降参しました。あなたの勝ちです。
 對手逃走了|Rival fled|相手は逃げた
-玩家競標|Players|プレイヤー
+玩家競標|Player auctions|プレイヤー競売
 這個版本沒有連線功能，要和其他玩家競標請用網站版。|This version is offline. Use the website version to bid against other players.|この版はオフライン専用です。他のプレイヤーとの競りはウェブサイト版をご利用ください。
 登入帳號後，可以把甲蟲或標本拿出來給其他玩家競標。|Sign in to auction your beetles and specimens to other players.|ログインすると、甲虫や標本を他のプレイヤーの競りに出せます。
 逛標案|Browse|出品一覧
@@ -939,6 +939,78 @@ Firebase 還沒啟用電子郵件登入|Email sign-in is not enabled in Firebase
 累代數過高，有 {0}% 機率繁殖失敗，會用掉一次產卵機會|Too many generations: {0}% chance to fail, which uses up one laying|累代が進みすぎて{0}%の確率で失敗し、産卵回数を1回使います
 換不同源的對象就不受影響|An unrelated partner avoids this|別血統の相手なら影響しません
 這一種不受累代影響|This species is not affected by inbreeding|この種は累代の影響を受けません
+鑽石|Diamonds|ダイヤ
+{0} 顆鑽石|{0} diamonds|ダイヤ{0}個
+每天有一個任務的獎勵是 {0} 顆鑽石|One daily task pays {0} diamonds|毎日1つの任務の報酬がダイヤ{0}個になります
+玩家|Players|プレイヤー
+玩家販售|Player sales|プレイヤー販売
+這個版本沒有連線功能，要和其他玩家交易請用網站版。|This version is offline. Use the website version to trade with other players.|この版はオフライン専用です。取引はウェブサイト版をご利用ください。
+登入帳號後，可以用鑽石和其他玩家買賣甲蟲。|Sign in to trade beetles with other players for diamonds.|ログインすると、ダイヤで他のプレイヤーと甲虫を売買できます。
+逛逛|Browse|見る
+下架|Take down|取り下げる
+正在讀取…|Loading…|読み込み中…
+出價時會先扣住鑽石，被超越就退回；結標時出價最高的玩家得標。|Diamonds are held when you bid and returned if you are outbid. The highest bid at closing wins.|入札するとダイヤを預かり、上回られると返します。終了時に最高額の人が落札します。
+價錢由賣家自己定，只能用鑽石購買。|Sellers set their own prices. Diamonds only.|価格は出品者が決めます。支払いはダイヤだけです。
+你上架的|Yours|自分の出品
+現在|Now|現在
+起標|Starts at|開始
+你出|Your bid|自分の入札
+等待領取|Waiting to collect|受け取り待ち
+還有 {0} 件舊的金幣標案，結標後會自動結算。|{0} older coin auctions will settle automatically when they end.|以前のコイン競りが{0}件残っています。終了後に自動で精算します。
+選一隻甲蟲或一件標本，自己定起標價和 1 到 5 天的競標時間。同時最多 {0} 件；有人出價後就不能撤回。最低 {1} 鑽石，成交後會扣 20%。|Pick a beetle or specimen, then set a starting price and 1 to 5 days. Up to {0} at once; no withdrawal after a bid. Minimum {1} diamonds, and 20% is deducted on sale.|甲虫か標本を選び、開始価格と1〜5日の期間を決めます。同時に{0}件まで。入札後は取り下げ不可。最低{1}ダイヤ、成立後に20%引かれます。
+選一隻甲蟲或一件標本，自己定價錢。同時最多 {0} 件，賣出前可以隨時下架。最低 {1} 鑽石，成交後會扣 20%。|Pick a beetle or specimen and set your price. Up to {0} at once; take it down any time before it sells. Minimum {1} diamonds, and 20% is deducted on sale.|甲虫か標本を選び、価格を決めます。同時に{0}件まで、売れる前ならいつでも取り下げ可。最低{1}ダイヤ、成立後に20%引かれます。
+飼育架上還沒有可以上架的個體。|Nothing on your shelf can be listed yet.|飼育棚に出品できる個体がまだいません。
+起標價（鑽石）|Starting price (diamonds)|開始価格（ダイヤ）
+售價（鑽石）|Price (diamonds)|価格（ダイヤ）
+最低 {0} 鑽石|Minimum {0} diamonds|最低{0}ダイヤ
+這個數字太大了|That number is too large|数字が大きすぎます
+以 {0} 鑽石成交的話，扣掉 20% 你會得到 {1} 鑽石。|If it sells for {0} diamonds, you receive {1} after the 20% deduction.|{0}ダイヤで成立すると、20%を引いて{1}ダイヤを受け取ります。
+賣家名稱會顯示你的暱稱|Your nickname is shown as the seller|出品者名にはニックネームが表示されます
+上架後會離開標本櫃，沒有人出價就退還|It leaves the specimen case once listed and comes back if nobody bids|出品すると標本箱から離れ、入札がなければ戻ります
+上架後會離開飼育架，沒有人出價就退還|It leaves the shelf once listed and comes back if nobody bids|出品すると飼育棚から離れ、入札がなければ戻ります
+上架後會離開標本櫃|It leaves the specimen case once listed|出品すると標本箱から離れます
+上架後會離開飼育架|It leaves the shelf once listed|出品すると飼育棚から離れます
+上架之後就沒有雄蟲可以上場了|You will have no male left to battle|出品すると戦えるオスがいなくなります
+這一隻已經賣掉或下架了|This one has been sold or taken down|売れたか取り下げられました
+現在出價|Current bid|現在の入札額
+起標價|Starting price|開始価格
+售價|Price|価格
+剩餘時間|Time left|残り時間
+出價紀錄|Bid history|入札履歴
+出價紀錄 {0} 筆|Bid history: {0}|入札履歴 {0}件
+剛剛|just now|たった今
+{0} 分鐘前|{0} min ago|{0}分前
+{0} 小時前|{0} h ago|{0}時間前
+{0} 天前|{0} d ago|{0}日前
+出價至少需要 {0} 鑽石，你有 {1} 鑽石|You need at least {0} diamonds to bid; you have {1}|入札には{0}ダイヤ以上必要です。所持は{1}ダイヤ
+購買至少需要 {0} 鑽石，你有 {1} 鑽石|You need {0} diamonds to buy; you have {1}|購入には{0}ダイヤ必要です。所持は{1}ダイヤ
+出價 {0} 鑽石|Bid {0} diamonds|{0}ダイヤで入札
+用 {0} 鑽石買下|Buy for {0} diamonds|{0}ダイヤで買う
+至少 {0} 鑽石|At least {0} diamonds|{0}ダイヤ以上
+至少要出 {0} 鑽石|Bid at least {0} diamonds|{0}ダイヤ以上で入札してください
+鑽石不夠|Not enough diamonds|ダイヤが足りません
+剛剛有人買走了|Someone just bought it|たった今売れました
+這一隻剛剛被別人買走或下架了|Someone just bought it, or it was taken down|たった今売れたか、取り下げられました
+連線不穩，稍後會自動確認有沒有買到|Connection is unstable. The purchase will be checked again shortly.|接続が不安定です。購入できたか後で自動確認します
+出價 {0} 鑽石，目前你最高|Bid {0} diamonds. You are leading.|{0}ダイヤで入札。今はあなたが最高額です
+{0}以 {1} 鑽石成交，扣掉 20% 得到 {2} 鑽石|{0} sold for {1} diamonds; you received {2} after the 20% deduction|{0}が{1}ダイヤで成立し、20%を引いて{2}ダイヤを受け取りました
+{0}的出價被超越，退回 {1} 鑽石|You were outbid on {0}; {1} diamonds returned|{0}の入札が上回られ、{1}ダイヤ戻りました
+{0}沒有買成，退回 {1} 鑽石|{0} was not bought; {1} diamonds returned|{0}は購入できず、{1}ダイヤ戻りました
+得標！{0}以 {1} 鑽石到手|Won! {0} is yours for {1} diamonds|落札！{0}を{1}ダイヤで手に入れました
+買到了！{0}花了 {1} 鑽石|Bought! {0} cost {1} diamonds|購入！{0}に{1}ダイヤ使いました
+飼育架滿了，買到的個體要先有空位才能領|The shelf is full. Free a slot to collect the beetle you bought|飼育棚がいっぱいです。空きができると受け取れます
+資料庫拒絕存取。玩家市場需要新版的 Firebase 規則，請重新貼上並發布|The database refused access. The player market needs the new Firebase rules; paste and publish them again.|データベースに拒否されました。プレイヤー市場には新しいFirebaseルールが必要です。貼り直して公開してください
+長按飼料可以一次給多隻使用|Press and hold a feed to use it on several at once|エサを長押しすると複数にまとめて使えます
+牠正在使用飼料，期滿才能換；長按可以給其他幼蟲使用|It is already on a feed. Press and hold to use this on other larvae.|すでにエサを使用中です。長押しで他の幼虫に使えます。
+沒有可以使用這種飼料的幼蟲|No larva can use this feed|このエサを使える幼虫がいません
+手上有 {0} 份，每隻用 1 份。點選要使用的幼蟲。|You have {0}; each larva uses 1. Tap the larvae to feed.|手持ち{0}個、1匹につき1個使います。使う幼虫をタップしてください。
+全部取消|Clear all|すべて解除
+全選 {0} 隻|Select {0}|{0}匹を選択
+給 {0} 隻使用|Use on {0}|{0}匹に使う
+手上的份數不夠了|You do not have enough|手持ちが足りません
+{0} 隻幼蟲換上{1}，可以用 30 天|{0} larvae moved to {1} for 30 days|{0}匹の幼虫に{1}を使いました。30日間有効です
+野生最大 {0} mm，飼育最大 {1} mm|Max {0} mm wild, {1} mm reared|野生最大 {0} mm、飼育最大 {1} mm
+每天午夜換新，沒領的獎勵會消失|Resets at midnight; unclaimed rewards are lost|毎日0時に更新。受け取らない報酬は消えます
 一擊決勝|One-hit finish|一撃決着
 對手陷進地面，爬不起來了|The rival is stuck in the ground and cannot get up|相手は地面にめり込んで動けない
 開戰！|Fight!|いざ勝負！

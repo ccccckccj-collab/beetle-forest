@@ -2,7 +2,7 @@
 // ───── 長戟屬共用：前胸連胸角一體成形、角下金毛、頭角與齒 ─────
 function dyn(sp, G, o) {
   scar(sp, G);
-  const pc = o.pc || (() => sp.pnC), st = o.st, g = part(G, 'pron', [0, 0, .1]), hm = o.hm || [.85, .12, 26, 0], hc = sp.hdC || BLK;
+  const pc = o.pc || sp.pnColM || (() => sp.pnC), st = o.st, g = part(G, 'pron', [0, 0, .1]), hm = o.hm || [.85, .12, 26, 0], hc = sp.hdC || BLK;
   g.shell({ st, rows: 90, cols: 36, e: .92, eb: .95, col: pc, mat: sp.pnMat });
   g.shell({ st: o.low, rows: 12, cols: 28, col: pc, mat: sp.pnMat });
   (o.side || []).forEach(q => { for (const s of [-1, 1]) g.tube({ path: q.map(p => [s * p[0], ...p.slice(1)]), rows: 14, cols: 10, col: hc, mat: hm }); });

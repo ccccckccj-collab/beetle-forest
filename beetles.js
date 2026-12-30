@@ -371,6 +371,7 @@ function chalco(sp, G, chi) {
 function buildBeetle(id, sex) {
   const sp = MODEL[id], G = {}; sp.id = id;
   if (sp.m) sex == 'f' ? (sp.mf ? sp.mf(G) : scarF(sp, G)) : sp.m(G); else sex == 'f' ? lucF(sp, G) : luc(sp, G);
+  if (sp.pnWet) G.info.pw = 1; // 前胸背板也會隨濕度變黑
   return G;
 }
 const isScarab = id => !!MODEL[id].m;

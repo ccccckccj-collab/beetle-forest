@@ -35,6 +35,7 @@ const Net = (() => {
     mBid(id, name, p) { const k = Date.now().toString(36) + Math.random().toString(36).slice(2, 6).padEnd(4, '0'), o = { u: A.uid, n: name, p, t: { '.sv': 'timestamp' } }; return db('PATCH', `bid/${id}`, { top: { ...o, k }, [`h/${k}`]: o }); },
     // 配對：每個人都排進 queue；uid 較大的一方先把自己標成 x（不能再被別人選），再去認領 uid 較小的對手。規則保證 m 只能寫一次
     async match(pay, pw, live) {
+      const ver = p => (/"r":(\d+)/.exec(p) || [])[1]; // 能力公式的版本不同就不配在一起
       const u = A.uid, q = `queue/${u}`, enter = () => db('PUT', q, { t: { '.sv': 'timestamp' }, pw, p: pay }); await enter(); const t0 = Date.now(); let bad = 0;
       try {
         while (live()) {
@@ -43,7 +44,7 @@ const Net = (() => {
             await db('PUT', q + '/t', { '.sv': 'timestamp' }); const Q = await db('GET', 'queue') || {}, me = Q[u]; bad = 0; if (!me || !me.p) { await enter(); continue; }
             if (me.m) { if (me.m != 'x') { const R = await db('GET', `rooms/${me.m}`).catch(() => null); if (R && R.a == u && R.pa === pay) { await db('DELETE', q); return { r: me.m, s: 'a', o: R.pb }; } } await db('DELETE', q); await enter(); continue; }
             for (const k in Q) if (Q[k]?.t < me.t - 9e4) db('DELETE', `queue/${k}`).catch(() => { });
-            const old = Date.now() - t0 > 12000, L = Object.entries(Q).filter(([k, v]) => k < u && v?.p && !v.m && v.t > me.t - 15000 && (old || Math.max(v.pw, pw) / Math.min(v.pw, pw) < 1.3)).sort((a, b) => Math.abs(a[1].pw - pw) - Math.abs(b[1].pw - pw)); if (!L.length) continue;
+            const old = Date.now() - t0 > 12000, L = Object.entries(Q).filter(([k, v]) => k < u && v?.p && !v.m && ver(v.p) == ver(pay) && v.t > me.t - 15000 && (old || Math.max(v.pw, pw) / Math.min(v.pw, pw) < 1.3)).sort((a, b) => Math.abs(a[1].pw - pw) - Math.abs(b[1].pw - pw)); if (!L.length) continue;
             try { await db('PUT', q + '/m', 'x'); } catch (e) { continue; } // 剛好被別人選走，下一圈會看到房號
             const [k, v] = L[0], r = u.slice(0, 10) + Date.now().toString(36); let ok = false;
             try { await db('PUT', `rooms/${r}`, { a: k, b: u, pa: v.p, pb: pay, t: { '.sv': 'timestamp' } }); await db('PUT', `queue/${k}/m`, r); ok = true; } catch (e) { db('DELETE', `rooms/${r}`).catch(() => { }); }

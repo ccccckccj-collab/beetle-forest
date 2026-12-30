@@ -282,8 +282,8 @@ CITES 附錄二|CITES Appendix II|CITES附属書II
 抽獎|Draw|くじ
 賣甲蟲|Sell|売る
 競標|Auction|競売
-再過 {0} 天換一批，也可以花金幣馬上換。各種血統主要在這裡和競標區買得到。|New stock in {0} days, or refresh now for coins. Special lines are mostly sold here and at auction.|あと{0}日で入れ替え。コインですぐ入れ替えることもできます。各血統は主にここと競売で手に入ります。
-立即換一批：{0} 金幣|Refresh now: {0} coins|今すぐ入れ替え：{0}コイン
+再過 {0} 天換一批，也可以花鑽石馬上換。各種血統主要在這裡和競標區買得到。|New stock in {0} days, or refresh now for diamonds. Special lines are mostly sold here and at auction.|あと{0}日で入れ替え。ダイヤですぐ入れ替えることもできます。各血統は主にここと競売で手に入ります。
+立即換一批：{0} 鑽石|Refresh now: {0} diamonds|今すぐ入れ替え：{0}ダイヤ
 道具|Items|道具
 幼蟲飼料：{0}|Larva food: {0}|幼虫のエサ：{0}
 {0} 金幣|{0} coins|{0}コイン
@@ -1093,6 +1093,12 @@ Firebase 還沒啟用電子郵件登入|Email sign-in is not enabled in Firebase
 請輸入 1 以上的整數|Enter a whole number of 1 or more|1以上の整数を入力してください
 最多買 {0} 份|You can buy up to {0}|買えるのは{0}個までです
 最多買 {0} 格|You can add up to {0} slots|増やせるのは{0}枠までです
+前胸背板是金色|The pronotum is golden|前胸背板は金色
+前胸背板也是青藍色|The pronotum is blue as well|前胸背板も青い
+空氣濕度：越高，鞘翅和前胸背板越黑|Humidity: the higher, the darker the wing cases and pronotum|空気の湿度：高いほど上翅と前胸背板が黒くなる
+刷新商店：花 {0} 鑽石|Shop refresh: {0} diamonds|ショップ入れ替え：{0}ダイヤ
+每隻甲蟲的生命與攻擊重新抽過一次，個體差異變大了|Every beetle's health and attack were rolled again once; individuals now differ more|すべての個体の体力と攻撃を一度だけ引き直しました。個体差が大きくなります
+對手的遊戲版本不同，請再配對一次|Your rival runs a different game version. Please try again.|相手のゲームのバージョンが違います。もう一度マッチングしてください
 一擊決勝|One-hit finish|一撃決着
 對手陷進地面，爬不起來了|The rival is stuck in the ground and cannot get up|相手は地面にめり込んで動けない
 開戰！|Fight!|いざ勝負！

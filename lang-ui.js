@@ -1056,7 +1056,7 @@ Firebase 還沒啟用電子郵件登入|Email sign-in is not enabled in Firebase
 檸檬血統出現青藍型態，完全沒有斑，等級照原本的 {0} 級計算|A lemon line in the blue form, with no spots. Graded {0} like the original|レモン血統のブルー型。斑はなく、等級は元の{0}級のまま
 檸檬血統出現青藍型態，帶少量斑點或斑紋，等級照原本的 {0} 級計算|A lemon line in the blue form, with a few spots or streaks. Graded {0} like the original|レモン血統のブルー型。少しだけ斑があり、等級は元の{0}級のまま
 羽化時只有 0.1% 機率，雙親有青藍時是 0.2%|Only a 0.1% chance at emergence, or 0.2% with a blue parent|羽化時の確率は0.1%、親にブルー型がいれば0.2%
-人工選育的血統，胸角極短極粗，體長也比較短。野外遇不到，只在商店和競標區出現。角幅 12 到 22.6 mm，會遺傳。公蟲角幅越寬，羽化越容易失敗：16 mm 以上 50%，19 mm 以上 70%，21 mm 以上 90%。|A selected line with a very short, very thick horn and a shorter body. Never found wild; only in the shop and auctions. Horn width runs from 12 to 22.6 mm and is inherited. The wider a male's horn, the likelier it is to die at emergence: 50% from 16 mm, 70% from 19 mm, 90% from 21 mm.|選抜血統。胸角がとても短く太く、体長も短め。野生では出会えず、ショップと競売だけに現れる。角幅は12〜22.6 mmで、遺伝する。オスは角幅が広いほど羽化に失敗しやすく、16 mm以上で50%、19 mm以上で70%、21 mm以上で90%。
+人工選育的血統，胸角極短極粗，體長也比較短。野外遇不到，只在商店和競標區出現。角幅 12 到 22.6 mm，會遺傳。公蟲角幅越寬，羽化越容易失敗：16 mm 以上 50%，19 mm 以上 70%，21 mm 以上 90%。戰鬥能力也看角幅，和體長無關：越寬，生命與攻擊越高。|A selected line with a very short, very thick horn and a shorter body. Never found wild; only in the shop and auctions. Horn width runs from 12 to 22.6 mm and is inherited. The wider a male's horn, the likelier it is to die at emergence: 50% from 16 mm, 70% from 19 mm, 90% from 21 mm. Battle stats follow horn width, not body length: the wider, the more health and attack.|選抜血統。胸角がとても短く太く、体長も短め。野生では出会えず、ショップと競売だけに現れる。角幅は12〜22.6 mmで、遺伝する。オスは角幅が広いほど羽化に失敗しやすく、16 mm以上で50%、19 mm以上で70%、21 mm以上で90%。戦闘能力も体長ではなく角幅で決まり、広いほど体力と攻撃が高い。
 子代全部是 Bull 血統。角幅會接近雙親的平均，公蟲角幅 16 mm 以上羽化可能失敗。|All young will be Bull line. Horn width will be near the parents' average; males of 16 mm or more may die at emergence.|子はすべてブル血統になります。角幅は両親の平均に近く、16 mm以上のオスは羽化に失敗することがあります。
 子代全部是 檸檬血統。羽化時決定等級，S 級 5%、A 級 15%、B 級 80%，另有 {0}% 機率帶青藍。|All young will be Lemon line. The grade is set at emergence: S 5%, A 15%, B 80%, plus a {0}% chance of blue.|子はすべてレモン血統になります。等級は羽化時に決まり、S級5%、A級15%、B級80%。さらに{0}%の確率でブルー型になります。
 生命值|Health|体力
@@ -1076,6 +1076,23 @@ Firebase 還沒啟用電子郵件登入|Email sign-in is not enabled in Firebase
 標本 {0}|Specimens {0}|標本 {0}
 標本保留生前的能力，不用餵食，數值也不會再改變。|Specimens keep the stats they had in life. They need no food and never change.|標本は生前の能力をそのまま保ちます。エサは不要で、数値も変わりません。
 只有開始進食的成年雄蟲才會為了樹液和地盤打鬥。牠們過世後做成的標本也可以上場。|Only adult males that have started feeding fight over sap and territory. Specimens made from them after death can fight too.|樹液や縄張りをめぐって戦うのは、エサを食べ始めたオスの成虫だけです。死後に標本になったオスも出場できます。
+長齒型|Long-tooth form|長歯型
+中齒型|Medium-tooth form|中歯型
+短齒型|Short-tooth form|短歯型
+齒型|Mandible form|歯型
+大顎細長，大齒集中在前端。多半是體型大的個體。|Long, slender mandibles with the big teeth near the tip. Mostly large males.|大アゴは細長く、大きな歯が先端側に集まる。大型の個体に多い。
+大顎比長齒型短而粗，主要的齒往中段排。多半是中等體型的個體。|Shorter, thicker mandibles with the main teeth nearer the middle. Mostly mid-sized males.|長歯型より短く太い大アゴで、主な歯は中ほどに並ぶ。中型の個体に多い。
+大顎短而寬，內緣一整排鋸齒，頭也比較窄。多半是體型小的個體。|Short, broad mandibles with a row of saw teeth along the inner edge, and a narrower head. Mostly small males.|大アゴは短く幅広で、内側にのこぎり状の歯が並ぶ。頭も細め。小型の個体に多い。
+大顎細長而直，基部一顆小齒，靠近末端有一顆分叉的大齒。這一型比較少見。|Long, straight mandibles with a small basal tooth and a large forked tooth near the tip. The rarer form.|大アゴは細長く直線的で、付け根に小さな歯、先端近くに二又の大きな歯がある。少ない型。
+很像短齒型，但大顎比較長。|Much like the short-tooth form, but with longer mandibles.|短歯型に似るが、大アゴが長い。
+大顎短而寬、弧度大，基部一顆粗齒，前段一排鈍齒。最常見的一型。|Short, broad, strongly curved mandibles with a thick basal tooth and a row of blunt teeth ahead. The commonest form.|大アゴは短く幅広で強く湾曲し、付け根に太い歯、前方に鈍い歯が並ぶ。最も多い型。
+數量|Quantity|数量
+最多 {0}|Max {0}|最大 {0}
+買{0}|Buy {0}|{0}を買う
+買了 {0} 份{1}，手上有 {2} 份|Bought {0} × {1}. You have {2}|{1}を{0}個買いました。所持{2}個
+請輸入 1 以上的整數|Enter a whole number of 1 or more|1以上の整数を入力してください
+最多買 {0} 份|You can buy up to {0}|買えるのは{0}個までです
+最多買 {0} 格|You can add up to {0} slots|増やせるのは{0}枠までです
 一擊決勝|One-hit finish|一撃決着
 對手陷進地面，爬不起來了|The rival is stuck in the ground and cannot get up|相手は地面にめり込んで動けない
 開戰！|Fight!|いざ勝負！

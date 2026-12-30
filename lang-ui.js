@@ -2,7 +2,7 @@
 I18N.ui(String.raw`
 起始夥伴|Starter partner|最初の相棒
 青藍型態|Blue form|ブルー型
-鞘翅底色變成青藍色，非常少見。野外白天比較容易遇到，但機率仍然很低，用指定採集捕蟲網或昆蟲燈找長戟時會提高到 4 倍；也可能在繁殖時出現。|The wing cases turn blue. Very rare. Slightly easier to meet by day, but still unlikely; hunting a Hercules with the targeted net or lamp makes it 4 times likelier. It can also appear through breeding.|上翅の地色が青くなる、とても珍しい型。昼のほうが出会いやすいものの確率は低く、指定採集の網やライトでヘラクレスを狙うと4倍になる。繁殖で生まれることもある。
+鞘翅底色變成青藍色，非常少見。野外每隻長戟只有 0.1% 機率；一般長戟的後代羽化時有 0.1% 機率變成青藍，青藍長戟的後代有 0.2%。|The wing cases turn blue. Very rare: each wild Hercules has a 0.1% chance. Young of ordinary parents have a 0.1% chance to emerge blue, and young of a blue parent 0.2%.|上翅の地色が青くなる、とても珍しい型。野生のヘラクレスは1匹ごとに0.1%。普通の親の子は羽化時に0.1%、ブルー型の親の子は0.2%の確率でブルー型になります。
 Bull 血統|Bull line|ブル血統
 人工選育的血統，胸角極短極粗，體長也比較短。野外遇不到，只在商店和競標區出現。|A captive-bred line with a very short, very thick thoracic horn and a shorter body. Never found wild, only in the shop and auctions.|人工的に選別された血統。胸角が極端に短く太く、体長も短め。野外にはおらず、ショップと競売にだけ出る。
 檸檬血統|Lemon line|レモン血統
@@ -61,7 +61,6 @@ Bull 血統|Bull line|ブル血統
 夜晚（成蟲較多）|Night (more adults)|夜（成虫が多い）
 選擇甲蟲|Choose a beetle|甲虫を選ぶ
 下面只列出有{0}的林子，也比較容易遇到大型個體。{1}|Only forests with {0} are listed, and large ones are more likely. {1}|{0}がいる森だけを表示しています。大型個体にも出会いやすくなります。{1}
-這趟每隻是青藍型態的機率提高到 {0}%。|This trip, each one has a {0}% chance of being the blue form.|今回は1匹ごとに{0}%の確率でブルー型になります。
 牠是保育類，就算指定，每次遇到成蟲也只有一成機會是牠，可能整趟都沒遇到。|It is protected: even when targeted, only 1 adult in 10 will be this species, so you may not meet one at all.|保護種のため、指定しても成虫に出会うたび1割の確率でしか現れません。1匹も会えないこともあります。
 白天才有|Day only|昼のみ
 成蟲季|Adult season|成虫の時期
@@ -139,7 +138,7 @@ Bull 血統|Bull line|ブル血統
 {0}的飼育箱太乾了，該噴水。|{0}'s box is too dry and needs misting.|{0}の飼育箱が乾いています。霧吹きをしましょう。
 另外還有 {0} 件變化。|And {0} more changes.|ほかに{0}件の変化があります。
 正在使用{0}|Using {0}|{0}を使用中
-剩 {0} 天。期滿有 {1}% 機率讓體重額外增加 10–20%。|{0} days left. When it ends there is a {1}% chance of 10–20% extra weight.|残り{0}日。終了時に{1}%の確率で体重が10〜20%多く増えます。
+剩 {0} 天。期滿有 {1}% 機率讓體重額外增加 5%。|{0} days left. When it ends there is a {1}% chance of 5% extra weight.|残り{0}日。終了時に{1}%の確率で体重が5%多く増えます。
 鍬形蟲|Stag beetles|クワガタ
 菌瓶和木屑|fungus jars and wood flakes|菌糸ビンと木くず
 兜土和木屑|beetle soil and wood flakes|マットと木くず
@@ -206,8 +205,6 @@ Bull 血統|Bull line|ブル血統
 雌雄各選一隻。|Pick one male and one female.|オスとメスを1匹ずつ選んでください。
 子代的顏色各有 35% 像爸爸或媽媽，其餘照野外機率出現。|Each young has a 35% chance of the father's colour and 35% of the mother's; the rest follow wild odds.|子の色は35%ずつ父親似・母親似になり、残りは野外と同じ確率です。
 子代全部是 {0}。|All young will be {0}.|子はすべて{0}になります。
-子代約 {0}% 會是青藍型態。{1}|About {0}% of the young will be the blue form. {1}|子の約{0}%がブルー型になります。{1}
-子代約 {0}% 會是青藍型態。|About {0}% of the young will be the blue form.|子の約{0}%がブルー型になります。
 血統要雙親相同才會留下。|A line is kept only if both parents share it.|血統は両親が同じときだけ受け継がれます。
 另一隻不是 {0}，子代不會保留血統。|The other is not {0}, so the young will not keep the line.|相手が{0}ではないため、血統は残りません。
 雙親體型越好，子代越有機會長得大。|The better the parents, the better the young's chance to grow large.|両親の体格が良いほど、子も大きく育ちやすくなります。
@@ -241,10 +238,10 @@ Bull 血統|Bull line|ブル血統
 香蕉誘餌|Banana bait|バナナトラップ
 下次採集蟲比較多，也比較不怕吵|More beetles next trip, and they scare less|次の採集で虫が増え、音にも驚きにくい
 指定採集捕蟲網|Targeted net|指定採集の網
-指定一種甲蟲，這趟遇到的成蟲都會是牠（保育類只有一成），而且比較容易遇到大型個體。指定長戟時，青藍型態機率提高到 4 倍。只能在白天用，用一次就消耗|Pick a species and every adult this trip will be it (1 in 10 if protected), with better odds of a large one. For Hercules, the blue form is 4 times likelier. Day only, single use|1種を指定すると、その回の成虫はすべてその種になり（保護種は1割）、大型にも出会いやすい。ヘラクレスならブルー型の確率が4倍。昼専用、1回で消費
+指定一種甲蟲，這趟遇到的成蟲都會是牠（保育類只有一成），而且比較容易遇到大型個體。只能在白天用，用一次就消耗|Pick a species and every adult this trip will be it (1 in 10 if protected), with better odds of a large one. Day only, single use|1種を指定すると、その回の成虫はすべてその種になり（保護種は1割）、大型にも出会いやすい。昼専用、1回で消費
 白天採集|Day trip|昼の採集
 指定採集昆蟲燈|Targeted lamp|指定採集のライト
-指定一種甲蟲，這趟遇到的成蟲都會是牠（保育類只有一成），而且比較容易遇到大型個體。指定長戟時，青藍型態機率提高到 4 倍。只能在夜晚用，用一次就消耗|Pick a species and every adult this trip will be it (1 in 10 if protected), with better odds of a large one. For Hercules, the blue form is 4 times likelier. Night only, single use|1種を指定すると、その回の成虫はすべてその種になり（保護種は1割）、大型にも出会いやすい。ヘラクレスならブルー型の確率が4倍。夜専用、1回で消費
+指定一種甲蟲，這趟遇到的成蟲都會是牠（保育類只有一成），而且比較容易遇到大型個體。只能在夜晚用，用一次就消耗|Pick a species and every adult this trip will be it (1 in 10 if protected), with better odds of a large one. Night only, single use|1種を指定すると、その回の成虫はすべてその種になり（保護種は1割）、大型にも出会いやすい。夜専用、1回で消費
 夜晚採集|Night trip|夜の採集
 長壽果凍|Longevity jelly|長寿ゼリー
 給一隻成蟲，壽命延長 30 天。每隻最多 2 份|Gives one adult 30 more days. Up to 2 each|成虫1匹の寿命を30日延ばす。1匹2個まで
@@ -266,7 +263,7 @@ Bull 血統|Bull line|ブル血統
 產木屑|Laying-wood flakes|産卵木くず
 一次發酵木屑|Once-fermented flakes|一次発酵木くず
 高發酵木屑|Fully fermented flakes|完熟発酵木くず
-下一個月有 {0}% 機率讓幼蟲體重額外增加 10–20%|{0}% chance of 10–20% extra larval weight after one month|1か月後、{0}%の確率で幼虫の体重が10〜20%多く増える
+下一個月有 {0}% 機率讓幼蟲體重額外增加 5%|{0}% chance of 5% extra larval weight after one month|1か月後、{0}%の確率で幼虫の体重が5%多く増える
 CITES 附錄二|CITES Appendix II|CITES附属書II
 日本國指定天然紀念物、國內稀有野生動植物種|Japanese Natural Monument and nationally rare species|日本の天然記念物・国内希少野生動植物種
 日本國內稀有野生動植物種|Japanese nationally rare species|国内希少野生動植物種（日本）
@@ -1036,6 +1033,8 @@ Firebase 還沒啟用電子郵件登入|Email sign-in is not enabled in Firebase
 版本|Version|バージョン
 檢查更新並重新載入|Check for updates and reload|更新を確認して再読み込み
 這個版本不能登入。帳號、雲端進度、玩家市場和線上對戰請用網站版：ccccckccj-collab.github.io/beetle-forest|You cannot sign in here. For accounts, cloud saves, player trading and online battles, use the website: ccccckccj-collab.github.io/beetle-forest|この版ではログインできません。アカウント、クラウド保存、取引、オンライン対戦はウェブサイト版へ：ccccckccj-collab.github.io/beetle-forest
+子代羽化時有 0.2% 機率是青藍型態|The young have a 0.2% chance to emerge in the blue form|子は羽化時に0.2%の確率でブルー型になります
+羽化時有 0.1% 機率變成青藍型態|The young have a 0.1% chance to emerge in the blue form|子は羽化時に0.1%の確率でブルー型になります
 一擊決勝|One-hit finish|一撃決着
 對手陷進地面，爬不起來了|The rival is stuck in the ground and cannot get up|相手は地面にめり込んで動けない
 開戰！|Fight!|いざ勝負！

@@ -20,7 +20,7 @@ const KEY = 'beetle-forest-1', NSP = LADDER.length, BAG = 7;
 const fresh = () => ({ v: 1, vm: 1, prv: 3, wv: 2, gem: 0, slot: 0, cnt: {}, tk: { N: 0, R: 0, SR: 0, SSR: 0 }, gl: {}, coin: 100, inv: {}, use: {}, day: 0, nid: 2, rank: 0, auto: false, snd: true, dex: { tdic: { n: 1, max: 62 } }, spec: [], trips: 0, bugs: [{ i: 1, sp: 'tdic', sex: 'm', st: 'adult', age: 4, size: 62, gene: .5, qs: 0, qn: 0, hum: 72, food: 85, temp: 24, hp: 100, win: 0, from: '起始夥伴', ate: 0 }] });
 let S = fresh(); const load = o => { if (o && o.v == 1 && Array.isArray(o.bugs)) { mig(o); S = Object.assign(fresh(), o); if (o.wv != 2) { S.wv = 2; for (const q of [...S.bugs, ...S.spec]) if (SP[q.sp] && (q.st == null || q.st == 'adult' || q.st == 'dorm')) fixW(q); } if (o.prv != 3) { S.prv = 3; S.shop = null; if (S.au) S.au.L = []; } if (o.coin == null) { S.coin = backpay(S.rank || 0); if (S.rank) S.gift = S.coin; } return true; } return false; };
 // 型態與血統：b.v = blue 青藍型態／bull Bull 血統／lemon 檸檬血統
-const VAR = { blue: { n: '青藍型態', x: 4, t: '鞘翅底色變成青藍色，非常少見。野外白天比較容易遇到，但機率仍然很低，用指定採集捕蟲網或昆蟲燈找長戟時會提高到 4 倍；也可能在繁殖時出現。' }, bull: { n: 'Bull 血統', x: 3, t: '人工選育的血統，胸角極短極粗，體長也比較短。野外遇不到，只在商店和競標區出現。', r: [60, 150] }, lemon: { n: '檸檬血統', x: 2.5, t: '鞘翅是乾淨的檸檬黃，幾乎沒有黑斑。野外遇不到，只在商店和競標區出現。外觀是遊戲依名稱設計的。' },
+const VAR = { blue: { n: '青藍型態', x: 4, t: '鞘翅底色變成青藍色，非常少見。野外每隻長戟只有 0.1% 機率；一般長戟的後代羽化時有 0.1% 機率變成青藍，青藍長戟的後代有 0.2%。' }, bull: { n: 'Bull 血統', x: 3, t: '人工選育的血統，胸角極短極粗，體長也比較短。野外遇不到，只在商店和競標區出現。', r: [60, 150] }, lemon: { n: '檸檬血統', x: 2.5, t: '鞘翅是乾淨的檸檬黃，幾乎沒有黑斑。野外遇不到，只在商店和競標區出現。外觀是遊戲依名稱設計的。' },
   lac: { n: '漆赤血統', x: 4, t: '全身是紅漆般的深酒紅，暗處看起來接近黑色，燈光或陽光下才透出紅色。人工選育的血統，只在商店和競標區出現。' }, rdv: { n: '紅魔鬼血統', x: 6, t: '比漆赤更紅更亮，連眼睛都是紅的。只在商店和競標區出現。外觀是遊戲依名稱設計的。' },
   fro: { n: '前齒型', x: 1.5, t: '大顎比較細長，最大的內齒長在靠近末端的位置。蘇門答臘南部明古魯一帶的個體容易出現這種齒型。野外大約每 5 隻有 1 隻。' }, few: { n: '少斑血統', x: 2.5, t: '挑選黑斑少的個體一代代培育，鞘翅幾乎是整片乳白。只在商店和競標區出現。' }, fat: { n: '極太血統', x: 3, t: '' },
   red: { n: '紅色型', x: 5, t: '全身帶金屬光澤的紅色。比綠色少見，野外大約每 6 隻有 1 隻，售價是綠色的 5 倍。' }, blu: { n: '藍色型', x: 25, t: '寶藍色的個體。野外大約每 30 隻有 1 隻，售價是綠色的 25 倍。' }, pur: { n: '紫色型', x: 125, t: '藍紫色的個體，最難遇到，野外大約每 150 隻才有 1 隻，售價是綠色的 125 倍。' } };
@@ -28,8 +28,8 @@ const COLR = ['red', 'blu', 'pur'], HID = ['blue', ...COLR], colV = () => { cons
 const LINES = { dhh: ['bull'], dhe: ['lemon'], mreg: ['lac', 'rdv'], dtiy: ['fro', 'fat'], dgrn: ['few', 'fat'], dhch: ['fat'] }, LINE_ = Object.entries(LINES).flatMap(([sp, L]) => L.map(v => [sp, v])), isLn = (sp, v) => !!LINES[sp]?.includes(v), varsOf = sp => sp == 'trot' ? COLR : [...(HERC.includes(sp) ? ['blue'] : []), ...(LINES[sp] || [])];
 const FATT = { dtiy: '亞齊產的極太系統，大顎又短又厚，像一把鉗子。以大顎寬度為選育目標，百毫米級的個體大顎可以超過 15 mm 寬。只在商店和競標區出現。', dgrn: '胸角和頭角都特別粗的血統，黑斑和一般個體一樣。只在商店和競標區出現。', dhch: '大顎特別寬的血統，七十幾毫米的個體大顎可以超過 7 mm 寬，弧度也更圓。只在商店和競標區出現。' }, varT = (sp, v) => v == 'fat' ? FATT[sp] : VAR[v].t;
 const vk = b => b.sp + (b.v ? '~' + b.v : ''), shown = b => b.v && (!HID.includes(b.v) || ['adult', 'dorm'].includes(b.st ?? 'adult')), nm = b => SP[b.sp].zh + (shown(b) ? `（${VAR[b.v].n}）` : ''), rng_ = b => b.v == 'bull' && b.sex != 'f' ? VAR.bull.r : SP[b.sp][b.sex == 'f' ? 'f' : 'm'];
-const blueP = (nt, aim) => (nt ? .003 : .015) * (aim ? 4 : 1); // 野外青藍型態機率：夜晚 0.3%，白天 1.5%；用捕蟲網或昆蟲燈指定長戟時 4 倍（白天 6%，夜晚 1.2%）
-function childV(f, m) { if (f.sp == 'trot') { const q = Math.random(); return q < .35 ? f.v : q < .7 ? m.v : colV(); } if (f.v == m.v && isLn(f.sp, f.v)) return f.v; if (!HERC.includes(f.sp)) return; const n = (f.v == 'blue') + (m.v == 'blue'); if (Math.random() < [.002, .15, .5][n]) return 'blue'; }
+const BLUE = .001, BLUE_K = .002; // 青藍型態：野外、競標與一般長戟的後代 0.1%，雙親有青藍的後代 0.2%；繁殖的在羽化時才決定
+function childV(f, m) { if (f.sp == 'trot') { const q = Math.random(); return q < .35 ? f.v : q < .7 ? m.v : colV(); } if (f.v == m.v && isLn(f.sp, f.v)) return f.v; }
 const mig = o => { if (o.vm) return; o.vm = 1; for (const b of [...o.bugs, ...(o.spec || [])]) if (b.sp == 'dhl') b.v = 'blue'; if (o.dex?.dhl) o.dex.dhl.vs = ['blue']; if (o.shop) delete o.shop; }; // 舊版的利奇亞種就是青藍型態
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } cloudSoon(); };
 let clT = 0, clBad = 0, clAt = 0; function cloudSoon() { if (Net.on && Net.me() && !clT) clT = setTimeout(cloudUp, 25000); }
@@ -172,7 +172,7 @@ function aimDlg() {
 }
 function uiGo() {
   const { m } = dateS(); head('採集', dateS().t); const ak = aimK(), aim = aimed();
-  $('sheet').innerHTML = `<h2>要去哪座林子？</h2><div class="seg"><button data-a="day" class="${night ? '' : 'on'}">白天</button><button data-a="night" class="${night ? 'on' : ''}">夜晚（成蟲較多）</button></div>${S.inv.bait ? `<div class="row" style="margin-top:8px">${toolBtn('bait', !!S.use.bait)}</div>` : ''}${S.inv[ak] ? `<div class="row" style="margin-top:8px"><button class="btn b2 tool ${aim ? 'on' : ''}" data-tool="${ak}">${ITEMS[ak][0]}（${S.inv[ak]}）：${aim ? SP[aim].zh : '選擇甲蟲'}</button></div>` : ''}${aim ? `<p class="sm" style="margin:8px 0 0">下面只列出有${SP[aim].zh}的林子，也比較容易遇到大型個體。${HERC.includes(aim) ? `這趟每隻是青藍型態的機率提高到 ${night ? '1.2' : '6'}%。` : ''}${CONS[aim] ? '牠是保育類，就算指定，每次遇到成蟲也只有一成機會是牠，可能整趟都沒遇到。' : ''}</p>` : ''}${aim ? '' : `<div class="seg ar" style="margin-top:8px">${Object.entries(AREA).map(([k, t]) => `<button data-ar="${k}" class="${area == k ? 'on' : ''}">${t}</button>`).join('')}</div>`}<div class="list">${Object.entries(SITES).filter(([k, s]) => (aim ? s.sp.includes(aim) : area == 'all' || AREAOF(k) == area)).map(([k, s]) => { const on = s.sp.filter(q => !(night && SP[q].day)), ac = on.filter(q => !offT(q) && (!SP[q].mon || SP[q].mon.includes(m))); return `<button class="site" data-site="${k}" ${on.length ? '' : 'disabled'}><b>${s.zh}</b><em>${!on.length ? '白天才有' : ac.length ? '成蟲季' : !night && on.some(q => SP[q].ngt && (!SP[q].mon || SP[q].mon.includes(m))) ? '白天只有幼蟲' : '只有幼蟲'}</em><span>${s.sub}</span><span>${s.sp.map(q => (S.dex[q] ? '' : '未採集：') + SP[q].zh + (CONS[q] ? '（保育）' : '') + (SP[q].day ? '（限白天）' : SP[q].ngt ? '（限夜晚）' : '')).join('、')}</span></button>`; }).join('')}</div>`;
+  $('sheet').innerHTML = `<h2>要去哪座林子？</h2><div class="seg"><button data-a="day" class="${night ? '' : 'on'}">白天</button><button data-a="night" class="${night ? 'on' : ''}">夜晚（成蟲較多）</button></div>${S.inv.bait ? `<div class="row" style="margin-top:8px">${toolBtn('bait', !!S.use.bait)}</div>` : ''}${S.inv[ak] ? `<div class="row" style="margin-top:8px"><button class="btn b2 tool ${aim ? 'on' : ''}" data-tool="${ak}">${ITEMS[ak][0]}（${S.inv[ak]}）：${aim ? SP[aim].zh : '選擇甲蟲'}</button></div>` : ''}${aim ? `<p class="sm" style="margin:8px 0 0">下面只列出有${SP[aim].zh}的林子，也比較容易遇到大型個體。${CONS[aim] ? '牠是保育類，就算指定，每次遇到成蟲也只有一成機會是牠，可能整趟都沒遇到。' : ''}</p>` : ''}${aim ? '' : `<div class="seg ar" style="margin-top:8px">${Object.entries(AREA).map(([k, t]) => `<button data-ar="${k}" class="${area == k ? 'on' : ''}">${t}</button>`).join('')}</div>`}<div class="list">${Object.entries(SITES).filter(([k, s]) => (aim ? s.sp.includes(aim) : area == 'all' || AREAOF(k) == area)).map(([k, s]) => { const on = s.sp.filter(q => !(night && SP[q].day)), ac = on.filter(q => !offT(q) && (!SP[q].mon || SP[q].mon.includes(m))); return `<button class="site" data-site="${k}" ${on.length ? '' : 'disabled'}><b>${s.zh}</b><em>${!on.length ? '白天才有' : ac.length ? '成蟲季' : !night && on.some(q => SP[q].ngt && (!SP[q].mon || SP[q].mon.includes(m))) ? '白天只有幼蟲' : '只有幼蟲'}</em><span>${s.sub}</span><span>${s.sp.map(q => (S.dex[q] ? '' : '未採集：') + SP[q].zh + (CONS[q] ? '（保育）' : '') + (SP[q].day ? '（限白天）' : SP[q].ngt ? '（限夜晚）' : '')).join('、')}</span></button>`; }).join('')}</div>`;
 }
 let F = null, P = null, held = [], ctrl = { x: 0, y: 0 }, keys = {}, macro = null;
 async function enter(k) {
@@ -187,7 +187,7 @@ async function enter(k) {
     if (s.kind == 'litter' && some && Math.random() < .75) s.bugs.push(any && Math.random() < .6 ? ad('f') : all({ st: 'L2', from: Z.zh + '腐葉層' }));
     if (aim && !CONS[aim] && s == a0) s.bugs = [ad('m'), ad('f')]; // 指定採集保證至少一對（保育類不保證）
     s.bugs = s.bugs.filter(Boolean);
-    s.bugs.forEach((b, i) => { if (HERC.includes(b.sp) && Math.random() < blueP(night, aim == b.sp)) b.v = 'blue'; if (b.sp == 'trot') { const v = colV(); if (v) b.v = v; } if (b.sp == 'dtiy' && Math.random() < .2) b.v = 'fro'; b.off = i ? [(i % 2 ? .16 : -.16), .1] : [0, 0]; b.rot = i ? 2.3 : rnd(-.4, .4); });
+    s.bugs.forEach((b, i) => { if (HERC.includes(b.sp) && Math.random() < BLUE) b.v = 'blue'; if (b.sp == 'trot') { const v = colV(); if (v) b.v = v; } if (b.sp == 'dtiy' && Math.random() < .2) b.v = 'fro'; b.off = i ? [(i % 2 ? .16 : -.16), .1] : [0, 0]; b.rot = i ? 2.3 : rnd(-.4, .4); });
   });
   mode = 'field'; $('field').hidden = false; $('sheet').hidden = $('nav').hidden = $('top').hidden = true; $('cap').hidden = true; $('joy').hidden = $('quit').hidden = false; $('fn').textContent = Z.zh + (aim ? `（指定：${SP[aim].zh}）` : ''); fieldInfo();
   if (S.trips <= 1) dialog(`<h2>怎麼找甲蟲</h2><p>左下搖桿移動，拖曳畫面轉頭。樹液發酵味越濃，代表離採集點越近。</p><p>走太快會嚇到牠們。甲蟲受驚會縮腳掉落，所以靠近時請輕推搖桿慢慢走。</p>`, [['開始找', 1]]);
@@ -229,7 +229,7 @@ let rf = 'all'; const RF = { all: ['全部', () => 1], ad: ['成蟲', b => b.st 
 let sel = S.bugs[0]?.i; const cur = () => S.bugs.find(b => b.i == sel) || (sel = S.bugs[0]?.i, S.bugs[0]);
 const okT = b => { const [a, c] = SP[b.sp].t; return b.temp >= a && b.temp <= c; }, okH = b => b.hum >= 55 && b.hum <= 88;
 function medEnd(b, ev) { // 飼料用滿一個月（或提早做蛹室）時判定一次
-  const { k } = b.md, n = ITEMS[k][0]; delete b.md; if (Math.random() < MED[k].p) { const x = rnd(.1, .2); b.wx = (b.wx || 1) * (1 + x); cnt('fat'); ev.push({ stop: S.bugs.length <= 24, t: `${nm(b)}吃${n}長得特別好，體重額外增加 ${Math.round(x * 100)}%！`, i: b.i }); } else ev.push({ t: `${nm(b)}的${n}用完了，這次體重沒有額外增加。`, i: b.i });
+  const { k } = b.md, n = ITEMS[k][0]; delete b.md; if (Math.random() < MED[k].p) { const x = .05; b.wx = (b.wx || 1) * (1 + x); cnt('fat'); ev.push({ stop: S.bugs.length <= 24, t: `${nm(b)}吃${n}長得特別好，體重額外增加 ${Math.round(x * 100)}%！`, i: b.i }); } else ev.push({ t: `${nm(b)}的${n}用完了，這次體重沒有額外增加。`, i: b.i });
 }
 function stepDay(n) { // 推進 n 天；回傳事件
   const ev = []; for (let d = 0; d < n && !ev.some(e => e.stop); d++) {
@@ -243,7 +243,7 @@ function stepDay(n) { // 推進 n 天；回傳事件
       if (b.age >= stageDays(b)) {
         if (b.st == 'adult') { S.bugs = S.bugs.filter(q => q != b); S.spec.unshift({ sp: b.sp, v: b.v, sex: b.sex, size: b.size, win: b.win, day: S.day, from: b.from, ...(b.fg ? { fg: b.fg } : {}), ...(b.fw ? { fw: 1 } : {}), age: b.age, ...(b.w ? { w: b.w } : {}) }); ev.push({ stop: 1, t: `${zh} ${b.size.toFixed(1)} mm 走完一生，已製成標本，收進標本櫃。` }); continue; }
         const s0 = b.st, w0 = L ? weigh(b) / (b.wx || 1) : 0; b.st = STAGES[STAGES.indexOf(b.st) + 1]; b.age = 0; if (isL(b.st)) b.food = Math.max(b.food, 45); if (b.st == 'pre' && b.md) medEnd(b, ev); if (L) (b.w ||= {})[s0] = r2(w0 * (b.wx || 1)); if (b.st == 'pre' || b.st == 'pupa') pupaW(b);
-        if (b.st == 'dorm') { pupaW(b); b.size = b.sz; delete b.sz; }
+        if (b.st == 'dorm') { pupaW(b); b.size = b.sz; delete b.sz; if (!b.v && b.from == '自家累代' && HERC.includes(b.sp) && Math.random() < (b.bp ? BLUE_K : BLUE)) b.v = 'blue'; }
         if (b.st == 'adult') { b.food = 60; see(b.sp, b.size, b.v); cnt('raise'); }
         ev.push({ stop: S.bugs.length <= 24 && ['pupa', 'dorm', 'adult', 'L1'].includes(b.st), t: { L1: `${zh}的卵孵化了，白色小幼蟲開始吃土。`, L2: `${zh}蛻皮，進入二齡，看得出是${sxZ(b.sex)}蟲。`, L3: `${zh}蛻皮，進入三齡，食量大增。`, pre: `${zh}做好蛹室，身體變黃發皺，進入前蛹期。`, pupa: `${zh}化蛹了，${b.sex == 'm' ? '看得出角或大顎的雛形' : '頭胸光滑，沒有長角'}，蛹重 ${gram(b)}。`, dorm: `${nm(b)}羽化成功！${sxZ(b.sex)}蟲 ${b.size.toFixed(1)} mm，先讓牠在蛹室裡硬化。`, adult: `${zh}結束蟄伏開始進食，可以對戰和配對了。` }[b.st], i: b.i });
       } else if (!S.auto) { if (eat && b.food < 12 && b.food + eat >= 12) ev.push({ stop: 1, t: `${zh}的食物快吃完了。`, i: b.i }); if (b.hum < 50 && b.hum + .75 >= 50) ev.push({ stop: 1, t: `${zh}的飼育箱太乾了，該噴水。`, i: b.i }); }
@@ -253,7 +253,7 @@ function stepDay(n) { // 推進 n 天；回傳事件
 function pass(n) { const ev = stepDay(n, 1), a = ev.find(e => e.i); if (ev.length) { toast(ev.slice(-2).map(e => e.t).join(' ') + (ev.length > 2 ? `另外還有 ${ev.length - 2} 件變化。` : ''), 4200); const s = ev.filter(e => e.stop).pop(); if (s?.i) sel = s.i; sound.ok(); } uiRaise(); save(); }
 function medUI(b) { // 幼蟲飼料：只列這一種能吃的；一次用一份，用滿 30 天才能換下一份
   const own = Object.keys(MED).filter(k => MED[k].ok(b) && S.inv[k]).map(k => toolBtn(k)).join(''), tip = own ? `<div class="row" style="margin-top:8px">${own}</div><p class="sm" style="margin:6px 0 0">長按飼料可以一次給多隻使用。</p>` : '';
-  if (b.md) { const M_ = MED[b.md.k]; return `<div class="med"><b>正在使用${ITEMS[b.md.k][0]}</b><span>剩 ${b.md.d} 天。期滿有 ${M_.p * 100}% 機率讓體重額外增加 10–20%。</span></div>${tip}`; }
+  if (b.md) { const M_ = MED[b.md.k]; return `<div class="med"><b>正在使用${ITEMS[b.md.k][0]}</b><span>剩 ${b.md.d} 天。期滿有 ${Math.round(M_.p * 100)}% 機率讓體重額外增加 5%。</span></div>${tip}`; }
   const g = SP[b.sp].fam == '鍬形蟲' ? '菌瓶和木屑' : '兜土和木屑'; return tip || `<p class="sm" style="margin:8px 0 0">商店有賣幼蟲飼料，牠可以用${g}，有機率讓體重額外增加。</p>`;
 }
 function uiRaise() {
@@ -288,7 +288,7 @@ function mateDlg(b) {
     const row = s => `<h3 style="margin-top:10px">${s == 'm' ? '選雄蟲' : '選雌蟲'}</h3><div class="hs" data-r="${s}" style="margin:6px 0 0;padding:0 0 4px">${L(s).map(q => `<button class="card ${P[s] == q.i ? 'on' : ''}" data-q="${q.i}" data-s="${s}" aria-pressed="${P[s] == q.i}" ${mateBad(q) ? 'disabled' : ''}>${thumb(vk(q), s)}<b>${q.size.toFixed(1)} mm</b><span>${q.v ? VAR[q.v].n + '<br>' : ''}${mateBad(q) || (s == 'f' ? `還能產卵 ${2 - (q.laid || 0)} 次` : `${q.win || 0} 勝`)}<br><b class="gn">${genL(q)}</b><br>${q.from}</span></button>`).join('')}</div>`;
     const draw = () => {
       const sl = [...$('dl').querySelectorAll('.hs')].map(h => h.scrollLeft), f = S.bugs.find(q => q.i == P.f), m = S.bugs.find(q => q.i == P.m), ln = isLn(b.sp, f?.v) ? f.v : isLn(b.sp, m?.v) ? m.v : null;
-      const tip = !f || !m ? '雌雄各選一隻。' : b.sp == 'trot' ? '子代的顏色各有 35% 像爸爸或媽媽，其餘照野外機率出現。' : ln && f.v == ln && m.v == ln ? `子代全部是 ${VAR[ln].n}。` : (f.v == 'blue') + (m.v == 'blue') ? `子代約 ${(f.v == 'blue') + (m.v == 'blue') == 2 ? 50 : 15}% 會是青藍型態。${ln && (f.v == ln || m.v == ln) ? '血統要雙親相同才會留下。' : ''}` : ln && (f.v == ln || m.v == ln) ? `另一隻不是 ${VAR[ln].n}，子代不會保留血統。` : '雙親體型越好，子代越有機會長得大。';
+      const tip = !f || !m ? '雌雄各選一隻。' : b.sp == 'trot' ? '子代的顏色各有 35% 像爸爸或媽媽，其餘照野外機率出現。' : ln && f.v == ln && m.v == ln ? `子代全部是 ${VAR[ln].n}。` : f.v == 'blue' || m.v == 'blue' ? `子代羽化時有 0.2% 機率是青藍型態。${ln && (f.v == ln || m.v == ln) ? '血統要雙親相同才會留下。' : ''}` : ln && (f.v == ln || m.v == ln) ? `另一隻不是 ${VAR[ln].n}，子代不會保留血統。` : `雙親體型越好，子代越有機會長得大。${HERC.includes(b.sp) ? '羽化時有 0.1% 機率變成青藍型態。' : ''}`;
       $('dl').innerHTML = `<h2>${SP[b.sp].zh}配對</h2>${row('m')}${row('f')}<p class="sm" style="margin:12px 0 0">${tip}</p>${f && m ? `<p class="sm" style="margin:6px 0 0">${gTip(f, m)}</p>` : ''}<div class="row" style="margin-top:12px"><button class="btn" data-ok ${f && m ? '' : 'disabled'}>配對產卵</button><button class="btn b2" data-no>取消</button></div>`; $('dl').querySelectorAll('.hs').forEach((h, i) => { h.scrollLeft = sl[i] || 0; });
     };
     const end = v => { $('dl').onclick = null; $('dlg').hidden = true; done(v); }; $('dl').innerHTML = ''; draw(); $('dlg').hidden = false;
@@ -298,7 +298,7 @@ function mateDlg(b) {
 function lay(f, m) {
   const n = Math.min(slots() - S.bugs.length, Math.floor(rnd(3, 6.9))); if (n <= 0) { toast('飼育架滿了，先整理出空位'); return 0; }
   f.laid = (f.laid || 0) + 1; f.food -= 25; m.food -= 20; const G = kidG(f, m), an = kidAn(f, m, G.same); if (Math.random() < G.fail) { fx('lose'); toast('累代數過高，本次繁殖失敗', 4200); return 0; }
-  for (let k = 0; k < n; k++) { const v = childV(f, m); S.bugs.push(newBug(f.sp, { st: 'egg', gene: clamp((f.gene + m.gene) / 2 + rnd(-.16, .24)), from: '自家累代', fg: G.fg, ...(G.fw ? { fw: 1 } : {}), an: [...an], ...(v ? { v } : {}) })); } cnt('egg', n); cnt('mate'); sound.ok(); toast(`配對成功，雌蟲鑽進土裡產下 ${n} 顆 ${genL({ from: '自家累代', ...G })} 的卵`); return n;
+  for (let k = 0; k < n; k++) { const v = childV(f, m); S.bugs.push(newBug(f.sp, { st: 'egg', gene: clamp((f.gene + m.gene) / 2 + rnd(-.16, .24)), from: '自家累代', fg: G.fg, ...(G.fw ? { fw: 1 } : {}), ...(HERC.includes(f.sp) && (f.v == 'blue' || m.v == 'blue') ? { bp: 1 } : {}), an: [...an], ...(v ? { v } : {}) })); } cnt('egg', n); cnt('mate'); sound.ok(); toast(`配對成功，雌蟲鑽進土裡產下 ${n} 顆 ${genL({ from: '自家累代', ...G })} 的卵`); return n;
 }
 async function raiseAct(a) {
   const b = cur(); if (!b) return; const zh = nm(b);
@@ -319,13 +319,13 @@ async function raiseAct(a) {
 // ═════ 金幣與商店 ═════
 const ITEMS = {
   jelly: ['強化果凍', 60, '下一場對戰體力多 20%', '對戰'], spirit: ['鬥志果凍', 120, '下一場開場就有 2 格鬥志', '對戰'], bait: ['香蕉誘餌', 90, '下次採集蟲比較多，也比較不怕吵', '採集'],
-  net: ['指定採集捕蟲網', 1000, '指定一種甲蟲，這趟遇到的成蟲都會是牠（保育類只有一成），而且比較容易遇到大型個體。指定長戟時，青藍型態機率提高到 4 倍。只能在白天用，用一次就消耗', '白天採集'], lamp: ['指定採集昆蟲燈', 1000, '指定一種甲蟲，這趟遇到的成蟲都會是牠（保育類只有一成），而且比較容易遇到大型個體。指定長戟時，青藍型態機率提高到 4 倍。只能在夜晚用，用一次就消耗', '夜晚採集'],
+  net: ['指定採集捕蟲網', 1000, '指定一種甲蟲，這趟遇到的成蟲都會是牠（保育類只有一成），而且比較容易遇到大型個體。只能在白天用，用一次就消耗', '白天採集'], lamp: ['指定採集昆蟲燈', 1000, '指定一種甲蟲，這趟遇到的成蟲都會是牠（保育類只有一成），而且比較容易遇到大型個體。只能在夜晚用，用一次就消耗', '夜晚採集'],
   life: ['長壽果凍', 180, '給一隻成蟲，壽命延長 30 天。每隻最多 2 份', '飼育'], med: ['活力噴霧', 40, '買下立刻使用，所有蟲的健康回到 100%', '立即']
 };
-// 幼蟲飼料：每份給一隻幼蟲用 30 天，期滿有 p 的機率讓體重額外增加 10–20%（高級菌瓶沿用舊代號 fungus，舊存檔的庫存可以繼續用）
+// 幼蟲飼料：每份給一隻幼蟲用 30 天，期滿有 p 的機率讓體重額外增加 5%（初級 1%、中級 2%、高級 3%）
 const isStag = b => SP[b.sp].fam == '鍬形蟲', MED = {};
 [['菌瓶', '限鍬形蟲', isStag, ['fg1', '初級菌瓶'], ['fg2', '中級菌瓶'], ['fungus', '高級菌瓶']], ['兜土', '限兜蟲與金龜', b => !isStag(b), ['so1', '基礎土'], ['so2', '大兜土'], ['so3', '黃金大兜土']], ['木屑', '所有幼蟲', () => true, ['wd1', '產木屑'], ['wd2', '一次發酵木屑'], ['wd3', '高發酵木屑']]]
-  .forEach(([g, w, ok, ...L]) => L.forEach(([k, n], i) => { const p = [.05, .1, .15][i]; MED[k] = { g, w, ok, p }; ITEMS[k] = [n, [60, 100, 120][i], `下一個月有 ${p * 100}% 機率讓幼蟲體重額外增加 10–20%`, w]; }));
+  .forEach(([g, w, ok, ...L]) => L.forEach(([k, n], i) => { const p = [.01, .02, .03][i]; MED[k] = { g, w, ok, p }; ITEMS[k] = [n, [60, 100, 120][i], `下一個月有 ${Math.round(p * 100)}% 機率讓幼蟲體重額外增加 5%`, w]; }));
 const rarity = sp => { const i = LADDER.indexOf(sp); return i < 115 ? 1 + i / 115 * .7 : { N: 1.05, R: 1.25, SR: 1.5, SSR: 1.7 }[SP[sp].rk]; }, nice = v => Math.max(5, Math.round(v / 5) * 5);
 // 未成熟期的收購價：越接近成蟲越高，成長分數好再加一點；不會透露看不到的性別與青藍型態
 const SELLK = { egg: .12, L1: .2, L2: .3, L3: .5, pre: .6, pupa: .7 };
@@ -1029,7 +1029,7 @@ let auT = 'shop'; const AU = { shop: 20, mine: 5 }, BIDR = ['標本商老陳', '
 function auc() { // 每天（真實日期）20 件；收藏家的心理價位先決定好，重開頁面不會變。最高價位一定高於零售價，不能買來轉賣套利
   const d = dayK(); if (S.au?.d === d && S.au.L.length == AU.shop) { S.au.L.forEach(q => { q.b.sex ||= pick(['m', 'f']); }); return S.au; } const pool = LADDER.filter(k => !PROT.includes(k)), used = new Set(), L = [];
   while (L.length < AU.shop) { const i = L.length, larva = i >= 16, line = i == 0 && Math.random() < .5 ? pick(LINE_) : null, g = line ? 0 : Math.random(), rk = g < .12 ? 'SSR' : g < .4 ? 'SR' : g < .75 ? 'R' : 'N', sp = line ? line[0] : pick(pool.filter(k => SP[k].rk == rk)); if (used.has(sp)) continue; used.add(sp);
-    const v = line ? line[1] : HERC.includes(sp) && Math.random() < .12 ? 'blue' : undefined, b = { sp, ...(v ? { v } : {}), st: larva ? 'L2' : 'adult', gene: rnd(.6, 1), from: '競標得標' }; b.sex = Math.random() < (larva ? .5 : .65) ? 'm' : 'f'; if (!larva) { b.age = Math.round(rnd(2, 8)); const r = rng_(b); b.size = r[0] + (r[1] - r[0]) * rnd(.65, .99); }
+    const v = line ? line[1] : HERC.includes(sp) && Math.random() < BLUE ? 'blue' : undefined, b = { sp, ...(v ? { v } : {}), st: larva ? 'L2' : 'adult', gene: rnd(.6, 1), from: '競標得標' }; b.sex = Math.random() < (larva ? .5 : .65) ? 'm' : 'f'; if (!larva) { b.age = Math.round(rnd(2, 8)); const r = rng_(b); b.size = r[0] + (r[1] - r[0]) * rnd(.65, .99); }
     const p = price(b); L.push({ b, p, s: nice(p * .7), N: [rnd(1.15, 2.5), rnd(.8, 1.9), rnd(.7, 1.5)].map(k => Math.round(p * k)) }); }
   return S.au = { d, L, n: S.au?.d === d ? S.au.n || 0 : 0 };
 }
@@ -1066,7 +1066,7 @@ async function bidMine(i) {
 
 // ═════ 舊的金幣標案（S.on）：已經不能新增，只負責把還沒結標的結算完 ═════
 let NX = { L: null, t: 0, err: '', busy: 0, m: 'all' }; const ceil5 = v => Math.ceil(v / 5) * 5, isSp = b => b.k == 's';
-const LKN = ['size', 'gene', 'age', 'qs', 'qn', 'win', 'ext', 'wx', 'hp', 'food', 'hum', 'temp', 'day', 'bt', 'lx', 'ate', 'laid', 'fg', 'fw', 'lk', 'sz'];
+const LKN = ['size', 'gene', 'age', 'qs', 'qn', 'win', 'ext', 'wx', 'hp', 'food', 'hum', 'temp', 'day', 'bt', 'lx', 'ate', 'laid', 'fg', 'fw', 'lk', 'sz', 'bp'];
 const lotOut = (b, k) => JSON.stringify({ k, sp: b.sp, ...(b.v ? { v: b.v } : {}), sex: b.sex, st: b.st || 'adult', from: b.from || '', ...(b.w ? { w: b.w } : {}), ...(b.an ? { an: b.an } : {}), ...Object.fromEntries(LKN.filter(q => typeof b[q] == 'number' && b[q]).map(q => [q, Math.round(b[q] * 1000) / 1000])) });
 function lotIn(t) { // 別人送來的資料一律檢查：種類、型態、體長範圍、數字，文字去掉特殊符號
   const q = JSON.parse(t), sp = String(q.sp); if (!LADDER.includes(sp) || !vOK(sp, q.v)) throw 0; const b = { k: q.k == 's' ? 's' : 'b', sp, sex: q.sex == 'f' ? 'f' : 'm', st: STAGES.includes(q.st) ? q.st : 'adult', from: String(q.from || '').replace(/[<>&"'`]/g, '').slice(0, 30) }; if (q.v) b.v = q.v; if (b.k == 's') b.st = 'adult';
@@ -1218,6 +1218,6 @@ function frame(now) {
   if (mode != 'field' && (mode != 'battle' || !$('dlg').hidden) && Math.floor(now / 90) != gp) { gp = Math.floor(now / 90); doThumb(); }
 }
 const h = window.claude?.hot; h?.snapshot?.(() => S);
-const boot = d => { if (d && d.v) load(d); if (!S.lang) S.lang = S.bugs.length > 1 || S.trips ? 'zh' : I18N.guess(); I18N.set(S.lang); if (Net.on && Net.me()) { setTimeout(() => giftCheck().catch(() => { }), 1200); setTimeout(async () => { await cloudUp(); settleAll(1); }, 4000); } sel = S.bugs[0]?.i; show('home'); if (S.gift) { toast(`新增金幣與商店！依你打過的 ${S.rank} 關，補發 ${S.gift.toLocaleString('zh-TW')} 金幣`, 6000); delete S.gift; save(); } requestAnimationFrame(frame); if (location.protocol == 'file:' || window.__FB) window.__g = { S: () => S, E, enter, F: () => F, P: () => P, lookAt, grab, macro: () => macro, startFight, play, B: () => B, show, stepDay, uiRaise, dx, newBug, uiDex, uiFight, setSel: i => { sel = i; }, special, fit: () => fitScale(), FX, uiShop, price, finish, buy, sell, tool, load, prize, mateDlg, lay, kidG, genL, gTip, childV, stock, vk, nm, blueP, wildOf, cnt, tasks, claim, draw, rollG, slots, mkBug, uiTask, prizePool, weekly, sizeP, cycP, cycD, EVENTS, DAILY, GOALS, rwTxt, thumb, weigh, gram, wNow, wRec, stS, play, MED, wMax, auc, bulk, rtLeft, sell, aucUI, uiSet, foeOf, goPvp, startPvp, setAct, power, setFsel: i => { fsel = i; }, bidRoom, GIFTS, netSync, settleAll, mkLoad, mkSync, MX: () => MX, mkAct, medDlg, puOf, szOf, pupaW, wildR_, spMove, spQ, specP, lotIn, lotOut, ko, flee }; };
+const boot = d => { if (d && d.v) load(d); if (!S.lang) S.lang = S.bugs.length > 1 || S.trips ? 'zh' : I18N.guess(); I18N.set(S.lang); if (Net.on && Net.me()) { setTimeout(() => giftCheck().catch(() => { }), 1200); setTimeout(async () => { await cloudUp(); settleAll(1); }, 4000); } sel = S.bugs[0]?.i; show('home'); if (S.gift) { toast(`新增金幣與商店！依你打過的 ${S.rank} 關，補發 ${S.gift.toLocaleString('zh-TW')} 金幣`, 6000); delete S.gift; save(); } requestAnimationFrame(frame); if (location.protocol == 'file:' || window.__FB) window.__g = { S: () => S, E, enter, F: () => F, P: () => P, lookAt, grab, macro: () => macro, startFight, play, B: () => B, show, stepDay, uiRaise, dx, newBug, uiDex, uiFight, setSel: i => { sel = i; }, special, fit: () => fitScale(), FX, uiShop, price, finish, buy, sell, tool, load, prize, mateDlg, lay, kidG, genL, gTip, childV, stock, vk, nm, wildOf, cnt, tasks, claim, draw, rollG, slots, mkBug, uiTask, prizePool, weekly, sizeP, cycP, cycD, EVENTS, DAILY, GOALS, rwTxt, thumb, weigh, gram, wNow, wRec, stS, play, MED, wMax, auc, bulk, rtLeft, sell, aucUI, uiSet, foeOf, goPvp, startPvp, setAct, power, setFsel: i => { fsel = i; }, bidRoom, GIFTS, netSync, settleAll, mkLoad, mkSync, MX: () => MX, mkAct, medDlg, puOf, szOf, pupaW, wildR_, spMove, spQ, specP, lotIn, lotOut, ko, flee }; };
 h?.ready ? h.ready(boot) : boot(h?.data);
 }

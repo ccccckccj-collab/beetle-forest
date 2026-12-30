@@ -4,7 +4,6 @@ I18N.ui(String.raw`
 青藍型態|Blue form|ブルー型
 鞘翅底色變成青藍色，非常少見。野外每隻長戟只有 0.1% 機率；一般長戟的後代羽化時有 0.1% 機率變成青藍，青藍長戟的後代有 0.2%。|The wing cases turn blue. Very rare: each wild Hercules has a 0.1% chance. Young of ordinary parents have a 0.1% chance to emerge blue, and young of a blue parent 0.2%.|上翅の地色が青くなる、とても珍しい型。野生のヘラクレスは1匹ごとに0.1%。普通の親の子は羽化時に0.1%、ブルー型の親の子は0.2%の確率でブルー型になります。
 Bull 血統|Bull line|ブル血統
-人工選育的血統，胸角極短極粗，體長也比較短。野外遇不到，只在商店和競標區出現。|A captive-bred line with a very short, very thick thoracic horn and a shorter body. Never found wild, only in the shop and auctions.|人工的に選別された血統。胸角が極端に短く太く、体長も短め。野外にはおらず、ショップと競売にだけ出る。
 檸檬血統|Lemon line|レモン血統
 鞘翅是乾淨的檸檬黃，幾乎沒有黑斑。野外遇不到，只在商店和競標區出現。外觀是遊戲依名稱設計的。|Clean lemon-yellow wing cases with almost no black spots. Never found wild, only in the shop and auctions. Its look is the game's own take on the name.|上翅はきれいなレモン色で、黒斑がほとんどない。野外にはおらず、ショップと競売にだけ出る。見た目は名前をもとにしたゲーム独自のもの。
 紅色型|Red form|レッド型
@@ -1036,6 +1035,30 @@ Firebase 還沒啟用電子郵件登入|Email sign-in is not enabled in Firebase
 子代羽化時有 0.2% 機率是青藍型態|The young have a 0.2% chance to emerge in the blue form|子は羽化時に0.2%の確率でブルー型になります
 羽化時有 0.1% 機率變成青藍型態|The young have a 0.1% chance to emerge in the blue form|子は羽化時に0.1%の確率でブルー型になります
 雙親體型越好，子代越有機會長得大|The better the parents, the better the young's chance to grow large|両親の体格が良いほど、子も大きく育ちやすくなります
+角幅|Horn width|角幅
+角幅 {0} mm|horn width {0} mm|角幅 {0} mm
+角幅遺傳 {0} mm|carries horn width {0} mm|角幅の遺伝 {0} mm
+角幅約 {0} mm|Horn width about {0} mm|角幅 約{0} mm
+羽化失敗機率 {0}%|{0}% chance to die at emergence|羽化失敗の確率 {0}%
+{0}羽化失敗，沒有撐過來。角幅 {1} mm，失敗機率 {2}%。|{0} died while emerging. Horn width {1} mm, {2}% failure chance.|{0}は羽化に失敗し、助かりませんでした。角幅 {1} mm、失敗確率 {2}%。
+檸檬血統 S 級|Lemon line, grade S|レモン血統 S級
+檸檬血統 A 級|Lemon line, grade A|レモン血統 A級
+檸檬血統 B 級|Lemon line, grade B|レモン血統 B級
+檸檬血統 S 級・青藍|Blue lemon, grade S|レモン血統 S級・ブルー
+檸檬血統 A 級・青藍|Blue lemon, grade A|レモン血統 A級・ブルー
+檸檬血統 B 級・青藍|Blue lemon, grade B|レモン血統 B級・ブルー
+鞘翅是檸檬黃，完全沒有斑|The wing cases are lemon yellow with no spots at all|上翅はレモンイエローで、斑がまったくない
+鞘翅是亮黃色，完全沒有斑|The wing cases are bright yellow with no spots at all|上翅は明るい黄色で、斑がまったくない
+鞘翅是亮黃色，帶少量斑點或斑紋|The wing cases are bright yellow with a few spots or streaks|上翅は明るい黄色で、少しだけ斑点や模様がある
+檸檬血統羽化時有 {0}% 是這一級|{0}% of the lemon line emerge at this grade|レモン血統の{0}%がこの等級で羽化する
+野外遇不到，只在商店和競標區出現|Never found wild; only in the shop and auctions|野生では出会えず、ショップと競売だけに現れる
+外觀是遊戲依名稱設計的|Its look was designed for this game from the name|外見は名前をもとにゲームで作ったもの
+檸檬血統出現青藍型態，完全沒有斑，等級照原本的 {0} 級計算|A lemon line in the blue form, with no spots. Graded {0} like the original|レモン血統のブルー型。斑はなく、等級は元の{0}級のまま
+檸檬血統出現青藍型態，帶少量斑點或斑紋，等級照原本的 {0} 級計算|A lemon line in the blue form, with a few spots or streaks. Graded {0} like the original|レモン血統のブルー型。少しだけ斑があり、等級は元の{0}級のまま
+羽化時只有 0.1% 機率，雙親有青藍時是 0.2%|Only a 0.1% chance at emergence, or 0.2% with a blue parent|羽化時の確率は0.1%、親にブルー型がいれば0.2%
+人工選育的血統，胸角極短極粗，體長也比較短。野外遇不到，只在商店和競標區出現。角幅 12 到 22.6 mm，會遺傳。公蟲角幅越寬，羽化越容易失敗：16 mm 以上 50%，19 mm 以上 70%，21 mm 以上 90%。|A selected line with a very short, very thick horn and a shorter body. Never found wild; only in the shop and auctions. Horn width runs from 12 to 22.6 mm and is inherited. The wider a male's horn, the likelier it is to die at emergence: 50% from 16 mm, 70% from 19 mm, 90% from 21 mm.|選抜血統。胸角がとても短く太く、体長も短め。野生では出会えず、ショップと競売だけに現れる。角幅は12〜22.6 mmで、遺伝する。オスは角幅が広いほど羽化に失敗しやすく、16 mm以上で50%、19 mm以上で70%、21 mm以上で90%。
+子代全部是 Bull 血統。角幅會接近雙親的平均，公蟲角幅 16 mm 以上羽化可能失敗。|All young will be Bull line. Horn width will be near the parents' average; males of 16 mm or more may die at emergence.|子はすべてブル血統になります。角幅は両親の平均に近く、16 mm以上のオスは羽化に失敗することがあります。
+子代全部是 檸檬血統。羽化時決定等級，S 級 5%、A 級 15%、B 級 80%，另有 {0}% 機率帶青藍。|All young will be Lemon line. The grade is set at emergence: S 5%, A 15%, B 80%, plus a {0}% chance of blue.|子はすべてレモン血統になります。等級は羽化時に決まり、S級5%、A級15%、B級80%。さらに{0}%の確率でブルー型になります。
 一擊決勝|One-hit finish|一撃決着
 對手陷進地面，爬不起來了|The rival is stuck in the ground and cannot get up|相手は地面にめり込んで動けない
 開戰！|Fight!|いざ勝負！

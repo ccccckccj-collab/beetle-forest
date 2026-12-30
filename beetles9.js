@@ -167,8 +167,8 @@ const HERC = ['dhh', 'dhl', 'dho', 'dhe', 'dhs', 'dhp', 'dhm', 'dhr', 'dhb', 'dh
   // Bull 血統：胸角極短極粗
   MODEL['dhh~bull'] = {
     ...MODEL.dhh, tip: 4.6, pu: { L: 1.5, th: [[0, .25, 1.2, .4, .4], [0, .75, 1.6, .36, .36], [0, .8, 2.5, .3, .3], [0, .6, 3.1, .2, .2]] },
-    m(G) {
-      dyn(this, G, {
+    m(G) { this.build(dyn, this, G); }, build(dyn, t, G) {
+      dyn(t, G, {
         st: [[-.02, 1.02, .84, .7, 0], [.12, 1.18, 1.0, .72, 0], [.42, 1.16, 1.14, .7, 0], [.75, 1.0, 1.2, .56, .02], [1.05, .8, 1.1, .5, .22], [1.4, .62, .82, .48, .56], [1.8, .52, .58, .46, .84], [2.25, .47, .45, .42, 1.0], [2.75, .42, .37, .37, 1.08], [3.25, .34, .29, .3, 1.02], [3.7, .24, .21, .21, .82], [4.1, .13, .13, .13, .48], [4.36, .05, .06, .06, .2], [4.46, .015, .02, .02, .06]],
         low: [[.3, 1.16, .5, .7, 0], [.8, 1.0, .4, .62, -.02], [1.15, .8, .3, .5, -.04], [1.38, .56, .2, .3, -.06]],
         sideT: [[.4, .96, 2.5, 1, -.3, .3, .26, .16]], hair: { n: 1900, z0: 1.4, z1: 4.0, l: .14 }, hz: 1.5, hk: 1.05,
@@ -176,8 +176,12 @@ const HERC = ['dhh', 'dhl', 'dho', 'dhe', 'dhs', 'dhp', 'dhm', 'dhr', 'dhb', 'dh
       });
     }
   };
-  // 檸檬血統：鮮明的檸檬黃，幾乎沒有黑斑
-  MODEL['dhe~lemon'] = {
-    ...MODEL.dhe, elCol: (p, u, v) => c3(c3(hex('#e2c81c'), hex('#f0dc3c'), noise(p[0] * 1.2, p[1], p[2])), hex('#1c1408'), spots(p, 1, 5, .82) * .8 + sstep(.026, .01, v) + sstep(.96, 1, v) + sstep(.018, 0, u)), elMat: [.86, .12, 26, 0], F: { ...MODEL.dhe.F, elCol: (p, u, v) => c3(hex('#15100c'), hex('#d6be24'), sstep(.12, .4, u + (noise(p[0] * 4, 1, p[2] * 4) - .5) * .16) * .95) }
-  };
+  // 角幅分級：同一個體，胸角從基部到末端依倍率加寬
+  { const base = MODEL['dhh~bull'], D0 = dyn, wide = k => ({ ...base, m(G) { const d = (t, g, o) => D0(t, g, { ...o, st: o.st.map(q => [q[0], q[1] * mix(1, k, sstep(1.0, 1.75, q[0])), q[2] * mix(1, Math.sqrt(k), sstep(1.0, 1.75, q[0])), q[3], q[4]]) }); base.build(d, this, G); } }); MODEL['dhh~bul0'] = wide(.78); MODEL['dhh~bul2'] = wide(1.24); MODEL['dhh~bul3'] = wide(1.5); }
+  // 檸檬血統：S 檸檬黃無斑、A 亮黃無斑、B 亮黃帶少量斑；青藍版只換底色
+  { const DK = hex('#1c1408'), n = p => noise(p[0] * 1.2, p[1], p[2]), edge = (u, v) => sstep(.02, .008, v) + sstep(.975, 1, v) + sstep(.012, 0, u), few = p => clamp(spots(p, 1, 4.2, .74) * .95);
+    const mk = (a, b, sp, fr, mt) => ({ ...MODEL.dhe, elCol: (p, u, v) => c3(c3(a, b, n(p)), DK, Math.min(1, (sp ? few(p) : 0) + edge(u, v))), elMat: mt, F: { ...MODEL.dhe.F, elCol: (p, u, v) => c3(hex('#15100c'), fr, sstep(.12, .4, u + (noise(p[0] * 4, 1, p[2] * 4) - .5) * .16) * .95 * (sp ? 1 - few(p) * .8 : 1)) } });
+    const Y = [hex('#dedc10'), hex('#f3ee36')], A_ = [hex('#dcb012'), hex('#edc526')], B_ = [hex('#4f7f9c'), hex('#7fa9b8')], y = [.88, .1, 26, 0], b = [.86, .14, 26, .12];
+    MODEL['dhe~lemS'] = mk(...Y, 0, hex('#dccb1a'), y); MODEL['dhe~lemA'] = mk(...A_, 0, hex('#c9a322'), y); MODEL['dhe~lemB'] = mk(...A_, 1, hex('#c09a22'), y); MODEL['dhe~lemon'] = MODEL['dhe~lemA'];
+    MODEL['dhe~lblS'] = MODEL['dhe~lblA'] = mk(...B_, 0, hex('#5f8a99'), b); MODEL['dhe~lblB'] = mk(...B_, 1, hex('#5f8a99'), b); }
 }

@@ -464,8 +464,8 @@ CITES 附錄二|CITES Appendix II|CITES附属書II
 去採集|Collect|採集へ
 去飼育|Rear|飼育へ
 派誰上場？|Who will fight?|誰を出す？
-{0} mm，戰力 {1}|{0} mm, power {1}|{0} mm、戦力{1}
-{0}，{1} mm，戰力 {2}|{0}, {1} mm, power {2}|{0}、{1} mm、戦力{2}
+{0} mm，綜合戰力 {1}|{0} mm, rating {1}|{0} mm、総合戦力{1}
+{0}，{1} mm，綜合戰力 {2}|{0}, {1} mm, rating {2}|{0}、{1} mm、総合戦力{2}
 鬥志集滿後用{0}發動。{1}。|With full spirit, use {0}. {1}.|闘志が満タンのとき{0}で発動。{1}。
 對手資訊・第 {0} 位|Opponent no. {0}|相手の情報・{0}人目
 挑戰第 {0} 位：{1}|Challenge no. {0}: {1}|{0}人目に挑戦：{1}
@@ -600,7 +600,7 @@ Firebase 還沒啟用電子郵件登入|Email sign-in is not enabled in Firebase
 甲蟲玩家|Beetle keeper|甲虫プレイヤー
 尋找對手中|Looking for an opponent|対戦相手を探しています
 已等 {0} 秒|{0} seconds|{0}秒経過
-先找戰力接近的玩家，等久了會放寬範圍。|We look for similar power first, then widen the search.|まず戦力の近い相手を探し、時間がたつと範囲を広げます。
+先找綜合戰力接近的玩家，等久了會放寬範圍。|We look for players with a similar rating first, then widen the search.|まず総合戦力の近い相手を探し、時間がたつと範囲を広げます。
 取消配對|Cancel|取り消す
 配對沒有成功，請再試一次|Matching failed. Please try again|マッチングできませんでした。もう一度お試しください
 選一拳，剩 {0} 秒|Choose a move: {0} seconds|手を選んでください：残り{0}秒
@@ -1069,6 +1069,13 @@ Firebase 還沒啟用電子郵件登入|Email sign-in is not enabled in Firebase
 攻擊約 {0}|attack about {0}|攻撃 約{0}
 基礎能力|Base stats|基礎能力
 能力|Stats|能力
+綜合戰力|Overall rating|総合戦力
+綜合戰力 {0}|rating {0}|総合戦力 {0}
+生命 {0}，攻擊 {1}，綜合戰力 {2}|Health {0}, attack {1}, rating {2}|体力 {0}、攻撃 {1}、総合戦力 {2}
+活體 {0}|Living {0}|生体 {0}
+標本 {0}|Specimens {0}|標本 {0}
+標本保留生前的能力，不用餵食，數值也不會再改變。|Specimens keep the stats they had in life. They need no food and never change.|標本は生前の能力をそのまま保ちます。エサは不要で、数値も変わりません。
+只有開始進食的成年雄蟲才會為了樹液和地盤打鬥。牠們過世後做成的標本也可以上場。|Only adult males that have started feeding fight over sap and territory. Specimens made from them after death can fight too.|樹液や縄張りをめぐって戦うのは、エサを食べ始めたオスの成虫だけです。死後に標本になったオスも出場できます。
 一擊決勝|One-hit finish|一撃決着
 對手陷進地面，爬不起來了|The rival is stuck in the ground and cannot get up|相手は地面にめり込んで動けない
 開戰！|Fight!|いざ勝負！

@@ -1,4 +1,4 @@
-window.BFV = 'beetle-forest-v38';
+window.BFV = 'beetle-forest-v39';
 // 安裝到桌面：Android 與電腦直接跳安裝視窗，iPhone／iPad 顯示操作步驟
 {
   const app = matchMedia('(display-mode: standalone)').matches || navigator.standalone, KEY = 'beetle-forest-install';

@@ -1025,6 +1025,11 @@ Firebase 還沒啟用電子郵件登入|Email sign-in is not enabled in Firebase
 補登{0}的出價，扣 {1} 鑽石|Restored your bid on {0}; {1} diamonds held|{0}への入札を復元、{1}ダイヤ預かり
 商店競標：{0}以 {1} 金幣到手|Shop auction: won {0} for {1} coins|ショップ競売：{0}を{1}コインで落札
 {0}以 {1} 鑽石成交，得到 {2} 鑽石|{0} sold for {1} diamonds; you received {2}|{0}が{1}ダイヤで成立、{2}ダイヤ受け取りました
+玩家編號|Player ID|プレイヤーID
+複製|Copy|コピー
+已複製玩家編號|Player ID copied|プレイヤーIDをコピーしました
+請長按編號複製|Press and hold the ID to copy|IDを長押ししてコピーしてください
+收到贈送的 {0} 鑽石|You received a gift of {0} diamonds|ダイヤ{0}個を受け取りました
 一擊決勝|One-hit finish|一撃決着
 對手陷進地面，爬不起來了|The rival is stuck in the ground and cannot get up|相手は地面にめり込んで動けない
 開戰！|Fight!|いざ勝負！

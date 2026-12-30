@@ -925,6 +925,9 @@ Firebase 還沒啟用電子郵件登入|Email sign-in is not enabled in Firebase
 恢復體力|Healing|体力回復
 鬥志至少 {0} 格|Spirit min {0}|闘志 最低{0}
 爆擊|Critical|クリティカル
+{0}吸取了 {1} 點體力和 {2} 格鬥志|{0} absorbed {1} health and {2} spirit|{0}が体力{1}と闘志{2}を吸い取りました
+{0}這場免疫所有負面效果|{0} ignores all harmful effects this battle|{0}はこの試合、悪い効果を受けません
+免疫負面效果|Immune|悪い効果無効
 一擊決勝|One-hit finish|一撃決着
 對手陷進地面，爬不起來了|The rival is stuck in the ground and cannot get up|相手は地面にめり込んで動けない
 開戰！|Fight!|いざ勝負！

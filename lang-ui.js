@@ -1035,6 +1035,7 @@ Firebase 還沒啟用電子郵件登入|Email sign-in is not enabled in Firebase
 這個版本不能登入。帳號、雲端進度、玩家市場和線上對戰請用網站版：ccccckccj-collab.github.io/beetle-forest|You cannot sign in here. For accounts, cloud saves, player trading and online battles, use the website: ccccckccj-collab.github.io/beetle-forest|この版ではログインできません。アカウント、クラウド保存、取引、オンライン対戦はウェブサイト版へ：ccccckccj-collab.github.io/beetle-forest
 子代羽化時有 0.2% 機率是青藍型態|The young have a 0.2% chance to emerge in the blue form|子は羽化時に0.2%の確率でブルー型になります
 羽化時有 0.1% 機率變成青藍型態|The young have a 0.1% chance to emerge in the blue form|子は羽化時に0.1%の確率でブルー型になります
+雙親體型越好，子代越有機會長得大|The better the parents, the better the young's chance to grow large|両親の体格が良いほど、子も大きく育ちやすくなります
 一擊決勝|One-hit finish|一撃決着
 對手陷進地面，爬不起來了|The rival is stuck in the ground and cannot get up|相手は地面にめり込んで動けない
 開戰！|Fight!|いざ勝負！

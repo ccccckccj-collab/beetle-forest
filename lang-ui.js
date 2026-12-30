@@ -1059,6 +1059,16 @@ Firebase 還沒啟用電子郵件登入|Email sign-in is not enabled in Firebase
 人工選育的血統，胸角極短極粗，體長也比較短。野外遇不到，只在商店和競標區出現。角幅 12 到 22.6 mm，會遺傳。公蟲角幅越寬，羽化越容易失敗：16 mm 以上 50%，19 mm 以上 70%，21 mm 以上 90%。|A selected line with a very short, very thick horn and a shorter body. Never found wild; only in the shop and auctions. Horn width runs from 12 to 22.6 mm and is inherited. The wider a male's horn, the likelier it is to die at emergence: 50% from 16 mm, 70% from 19 mm, 90% from 21 mm.|選抜血統。胸角がとても短く太く、体長も短め。野生では出会えず、ショップと競売だけに現れる。角幅は12〜22.6 mmで、遺伝する。オスは角幅が広いほど羽化に失敗しやすく、16 mm以上で50%、19 mm以上で70%、21 mm以上で90%。
 子代全部是 Bull 血統。角幅會接近雙親的平均，公蟲角幅 16 mm 以上羽化可能失敗。|All young will be Bull line. Horn width will be near the parents' average; males of 16 mm or more may die at emergence.|子はすべてブル血統になります。角幅は両親の平均に近く、16 mm以上のオスは羽化に失敗することがあります。
 子代全部是 檸檬血統。羽化時決定等級，S 級 5%、A 級 15%、B 級 80%，另有 {0}% 機率帶青藍。|All young will be Lemon line. The grade is set at emergence: S 5%, A 15%, B 80%, plus a {0}% chance of blue.|子はすべてレモン血統になります。等級は羽化時に決まり、S級5%、A級15%、B級80%。さらに{0}%の確率でブルー型になります。
+生命值|Health|体力
+攻擊力|Attack|攻撃力
+生命|Health|体力
+攻擊|Attack|攻撃
+生命 {0}|Health {0}|体力 {0}
+攻擊 {0}|attack {0}|攻撃 {0}
+生命約 {0}|Health about {0}|体力 約{0}
+攻擊約 {0}|attack about {0}|攻撃 約{0}
+基礎能力|Base stats|基礎能力
+能力|Stats|能力
 一擊決勝|One-hit finish|一撃決着
 對手陷進地面，爬不起來了|The rival is stuck in the ground and cannot get up|相手は地面にめり込んで動けない
 開戰！|Fight!|いざ勝負！

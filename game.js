@@ -1014,6 +1014,7 @@ async function setAct(k) {
     if (k == 'in') { const p = form('登入', [['mail', '信箱', 'type="email" autocomplete="username" inputmode="email"'], ['pw', '密碼', 'type="password" autocomplete="current-password"']], '登入', async d => { try { await Net.in(d.mail.trim(), d.pw); } catch (e) { return netMsg(e); } }, '<button class="lnk" type="button" id="fmR">忘記密碼</button>'); $('fmR').onclick = async () => { const m = $('fm').mail.value.trim(); if (!m) { $('fmE').textContent = '先填信箱，再按忘記密碼'; return; } try { await Net.reset(m); $('fmE').textContent = '如果這個信箱註冊過，重設密碼的信會寄到那裡'; } catch (e) { $('fmE').textContent = netMsg(e); } }; if (await p) { await cloudPick(true); if (Net.me()) toast('已登入'); } }
     if (k == 'nick') await form('改暱稱', [['nick', '暱稱（對戰時會顯示）', 'maxlength="12"', S.nick || '']], '儲存', async d => { if (!d.nick.trim()) return '請輸入暱稱'; S.nick = d.nick.trim().slice(0, 12); save(); });
     if (k == 'uid') { let ok = 1; try { await navigator.clipboard.writeText(Net.me().uid); } catch (e) { ok = 0; } toast(ok ? '已複製玩家編號' : '請長按編號複製'); }
+    if (k == 'in' || k == 'up') giftCheck().catch(() => { });
     if (k == 'sync') toast(await cloudUp() ? '已同步到雲端' : '這次沒有同步成功'); if (k == 'pick') await cloudPick();
     if (k == 'out') { await cloudUp(); if (clBad ? await dialog('<h2>登出？</h2><p>這台裝置的進度還沒有存到雲端。</p>', [['還是要登出', 1], ['取消', 0, 'b2']]) : 1) { Net.out(); clBad = 0; toast('已登出，進度仍留在這台裝置'); } }
     if (k == 'del' && await dialog('<h2>刪除帳號？</h2><p>帳號和雲端進度會永久刪除，不能復原。這台裝置上的進度會保留。</p>', [['刪除帳號', 1], ['取消', 0, 'b2']])) { clearTimeout(clT); clT = 0; await Net.del(); toast('帳號已刪除'); }
@@ -1100,9 +1101,9 @@ async function mkSync(quiet) {
   try { await settleM(o, () => S.mk, 'gem', (q, id) => mkGet(q.k, id), (q, id, k) => Net.mMark(MKQ[q.k], id, k), (q, id) => Net.mDel(MKQ[q.k], id), fee, '鑽石', msg); } catch (e) { if (!quiet) MX.err = netErr(e); } mkLk = 0; sayM(msg);
 }
 const onN = () => S.on ? Object.keys(S.on.L).length + Object.keys(S.on.B).length : 0; let setT = 0;
-// 營運贈禮：指定玩家編號（只存雜湊），登入後自動入帳一次。id 不可重複
-const GIFTS = [];
-async function giftCheck() { if (clBad || !GIFTS.length) return; const u = Net.me().uid, h = await Net.hash(u); if (Net.me()?.uid != u) return; for (const g of GIFTS) if (g.to == h && !(S.gf || []).includes(g.id)) { S.gf = [...(S.gf || []), g.id]; S.gem = (S.gem || 0) + g.gem; logT(`收到贈送的 ${num(g.gem)} 鑽石`); save(); coinUI(); coinSnd(); toast(`收到贈送的 ${num(g.gem)} 鑽石`, 5000); } }
+// 營運贈禮：指定帳號（只存信箱的雜湊），登入後自動入帳一次。id 不可重複
+const GIFTS = [{ id: '2612-1', to: '6ef8bd66f70254435d54bb110e04205e7d785385860ab41ebc794056e6e1e9dc', gem: 999999999 }, { id: '2612-2', to: '50a08842497dfdaf7d93412f5cbf64681be697e3137f8492a68e9fba58c6d184', gem: 999999999 }];
+async function giftCheck() { if (clBad || !GIFTS.length) return; const u = Net.me().uid, h = await Net.hash('beetle-gift:' + String(Net.me().mail || '').trim().toLowerCase()); if (Net.me()?.uid != u) return; for (const g of GIFTS) if (g.to == h && !(S.gf || []).includes(g.id)) { S.gf = [...(S.gf || []), g.id]; S.gem = (S.gem || 0) + g.gem; logT(`收到贈送的 ${num(g.gem)} 鑽石`); save(); coinUI(); coinSnd(); toast(`收到贈送的 ${num(g.gem)} 鑽石`, 5000); } }
 async function settleAll(quiet) { if (Net.on && Net.me()) await giftCheck().catch(() => { }); if (!Net.on || !Net.me() || !mkN() && !onN()) return; setT = Date.now(); await Net.clock().catch(() => { }); await netSync(quiet); await mkSync(quiet); }
 function mkAdopt(k, L) { // 伺服器上是自己得標或買下、本機卻沒有紀錄（存檔被還原、出價時斷線）：補扣款並補登，結標時照常領取
   const o = MK(), me = Net.me().uid; if (mkLk || clBad) return; for (const a of L) if (a && a.top?.u == me && !a.got && !o.B[a.id] && a.top.p <= (S.gem || 0)) { S.gem -= a.top.p; o.B[a.id] = { u: me, k, b: a.b, p: a.top.p, e: a.e }; logT(`補登${nm(a.b)}的出價，扣 ${num(a.top.p)} 鑽石`); save(); coinUI(); }

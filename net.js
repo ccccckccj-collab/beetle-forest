@@ -23,7 +23,7 @@ const Net = (() => {
     async del() { const t = await auth(); await db('DELETE', `saves/${A.uid}`); await db('DELETE', `queue/${A.uid}`).catch(() => { }); await idt('delete', { idToken: t }); N.out(); },
     get: p => db('GET', p), put: (p, v) => db('PUT', p, v), rm: p => db('DELETE', p),
     saveT: () => db('GET', `saves/${A.uid}/t`), pull: () => db('GET', `saves/${A.uid}`),
-    async push(d) { const t = Date.now(); await db('PUT', `saves/${A.uid}`, { t, d }); N.set({ last: t }); return t; },
+    async push(d) { const t = Date.now(); N.set({ pend: [...(A.pend || []), t].slice(-6) }); await db('PUT', `saves/${A.uid}`, { t, d }); N.set({ last: t }); return t; },
     hash: async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(x => x.toString(16).padStart(2, '0')).join(''),
     // 玩家競標：時間一律以伺服器為準。clock 寫入後會傳回伺服器時間，用來校正這台裝置的時鐘
     off: 0, now: () => Date.now() + N.off, async clock() { const a = Date.now(), t = await db('PUT', `clock/${A.uid}`, { '.sv': 'timestamp' }); if (t > 0) N.off = t - (a + Date.now()) / 2; },

@@ -1011,6 +1011,20 @@ Firebase 還沒啟用電子郵件登入|Email sign-in is not enabled in Firebase
 {0} 隻幼蟲換上{1}，可以用 30 天|{0} larvae moved to {1} for 30 days|{0}匹の幼虫に{1}を使いました。30日間有効です
 野生最大 {0} mm，飼育最大 {1} mm|Max {0} mm wild, {1} mm reared|野生最大 {0} mm、飼育最大 {1} mm
 每天午夜換新，沒領的獎勵會消失|Resets at midnight; unclaimed rewards are lost|毎日0時に更新。受け取らない報酬は消えます
+檢查並領取|Check and collect|確認して受け取る
+已結標，等待領取|Ended, waiting to collect|終了、受け取り待ち
+舊的金幣標案|Older coin auctions|以前のコイン競り
+交易紀錄|Transactions|取引履歴
+已經檢查過，目前沒有可以領取的|Checked. Nothing to collect right now.|確認しました。今受け取れるものはありません
+沒有等待中的交易|No pending trades|待機中の取引はありません
+到設定選擇|Choose in Settings|設定で選ぶ
+雲端有另一台裝置的進度，選好要用哪一份之後才能出價、購買或上架|The cloud holds progress from another device. Choose which to keep before bidding, buying or listing|クラウドに別の端末の進行があります。どちらを使うか選ぶまで入札・購入・出品はできません
+已經得標的照常發放|Auctions you have won are still delivered|落札済みの分は通常どおり受け取れます
+{0}出價 {1} 鑽石，先扣住|Bid {1} diamonds on {0}; held|{0}に{1}ダイヤで入札、預かり中
+{0}出價沒有成立，退回 {1} 鑽石|Bid on {0} failed; {1} diamonds returned|{0}への入札は不成立、{1}ダイヤ戻りました
+補登{0}的出價，扣 {1} 鑽石|Restored your bid on {0}; {1} diamonds held|{0}への入札を復元、{1}ダイヤ預かり
+商店競標：{0}以 {1} 金幣到手|Shop auction: won {0} for {1} coins|ショップ競売：{0}を{1}コインで落札
+{0}以 {1} 鑽石成交，得到 {2} 鑽石|{0} sold for {1} diamonds; you received {2}|{0}が{1}ダイヤで成立、{2}ダイヤ受け取りました
 一擊決勝|One-hit finish|一撃決着
 對手陷進地面，爬不起來了|The rival is stuck in the ground and cannot get up|相手は地面にめり込んで動けない
 開戰！|Fight!|いざ勝負！

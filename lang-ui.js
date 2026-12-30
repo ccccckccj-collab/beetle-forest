@@ -1030,6 +1030,12 @@ Firebase 還沒啟用電子郵件登入|Email sign-in is not enabled in Firebase
 已複製玩家編號|Player ID copied|プレイヤーIDをコピーしました
 請長按編號複製|Press and hold the ID to copy|IDを長押ししてコピーしてください
 收到贈送的 {0} 鑽石|You received a gift of {0} diamonds|ダイヤ{0}個を受け取りました
+領取贈禮|Collect gift|ギフトを受け取る
+贈禮已經領過了|Gift already collected|ギフトは受け取り済みです
+{0} 沒有待領的贈禮|No gift waiting for {0}|{0} に受け取れるギフトはありません
+版本|Version|バージョン
+檢查更新並重新載入|Check for updates and reload|更新を確認して再読み込み
+這個版本不能登入。帳號、雲端進度、玩家市場和線上對戰請用網站版：ccccckccj-collab.github.io/beetle-forest|You cannot sign in here. For accounts, cloud saves, player trading and online battles, use the website: ccccckccj-collab.github.io/beetle-forest|この版ではログインできません。アカウント、クラウド保存、取引、オンライン対戦はウェブサイト版へ：ccccckccj-collab.github.io/beetle-forest
 一擊決勝|One-hit finish|一撃決着
 對手陷進地面，爬不起來了|The rival is stuck in the ground and cannot get up|相手は地面にめり込んで動けない
 開戰！|Fight!|いざ勝負！

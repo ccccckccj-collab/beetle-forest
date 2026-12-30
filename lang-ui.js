@@ -928,6 +928,17 @@ Firebase 還沒啟用電子郵件登入|Email sign-in is not enabled in Firebase
 {0}吸取了 {1} 點體力和 {2} 格鬥志|{0} absorbed {1} health and {2} spirit|{0}が体力{1}と闘志{2}を吸い取りました
 {0}這場免疫所有負面效果|{0} ignores all harmful effects this battle|{0}はこの試合、悪い効果を受けません
 免疫負面效果|Immune|悪い効果無効
+野生|Wild|野生
+飼育品|Captive|飼育品
+累代：{0}|Generation: {0}|累代：{0}
+累代|Generation|累代
+配對成功，雌蟲鑽進土裡產下 {0} 顆 {1} 的卵|Paired! The female dug in and laid {0} {1} eggs|ペアリング成功。メスが土にもぐり{1}の卵を{0}個産みました
+累代數過高，本次繁殖失敗|Too many generations of inbreeding. This breeding failed.|累代が進みすぎたため、今回の繁殖は失敗しました
+雙親同源，子代是 {0}|Parents share a bloodline; offspring will be {0}|両親は同じ血統で、子は{0}になります
+雙親不同源，子代是 {0}|Parents are unrelated; offspring will be {0}|両親は別血統で、子は{0}になります
+累代數過高，有 {0}% 機率繁殖失敗，會用掉一次產卵機會|Too many generations: {0}% chance to fail, which uses up one laying|累代が進みすぎて{0}%の確率で失敗し、産卵回数を1回使います
+換不同源的對象就不受影響|An unrelated partner avoids this|別血統の相手なら影響しません
+這一種不受累代影響|This species is not affected by inbreeding|この種は累代の影響を受けません
 一擊決勝|One-hit finish|一撃決着
 對手陷進地面，爬不起來了|The rival is stuck in the ground and cannot get up|相手は地面にめり込んで動けない
 開戰！|Fight!|いざ勝負！

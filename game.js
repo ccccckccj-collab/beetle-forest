@@ -649,7 +649,9 @@ const REF = { flat: [4000, 500], long: [3500, 600], dorcus: [4500, 480], stag: [
 const grpOf = sp => REF[sp] ? sp : REF[SP[sp].sci.split(' ')[0]] ? SP[sp].sci.split(' ')[0] : grp0(sp), grp0 = sp => { const D = SP[sp], g = D.sci.split(' ')[0]; return D.fam == '金龜' ? 'cet' : D.fam == '鍬形蟲' ? g == 'Dorcus' ? D.zh.includes('扁') ? 'flat' : 'dorcus' : ['Hexarthrius', 'Cyclommatus', 'Prosopocoilus', 'Lucanus'].includes(g) ? 'long' : 'stag' : ['Dynastes', 'Megasoma', 'Chalcosoma'].includes(g) ? g : 'beetle'; };
 const GRR = {}; for (const k in SP) for (const g of new Set([grp0(k), grpOf(k)])) { const q = GRR[g] ||= [1e9, 0]; q[0] = Math.min(q[0], SP[k].m[0]); q[1] = Math.max(q[1], SP[k].m[1]); } GRR.beetle[0] = Math.min(GRR.beetle[0], 24); // 大類的範圍照舊，其他種類的能力不會因為有屬獨立出去而改變
 const mm1 = x => Math.round(Math.round(x * 1000) / 100) / 10; // 能力只看到 0.1 mm，存檔或交易的進位不會影響
-const stat = b => { const g = grpOf(b.sp), [lo, hi] = GRR[g], k = .85 + .3 * clamp(isBull(b) ? (hwOf(b) - HW0) / (HW1 - HW0) : (mm1(b.size) - lo) / (hi - lo)), f = v => 1 + .3 * (clamp(v ?? .5) * 2 - 1); return { hp: Math.round(REF[g][0] * k * f(b.hr)), atk: Math.round(REF[g][1] * k * f(b.ar)) }; };
+// v50 等級倍率 [生命, 攻擊]：R 級平均約為 SR 級的 75%，N 級約 50%；SR、SSR 不變
+const RKM = { N: [.56, .57], R: [.81, .75] };
+const stat = b => { const [mh, ma] = RKM[SP[b.sp].rk] || [1, 1], g = grpOf(b.sp), [lo, hi] = GRR[g], k = .85 + .3 * clamp(isBull(b) ? (hwOf(b) - HW0) / (HW1 - HW0) : (mm1(b.size) - lo) / (hi - lo)), f = v => 1 + .3 * (clamp(v ?? .5) * 2 - 1); return { hp: Math.round(REF[g][0] * k * f(b.hr) * mh), atk: Math.round(REF[g][1] * k * f(b.ar) * ma) }; };
 // 綜合戰力 0–100：生命 × 攻擊佔 80 分，必殺技（總倍率加上附帶效果）佔 8–20 分
 const SKW = { lock: .5, weak: .6, bleed: .5, mute: .6, keep: .6, regen: .6, free: .6, flo: .8, full: .4, guard: .3, eva: .3, reveal: .2, seal: .3, drain: .4, spw: .4, sap: .3, ko: 1.5, rev: .3 }, skR = sp => { const K = SP[sp].sk, n = K.hits || 1; let v = K.mul * n * (K.crit ? 3 : 1) + (K.free ? K.mul * 4 : 0) + (K.heal || 0) * 1.5 + (K.suck ? .8 : 0) - (K.self || 0) * 2; for (const k in SKW) if (K[k] != null) v += SKW[k]; return v; };
 const SKV = {}; { const A = Object.keys(SP).map(k => [k, skR(k)]), lo = Math.min(...A.map(q => q[1])), hi = Math.max(...A.map(q => q[1])); for (const [k, v] of A) SKV[k] = 8 + 12 * (v - lo) / (hi - lo); }
@@ -994,15 +996,16 @@ $('gup').onclick = async () => { // 投降：出拳前才能按；線上對戰�
 // ═════ 線上對戰 ═════
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), nick = () => S.nick || '甲蟲玩家', PV = { win: 120, lose: 30, max: 10 };
 const vOK = (sp, v) => !v || (v == 'blue' && HERC.includes(sp)) || isLn(sp, v) || (sp == 'trot' && ['red', 'blu', 'pur'].includes(v));
-function foeOf(t) { // 對手送來的資料一律檢查，體長不能超過該種上限
-  const q = JSON.parse(t), sp = String(q.sp); if (q.r !== 2 && q.r !== 3) throw 'OLD'; if (!LADDER.includes(sp) || !vOK(sp, q.v)) throw 0; const b = { sp, sex: 'm', st: 'adult', size: +q.size, win: clamp(Math.floor(+q.win) || 0, 0, 999) }; if (q.v) b.v = q.v; if (b.v == 'bull') b.hg = Number.isFinite(q.hg) ? clamp(q.hg) : .3; const [lo, hi] = rng_(b); if (!(b.size > 0)) throw 0; b.size = clamp(b.size, lo * .8, hi); for (const k of ['hr', 'ar']) b[k] = Number.isFinite(q[k]) ? clamp(q[k]) : .5; if (Number.isFinite(q.h0)) b.h0 = clamp(q.h0); return { b, n: String(q.n || '').slice(0, 12) };
+function foeOf(t, old) { // r：對戰規則版本，即時對戰兩邊必須相同；old 是排行榜上登錄的資料，舊的也能用
+  // 對手送來的資料一律檢查，體長不能超過該種上限
+  const q = JSON.parse(t), sp = String(q.sp); if (![4, 5].includes(q.r) && !(old && [2, 3].includes(q.r))) throw 'OLD'; if (!LADDER.includes(sp) || !vOK(sp, q.v)) throw 0; const b = { sp, sex: 'm', st: 'adult', size: +q.size, win: clamp(Math.floor(+q.win) || 0, 0, 999) }; if (q.v) b.v = q.v; if (b.v == 'bull') b.hg = Number.isFinite(q.hg) ? clamp(q.hg) : .3; const [lo, hi] = rng_(b); if (!(b.size > 0)) throw 0; b.size = clamp(b.size, lo * .8, hi); for (const k of ['hr', 'ar']) b[k] = Number.isFinite(q[k]) ? clamp(q[k]) : .5; if (Number.isFinite(q.h0)) b.h0 = clamp(q.h0); return { b, n: String(q.n || '').slice(0, 12) };
 }
 let mt = 0;
 async function goPvp() {
   if (!Net.on) { dialog('<h2>線上對戰</h2><p>線上服務還沒開通，暫時不能配對。</p>', [['關閉', 0]]); return; }
   if (!Net.me()) { if (await dialog('<h2>線上對戰</h2><p>要先登入帳號，才能和其他玩家配對。</p>', [['登入或註冊', 1], ['取消', 0, 'b2']])) show('set'); return; }
   const me = fCur(); if (!me || noFood(me)) return;
-  const my = JSON.stringify({ n: nick().slice(0, 12), sp: me.sp, ...(me.v ? { v: me.v } : {}), size: mm1(me.size), win: me.win || 0, ...(isBull(me) ? { hg: me.hg } : {}), hr: me.hr ?? .5, ar: me.ar ?? .5, ...(me.h0 && ODO.includes(me.sp) ? { h0: me.h0 } : {}), r: 2 }), id = ++mt, t0 = Date.now(); let R = null, bad = '';
+  const my = JSON.stringify({ n: nick().slice(0, 12), sp: me.sp, ...(me.v ? { v: me.v } : {}), size: mm1(me.size), win: me.win || 0, ...(isBull(me) ? { hg: me.hg } : {}), hr: me.hr ?? .5, ar: me.ar ?? .5, ...(me.h0 && ODO.includes(me.sp) ? { h0: me.h0 } : {}), r: 4 }), id = ++mt, t0 = Date.now(); let R = null, bad = '';
   const box = dialog(`<h2>尋找對手中</h2><p id="mtT">已等 0 秒</p><p class="sm">先找綜合戰力接近的玩家，等久了會放寬範圍。</p>`, [['取消配對', 0, 'b2']]); box.then(() => { if (mt == id) mt++; });
   const iv = setInterval(() => { const e = $('mtT'); if (mt == id && e) e.textContent = `已等 ${Math.floor((Date.now() - t0) / 1000)} 秒`; }, 1000);
   try { R = await Net.match(my, power(me), () => mt == id); } catch (e) { bad = netMsg(e); } clearInterval(iv);
@@ -1068,7 +1071,7 @@ const rkRule = () => dialog(`<h2>排位賽規則</h2><p class="sm">模擬對戰�
   <ul class="rku"><li>對手每高一階，贏的分數多 10%，輸的分數少 10%。</li><li>對手每低一階，輸的分數多 10%。</li><li>猜拳平手時，雙方各扣對方攻擊力 10% 的生命值。</li><li>一擊決勝的效果在排位賽無效，鬥志果凍等道具也不能用。</li><li>中途離開或自己斷線算輸；雙方同時倒下不計分。</li><li>找不到其他玩家時，由電腦對手或其他玩家登錄的甲蟲應戰。</li><li>精英每滿 7 天沒比賽扣 300 分，掉出精英就停止。</li><li>每月 1 日 00:00（台灣時間）結算，賽季最後 5 分鐘不能開打。</li><li>精英前 10 名另外獲得：第 1 名 3,000、第 2 名 2,500、第 3 名 2,000、第 4 到 10 名 1,500 鑽石。</li><li>換季後，4,000 分以上回到 4,000 分，其他人回到 500 分。</li><li>至少打一場才有獎勵。季前賽不發獎勵。</li></ul>`, [['知道了', 0]]);
 async function rkFoe(k, sid, s) { // 對手：分數接近的玩家登錄的甲蟲；人數太少時混入電腦對手
   let o = {}; try { o = { ...await Net.rankNear(k, sid, s, 1), ...await Net.rankNear(k, sid, s, 0) }; } catch (e) { }
-  const C = rkSort(o, Net.now()).filter(q => q.u != Net.me().uid).map(q => { try { return { ...foeOf(q.p), n: q.n || '甲蟲玩家', s: q.s, u: q.u }; } catch (e) { return null; } }).filter(Boolean).sort((a, b) => Math.abs(a.s - s) - Math.abs(b.s - s)).slice(0, 8), D = C.length > 1 ? C.filter(q => q.u != RQ.last[k]) : C;
+  const C = rkSort(o, Net.now()).filter(q => q.u != Net.me().uid).map(q => { try { return { ...foeOf(q.p, 1), n: q.n || '甲蟲玩家', s: q.s, u: q.u }; } catch (e) { return null; } }).filter(Boolean).sort((a, b) => Math.abs(a.s - s) - Math.abs(b.s - s)).slice(0, 8), D = C.length > 1 ? C.filter(q => q.u != RQ.last[k]) : C;
   if (D.length && Math.random() < Math.min(1, C.length * .3)) { const q = pick(D); RQ.last[k] = q.u; return q; } RQ.last[k] = '';
   const my = power(fCur()); let best; for (let i = 0; i < 24; i++) { const sp = pick(LADDER), [lo, hi] = SP[sp].m, b = { sp, sex: 'm', st: 'adult', size: lo + (hi - lo) * rnd(.3, .95), win: 0, hr: bell(), ar: bell(), rv: RV }, d = Math.abs(power(b) - my + rnd(-6, 6)); if (!best || d < best.d) best = { b, d }; } return { b: best.b, n: '', s, bot: 1 };
 }
@@ -1077,7 +1080,7 @@ async function startRank(k) {
   if (!Net.on || !Net.me() || RQ.run) return; const me = fCur(); if (!me || noFood(me)) return; if (clBad) { toast('雲端有另一台裝置的進度，請到設定選擇要用哪一份'); return; } RQ.run = 1; let R = null;
   try {
     toast(S.rkq?.d != null ? '正在送出上一場的結果…' : '正在找對手…', 2500); await Net.clock(); await rkFlush(); const sid = sidOf(Net.now()); if (sidEnd(sid) - Net.now() < 3e5) { toast('賽季即將結算，最後 5 分鐘不能開打', 4000); return; }
-    const e = await rkMine(k, sid), my = payOf(me, { r: 3, s: e.s }); let O = null;
+    const e = await rkMine(k, sid), my = payOf(me, { r: 5, s: e.s }); let O = null;
     if (k == 'man') { const id = ++mt, t0 = Date.now(), W = 15, box = dialog(`<h2>尋找對手中</h2><p id="mtT">已等 0 秒</p><p class="sm">先找正在線上的玩家，${W} 秒內沒有人就由電腦操作的甲蟲應戰。</p>`, [['取消配對', 0, 'b2']]); let stop = 0; box.then(() => { stop = 1; }); const iv = setInterval(() => { const x = $('mtT'); if (x) x.textContent = `已等 ${Math.floor((Date.now() - t0) / 1000)} 秒`; }, 1000);
       try { R = await Net.match(my, e.s + 2000, () => !stop && Date.now() - t0 < W * 1000); } catch (x) { if (x.code == 'OUT') { clearInterval(iv); $('dlg').hidden = true; throw x; } } clearInterval(iv); if (stop) { if (R) Net.leave(R); return; } $('dlg').hidden = true; if (R) try { O = { ...foeOf(R.o), s: clamp(+JSON.parse(R.o).s || 0, 0, 1e6) }; } catch (x) { Net.leave(R); R = null; } }
     O ||= await rkFoe(k, sid, e.s); const pt = rkPts(e.s, O.s), z = { n: nick().slice(0, 12) || '-', p: my, s: Math.max(0, e.s - pt.lose), w: e.w || 0, l: (e.l || 0) + 1, t: SVT, ...(e.ps ? { ps: e.ps } : {}) }; let r; try { r = await Net.put(rkP(k, sid), z); } catch (x) { if (R) Net.leave(R); throw x; }

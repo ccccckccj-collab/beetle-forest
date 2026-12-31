@@ -1099,6 +1099,13 @@ Firebase 還沒啟用電子郵件登入|Email sign-in is not enabled in Firebase
 刷新商店：花 {0} 鑽石|Shop refresh: {0} diamonds|ショップ入れ替え：{0}ダイヤ
 每隻甲蟲的生命與攻擊重新抽過一次，個體差異變大了|Every beetle's health and attack were rolled again once; individuals now differ more|すべての個体の体力と攻撃を一度だけ引き直しました。個体差が大きくなります
 對手的遊戲版本不同，請再配對一次|Your rival runs a different game version. Please try again.|相手のゲームのバージョンが違います。もう一度マッチングしてください
+繁殖|Breeding|繁殖
+壽命|Lifespan|寿命
+已繁殖 {0} 次|Bred {0} times|繁殖{0}回
+至少繁殖 {0} 次|Bred at least {0} times|繁殖{0}回以上
+繁殖次數沒有紀錄|Breeding count not recorded|繁殖回数の記録なし
+剩餘壽命約 {0} 天|About {0} days left|残り寿命 約{0}日
+全部約 {0} 天|About {0} days in all|全体で約{0}日
 一擊決勝|One-hit finish|一撃決着
 對手陷進地面，爬不起來了|The rival is stuck in the ground and cannot get up|相手は地面にめり込んで動けない
 開戰！|Fight!|いざ勝負！

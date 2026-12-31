@@ -1106,6 +1106,84 @@ Firebase 還沒啟用電子郵件登入|Email sign-in is not enabled in Firebase
 繁殖次數沒有紀錄|Breeding count not recorded|繁殖回数の記録なし
 剩餘壽命約 {0} 天|About {0} days left|残り寿命 約{0}日
 全部約 {0} 天|About {0} days in all|全体で約{0}日
+擂台|Ladder|勝ち抜き戦
+模擬對戰|Auto battle|オート対戦
+手動對戰|Manual battle|手動対戦
+排位賽|Ranked|ランク戦
+排位賽・{0}|Ranked: {0}|ランク戦・{0}
+銅牌|Bronze|ブロンズ
+銀牌|Silver|シルバー
+金牌|Gold|ゴールド
+白金|Platinum|プラチナ
+大師|Master|マスター
+精英|Elite|エリート
+牌位|Tier|ランク
+分數|Points|ポイント
+勝|Win|勝ち
+獎勵鑽石|Diamonds|報酬ダイヤ
+再 {0} 分升上{1}|{0} more points to {1}|{1}まであと{0}ポイント
+最高牌位，分數沒有上限|Top tier; points have no limit|最高ランク。ポイントに上限はありません
+{0} 勝 {1} 敗|{0} wins, {1} losses|{0}勝{1}敗
+目前第 {0} 名|currently #{0}|現在{0}位
+這一季還沒出賽|not played this season yet|今シーズンは未出場
+季前賽|Preseason|プレシーズン
+{0} 年 {1} 月賽季|Season {1}/{0}|{0}年{1}月シーズン
+規則與獎勵|Rules and rewards|ルールと報酬
+獎勵信箱|Rewards|報酬ボックス
+獎勵信箱 {0}|Rewards {0}|報酬ボックス {0}
+賽季獎勵會寄到這裡|Season rewards arrive here|シーズン報酬はここに届きます
+甲蟲會自動出拳，每 3 秒一回合。綜合戰力越高，猜拳勝率越高。|Your beetle picks its own move every 3 seconds. The higher its rating, the better its odds.|手は自動で出します。1回合3秒。総合戦力が高いほど、じゃんけんの勝率が上がります。
+自己選拳，每回合 5 秒，來不及出拳那回合就算輸。|Pick each move yourself within 5 seconds. Miss the time and you lose that round.|自分で手を選びます。1回合5秒。時間切れはその回合の負けです。
+開始模擬對戰|Start auto battle|オート対戦を始める
+開始手動對戰|Start manual battle|手動対戦を始める
+排行榜|Leaderboard|ランキング
+這一季還沒有人出賽，你可以當第一個。|Nobody has played this season yet. You could be the first.|今シーズンはまだ誰も出場していません。最初の一人になれます。
+這個版本沒有連線功能，排位賽請用網站版。|This version is offline. Use the website for ranked battles.|このバージョンは通信できません。ランク戦はウェブ版でどうぞ。
+登入帳號後才能參加排位賽。|Log in to play ranked battles.|ランク戦に参加するにはログインしてください。
+排位賽規則|Ranked rules|ランク戦のルール
+模擬對戰和手動對戰的積分、排行榜、獎勵分開計算。活體和標本都能上場。|Auto and manual battles have separate points, leaderboards and rewards. Living beetles and specimens can both fight.|オート対戦と手動対戦は、ポイント・ランキング・報酬が別々です。生体も標本も出場できます。
+對手每高一階，贏的分數多 10%，輸的分數少 10%。|For each tier your rival is above you, you gain 10% more and lose 10% less.|相手が1ランク上がるごとに、勝ちのポイントは10%増え、負けのポイントは10%減ります。
+對手每低一階，輸的分數多 10%。|For each tier your rival is below you, you lose 10% more.|相手が1ランク下がるごとに、負けのポイントは10%増えます。
+猜拳平手時，雙方各扣對方攻擊力 10% 的生命值。|On a tie, each side loses health equal to 10% of the other's attack.|あいこのときは、互いに相手の攻撃力の10%の体力を失います。
+一擊決勝的效果在排位賽無效，鬥志果凍等道具也不能用。|One-hit finishes do not work in ranked, and battle items cannot be used.|ランク戦では一撃決着の効果は無効で、対戦用の道具も使えません。
+中途離開或自己斷線算輸；雙方同時倒下不計分。|Leaving or losing your connection counts as a loss. If both fall together, points do not change.|途中離脱や自分の回線切断は負けになります。同時に倒れた場合、ポイントは変わりません。
+找不到其他玩家時，由電腦對手或其他玩家登錄的甲蟲應戰。|When no player is available, you face a computer rival or a beetle another player has entered.|相手が見つからないときは、コンピューターか、ほかのプレイヤーが登録した個体と戦います。
+精英每滿 7 天沒比賽扣 300 分，掉出精英就停止。|Elite players lose 300 points for every 7 days without a match, until they leave Elite.|エリートは7日間対戦しないたびに300ポイント減り、エリートから外れると止まります。
+每月 1 日 00:00（台灣時間）結算，賽季最後 5 分鐘不能開打。|Seasons end at 00:00 on the 1st of each month, Taiwan time. No matches start in the last 5 minutes.|毎月1日0時（台湾時間）に締め切ります。最後の5分間は対戦を始められません。
+精英前 10 名另外獲得：第 1 名 3,000、第 2 名 2,500、第 3 名 2,000、第 4 到 10 名 1,500 鑽石。|The top 10 in Elite also receive: 1st 3,000, 2nd 2,500, 3rd 2,000, 4th to 10th 1,500 diamonds.|エリートの上位10名には追加報酬：1位3,000、2位2,500、3位2,000、4〜10位1,500ダイヤ。
+換季後，4,000 分以上回到 4,000 分，其他人回到 500 分。|In a new season, players with 4,000 or more restart at 4,000 and everyone else at 500.|新シーズンでは、4,000以上の人は4,000、それ以外の人は500から始まります。
+至少打一場才有獎勵。季前賽不發獎勵。|Play at least one match to earn rewards. The preseason has no rewards.|報酬は1戦以上した人が対象です。プレシーズンの報酬はありません。
+知道了|OK|わかった
+資料庫拒絕存取。排位賽需要新版的 Firebase 規則，請重新貼上並發布|The database refused access. Ranked needs the new Firebase rules; paste and publish them again.|データベースに拒否されました。ランク戦には新しいFirebaseルールが必要です。もう一度貼り付けて公開してください
+上一場排位賽中途離開，算輸|You left your last ranked match, so it counts as a loss|前回のランク戦は途中離脱のため負けになりました
+正在送出上一場的結果…|Sending your last result…|前回の結果を送信中…
+正在找對手…|Looking for a rival…|相手を探しています…
+賽季即將結算，最後 5 分鐘不能開打|The season is about to end. No matches start in the last 5 minutes.|まもなくシーズン終了です。最後の5分間は対戦を始められません
+先找正在線上的玩家，{0} 秒內沒有人就由電腦操作的甲蟲應戰。|First we look for players online. If nobody appears within {0} seconds, a computer-run beetle steps in.|まずオンラインの相手を探し、{0}秒以内に見つからなければコンピューターが相手をします。
+自動出拳，剩 {0} 秒|Auto pick in {0} s|自動で出します：残り{0}秒
+剩 {0} 秒|{0} s left|残り{0}秒
+來不及出拳|Out of time|時間切れ
+對手來不及出拳|Rival ran out of time|相手は時間切れ
+積分 {0}|Points {0}|ポイント {0}
+積分 不變|Points unchanged|ポイント変化なし
+現在 {0} 分|now {0} pts|現在{0}ポイント
+對手高 {0} 階|Rival {0} tiers higher|相手は{0}ランク上
+對手低 {0} 階|Rival {0} tiers lower|相手は{0}ランク下
+晉升{0}|Promoted to {0}|{0}に昇格
+降為{0}|Dropped to {0}|{0}に降格
+雙方同時倒下，不計分。|Both fell together. Points do not change.|同時に倒れたため、ポイントは変わりません。
+連線中斷，這場算輸。|Connection lost. This counts as a loss.|接続が切れたため、負けになります。
+賽季結算完成，獎勵已寄到獎勵信箱|The season is settled. Your reward is in the mailbox.|シーズンの集計が終わり、報酬をメールボックスに送りました
+最終 {0} 分|Final {0} pts|最終{0}ポイント
+第 {0} 名|#{0}|{0}位
+名次 {0}|Placement {0}|順位 {0}
+牌位 {0}|Tier {0}|ランク {0}
+領取 {0}|Claim {0}|受け取る {0}
+獎勵信箱是空的。每月 1 日 00:00 賽季結算後，排位賽獎勵會寄到這裡。|Your mailbox is empty. Ranked rewards arrive here after each season ends at 00:00 on the 1st.|メールボックスは空です。毎月1日0時の集計後、ランク戦の報酬がここに届きます。
+請登入得到這份獎勵的帳號|Log in to the account that earned this reward|この報酬を獲得したアカウントでログインしてください
+這份獎勵已經領過了|This reward was already claimed|この報酬は受け取り済みです
+得到 {0} 鑽石|You got {0} diamonds|ダイヤを{0}個獲得
+排位賽獎勵：{0} 鑽石|Ranked reward: {0} diamonds|ランク戦の報酬：ダイヤ{0}個
 一擊決勝|One-hit finish|一撃決着
 對手陷進地面，爬不起來了|The rival is stuck in the ground and cannot get up|相手は地面にめり込んで動けない
 開戰！|Fight!|いざ勝負！

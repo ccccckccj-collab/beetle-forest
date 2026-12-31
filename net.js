@@ -33,6 +33,8 @@ const Net = (() => {
     mList: q => db('GET', q, undefined, '&orderBy=%22t%22&limitToLast=150'), mGet: (q, id) => db('GET', `${q}/${id}`), mPut: (q, id, o) => db('PUT', `${q}/${id}`, { ...o, u: A.uid, t: { '.sv': 'timestamp' } }), mMark: (q, id, k) => db('PUT', `${q}/${id}/${k}`, 1), mDel: (q, id) => db('DELETE', `${q}/${id}`),
     mBuy: (id, name) => db('PUT', `mkt/${id}/buy`, { u: A.uid, n: name, t: { '.sv': 'timestamp' } }),
     mBid(id, name, p) { const k = Date.now().toString(36) + Math.random().toString(36).slice(2, 6).padEnd(4, '0'), o = { u: A.uid, n: name, p, t: { '.sv': 'timestamp' } }; return db('PATCH', `bid/${id}`, { top: { ...o, k }, [`h/${k}`]: o }); },
+    // 排行榜
+    rankTop: (k, s, c) => db('GET', `rank/${k}/${s}`, undefined, `&orderBy=%22s%22&limitToLast=${c}`), rankNear: (k, s, v, up) => db('GET', `rank/${k}/${s}`, undefined, `&orderBy=%22s%22&${up ? `startAt=${v}&limitToFirst` : `endAt=${v}&limitToLast`}=12`),
     // 配對：每個人都排進 queue；uid 較大的一方先把自己標成 x（不能再被別人選），再去認領 uid 較小的對手。規則保證 m 只能寫一次
     async match(pay, pw, live) {
       const ver = p => (/"r":(\d+)/.exec(p) || [])[1]; // 能力公式的版本不同就不配在一起
@@ -60,7 +62,7 @@ const Net = (() => {
       const put = async (p, v) => { for (let i = 0; ; i++) try { return await db('PUT', p, v); } catch (e) { if (e.code == 'DENY' && i && await db('GET', p).catch(() => 0) === v) return; if (i > 5) throw err('NET'); await wait(900); } };
       const see = async (p, ms) => { const t = Date.now(); let ok = Date.now(); while (live()) { try { const x = await db('GET', `rooms/${R.r}`); ok = Date.now(); if (!x) throw err('LEFT'); if (x[p]?.[n]?.[o]) return x[p][n][o]; if (x.q?.[o]) throw err(x.q[o] == 2 ? 'GAVE' : 'LEFT'); } catch (e) { if (e.code == 'LEFT' || e.code == 'GAVE' || e.code == 'OUT') throw e; if (e.code == 'DENY') throw err('LEFT'); if (Date.now() - ok > 25000) throw err('NET'); } if (Date.now() - t > ms) throw err('LEFT'); await wait(800); } throw err('QUIT'); };
       await put(`rooms/${R.r}/c/${n}/${R.s}`, await N.hash(mine)); const c = await see('c', 60000); await put(`rooms/${R.r}/v/${n}/${R.s}`, mine); const v = await see('v', 25000);
-      if (typeof v != 'string' || !/^[0-2]:[0-9a-f]{24}$/.test(v) || await N.hash(v) !== c) throw err('CHEAT');
+      if (typeof v != 'string' || !/^[0-3]:[0-9a-f]{24}$/.test(v) || await N.hash(v) !== c) throw err('CHEAT');
       const s = await N.hash(R.s == 'a' ? mine + v : v + mine); return { o: +v[0], seed: parseInt(s.slice(0, 8), 16) };
     },
     async leave(R, v = 1) { // v：1 離開，2 投降

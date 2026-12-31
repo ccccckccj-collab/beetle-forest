@@ -72,6 +72,11 @@ class Geo {
     for (let r = 0; r <= R; r++) if (closed) { const a = r * W, b = a + C, s = V.add(N[a], N[b]); N[a] = s; N[b] = s; }
     P.forEach((p, k) => {
       const r = Math.floor(k / W) / R, c = (k % W) / C;
+      if (this.micro) {
+        const d = this.detail || (this.detail = []);
+        while (d.length < this.n*4) d.push(0);
+        d.push(r,c,this.micro,.32);
+      }
       this.vert(p, V.norm(N[k]), typeof col == 'function' ? col(p, r, c) : col, typeof mat == 'function' ? mat(p, r, c) : mat);
     });
   }
@@ -116,32 +121,137 @@ class Geo {
 }
 
 const VS = `#version 300 es
-layout(location=0) in vec3 p;layout(location=1) in vec3 n;layout(location=2) in vec3 c;layout(location=3) in vec4 m;
+layout(location=0) in vec3 p;layout(location=1) in vec3 n;layout(location=2) in vec3 c;layout(location=3) in vec4 m;layout(location=4) in vec4 detail;out vec4 uvKind;
 uniform mat4 uM,uVP,uS;uniform float uT,uSway;out vec3 wp,wn,op,col;out vec4 mt,sp;
 void main(){vec3 q=p;if(uSway>0.&&m.w>1.5){float k=uSway*clamp(p.y*.25,0.,1.);q.x+=sin(uT*1.1+p.x*2.+p.z)*.05*k;q.z+=cos(uT*.9+p.x+p.y)*.04*k;}
-vec4 w=uM*vec4(q,1.);wp=w.xyz;wn=mat3(uM)*n;op=p;col=c;mt=m;sp=uS*w;gl_Position=uVP*w;}`;
+uvKind=detail;vec4 w=uM*vec4(q,1.);wp=w.xyz;wn=mat3(uM)*n;op=p;col=c;mt=m;sp=uS*w;gl_Position=uVP*w;}`;
 const FS = `#version 300 es
 precision highp float;precision highp sampler2DShadow;
-in vec3 wp,wn,op,col;in vec4 mt,sp;out vec4 o;
-uniform vec3 uE,uL,uLC,uSky,uGnd,uFog,uTint,uPP,uPC,uFP,uFD,uFC;uniform float uFogD,uSh,uAO,uBox,uFlash;uniform sampler2DShadow uD;
+in vec4 uvKind;in vec3 wp,wn,op,col;in vec4 mt,sp;out vec4 o;
+uniform vec3 uE,uL,uLC,uSky,uGnd,uFog,uTint,uPP,uPC,uFP,uFD,uFC;uniform float uFogStart,uFogD,uSh,uAO,uBox,uFlash;uniform sampler2DShadow uD;
 float h(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
-vec3 env(vec3 r,float g){vec3 a=mix(uGnd,uSky,smoothstep(-.35,.45,r.y));float k=mix(.45,.06,g);
-float b=smoothstep(.62-k,.62+k,r.y)*smoothstep(.75+k,.75-k,abs(r.x));b+=.55*smoothstep(.10+k,.10-k,abs(r.y-.28))*smoothstep(.35-k,.35+k,r.x);return a*mix(1.,.24,g)+uSky*b*uBox*g;}
+// 柔光箱、側面反射與林冠的暗部。光源邊界隨材質粗糙度擴散。
+vec3 env(vec3 r,float g){
+  vec3 ambient=mix(uGnd,uSky,smoothstep(-.28,.48,r.y));
+  float k=mix(.42,.038,g*g);
+  float key=smoothstep(.52-k,.83+k,r.y-.13*r.x)*(1.-smoothstep(.47-k,.74+k,abs(r.z+.19)));
+  float strip=1.-smoothstep(.025,.06+k*.62,abs(r.y-.36+.21*r.z));
+  float edge=smoothstep(.68-k,.99,r.x)*smoothstep(-.2,.3,r.y);
+  float rim=smoothstep(.78-k,1.,r.z)*smoothstep(.04,.7,r.y);
+  vec3 lights=uSky*(key*1.24+strip*edge*2.35+rim*.76)+uGnd*strip*.48;
+  return ambient*mix(.96,.19,g)+lights*uBox*g;
+}
+// 在螢幕空間重建局部曲面的微小凹凸，紋理與模型一同旋轉。
+vec3 relief(vec3 N,vec3 dx,vec3 dy,float height){
+  vec3 a=cross(dy,N), b=cross(N,dx);
+  float det=dot(dx,a);
+  vec3 slope=(dFdx(height)*a+dFdy(height)*b)*sign(det)/max(abs(det),1e-10);
+  return normalize(N-slope*min(1.,.24/max(length(slope),.001)));
+}
 vec3 lit(vec3 N,vec3 V,vec3 L,vec3 C,vec3 alb,vec3 F0,float r,float fol){float nl=dot(N,L);float d=max(nl,0.);if(fol>0.)d=d*.6+.4*max(-nl,0.)+.12;
 vec3 H=normalize(L+V);float a=r*r,nh=max(dot(N,H),0.),q=max(nh*nh*(a*a-1.)+1.,1e-4);float D=a*a/(3.14*q*q);float vh=max(dot(V,H),0.);vec3 F=F0+(1.-F0)*pow(clamp(1.-vh,0.,1.),5.);
 float k=a*.5+.03,nv=max(dot(N,V),.05);float G=1./((nv*(1.-k)+k)*(max(nl,0.)*(1.-k)+k)*4.);return C*(alb*d+F*min(D*G,24.)*max(nl,0.));}
 void main(){vec3 N=normalize(wn),V=normalize(uE-wp);if(dot(N,V)<0.)N=-N;float g=mt.x,ao=1.;vec3 alb=col*uTint;
-if(mt.y>0.){vec3 q=op*mt.z;if(mt.w>.0005&&mt.w<.002)q.y*=.2;if(mt.w>.002&&mt.w<.004)q.x*=.16;float e=.35;float n0=ns(q);vec3 gr=vec3(ns(q+vec3(e,0,0))-n0,ns(q+vec3(0,e,0))-n0,ns(q+vec3(0,0,e))-n0);float fade=clamp(1.6-fwidth(q.x+q.y+q.z)*.55,0.,1.);N=normalize(N-(gr-N*dot(gr,N))*mt.y*fade*1.6);ao=mix(1.,.72+.56*n0,min(mt.y,1.)*fade);if(mt.y>.95){float d=ns(q*4.7),d2=ns(q*.37+7.);alb*=mix(1.,(.45+1.05*d)*(.6+.8*d2),fade*.8+.2);}}
+vec3 dx=dFdx(wp),dy=dFdy(wp);
+float pixel=max(length(dFdx(op)),length(dFdy(op)));
+float unit=clamp((length(dx)+length(dy))/max(.00001,length(dFdx(op))+length(dFdy(op))),.0001,100.);
+bool spectral=uvKind.z>2.9;
+float kind=uvKind.z-(spectral?2.:0.);
+if(mt.y>0.){
+  vec3 q=op*mt.z;
+  if(mt.w>.0005&&mt.w<.002)q.y*=.2;
+  if(mt.w>.002&&mt.w<.004)q.x*=.16;
+  float fade=1.-smoothstep(.28,1.45,pixel*mt.z);
+  float n0=ns(q);
+  if(mt.w>.002&&mt.w<.004){
+    // 橫臥枯木：縱裂隨纖維偏轉，向遠方淡出。
+    float warp=ns(q*vec3(.74,.52,.56));
+    float groove=abs(fract(op.z*3.5+warp*1.8+n0*.24)-.5);
+    float bark=(1.-smoothstep(.0,.13,groove))*fade;
+    alb*=1.-bark*.59;
+    n0-=bark*.28;
+  }
+  float skin=mt.z>13.&&g>.38?.36:.84;
+  N=relief(N,dx,dy,n0*unit/max(mt.z,.01)*mt.y*skin*fade);
+  ao=mix(1.,.72+.56*n0,min(mt.y,1.)*fade);
+  if(mt.y>.95){float d=ns(q*4.7),d2=ns(q*.37+7.);alb*=mix(1.,(.45+1.05*d)*(.6+.8*d2),fade*.8+.2);}
+}
+if(kind>.5 && kind<1.6){
+  float u=uvKind.x,v=uvKind.y;
+  float w=pow(max(v,.00001),1.35);
+  float stria=(kind-1.)*4.;
+  float mask=smoothstep(.025,.1,v)*(1.-smoothstep(.74,.88,v))*smoothstep(.02,.15,u)*(1.-smoothstep(.84,.99,u));
+  float phase=w*10.7+.08*u;
+  float puncture=clamp(uvKind.w,0.,1.);
+  float regularity=smoothstep(.02,.85,stria);
+  float spacing=mix(1.13,.78,puncture);
+  vec2 cell=vec2(phase*mix(4.*spacing,4.,regularity),-op.z*19.*spacing+.18*sin(phase*19.));
+  vec2 id=floor(cell+.5);
+  vec2 jitter=vec2(h(vec3(id,1.)),h(vec3(id,4.)))-.5;
+  vec2 local=cell-id+jitter*vec2(mix(.75,.16,regularity),.58);
+  float pit=1.-smoothstep(.024,mix(.125,.39,puncture),dot(local,local)*3.);
+  float resolved=1.-smoothstep(.009,.033,pixel);
+  float lines=1.-smoothstep(.0,.125,abs(fract(phase+.5)-.5));
+  float cut=mask*(pit*resolved*(puncture*.83+.24*stria*puncture)+lines*stria*.34);
+  float grain=mix(.5,ns(vec3(op.xy*34.,op.z*3.8)),resolved);
+  N=relief(N,dx,dy,unit*(.0022*grain*resolved-.0025*cut));
+  g=clamp(g+(.5-grain)*.065-.19*cut,0.,1.);
+  ao*=1.-cut*.38;
+  ao*=.34+.66*smoothstep(.002,.043,v);
+  alb*=.91+.17*grain;
+}else if(kind>1.8){
+  // 交錯三角晶格，近看才解析出六角形小眼。
+  vec2 z=uvKind.yx*vec2(42.,24.2487);
+  vec2 scale=vec2(1.,1.73205),p=mod(z,scale)-scale*.5,q=mod(z+scale*.5,scale)-scale*.5;
+  float lens=min(dot(p,p),dot(q,q));
+  float k=1.-smoothstep(.003,.014,pixel);
+  N=relief(N,dx,dy,-lens*.003*k*unit);
+  ao*=1.-.45*k*smoothstep(.16,.28,lens);
+  g-=.12*k*lens;
+}
 float fol=mt.w>1.5?1.:0.,fuz=mt.w<0.?-mt.w:0.,met=mt.w>0.&&mt.w<1.5?mt.w:0.;float r=mix(.95,.13,g);
-vec3 F0=mix(vec3(.045),alb*2.2+.04,met);vec3 dif=alb*(1.-met*.75);
-float sh=1.;if(uSh>0.){vec3 s=sp.xyz/sp.w*.5+.5;if(s.x>.001&&s.x<.999&&s.y>.001&&s.y<.999&&s.z<1.){sh=0.;float z=s.z-.0016-.002*(1.-max(dot(N,uL),0.));for(int i=0;i<4;i++){vec2 k=vec2(i&1,i>>1)*2.-1.;sh+=texture(uD,vec3(s.xy+k*uSh,z));}sh*=.25;}}
+// 金屬色甲殼的角度色偏，不改變一般黑褐甲殼。
+float grazing=1.-clamp(dot(N,V),0.,1.);
+if(spectral){
+  // 彩虹鍬的銅綠色沿局部法線轉色，不將反射烙成固定色帶。
+  float angle=clamp(dot(N,V),0.,1.);
+  float hue=smoothstep(.26,.96,angle+.07*(ns(op*2.)-.5));
+  vec3 emerald=vec3(.009,.183,.049),copper=vec3(.237,.025,.016),gold=vec3(.258,.14,.014);
+  vec3 film=mix(mix(emerald,gold,smoothstep(.04,.65,hue)),copper,smoothstep(.56,.97,hue));
+  alb=mix(alb,film*uTint,.92*smoothstep(.006,.06,uvKind.y));
+}else if(met>.08 && mt.z>8.){
+  alb=mix(alb,alb.brg,.48*met*grazing*grazing);
+}
+vec3 F0=mix(vec3(.041),min(vec3(.92),alb*1.65+.035),met);vec3 dif=alb*(1.-met*.75);
+float sh=1.;
+if(uSh>0.){
+  vec3 s=sp.xyz/sp.w*.5+.5;
+  if(s.x>.001&&s.x<.999&&s.y>.001&&s.y<.999&&s.z<1.){
+    sh=0.;
+    float z=s.z-.0016-.002*(1.-max(dot(N,uL),0.));
+    if(uBox>3.9 && mt.z<3.1 && mt.x<.1){
+      // 標本底板上放寬光源取樣；昆蟲本身保持清晰。
+      vec2 ray=vec2(.85,.36);
+      for(int i=0;i<12;i++){
+        vec2 k=ray*sqrt(float(i)+.5)*1.68;
+        sh+=texture(uD,vec3(s.xy+k*uSh,z));
+        ray=mat2(-.737,.675,-.675,-.737)*ray;
+      }
+      sh=sh/12.*.87+.13;
+      ao*=1.-.43*(1.-sh)*exp(-.45*wp.x*wp.x-.24*(wp.z+.38)*(wp.z+.38));
+    }else{
+      for(int i=0;i<4;i++){vec2 k=vec2(i&1,i>>1)*2.-1.;sh+=texture(uD,vec3(s.xy+k*uSh,z));}
+      sh*=.25;
+    }
+  }
+}
 float up=N.y*.5+.5;vec3 amb=mix(uGnd,uSky,up)*ao*uAO;vec3 R=reflect(-V,N);float nv=max(dot(N,V),0.);vec3 F=F0+(max(vec3(g),F0)-F0)*pow(clamp(1.-nv,0.,1.),5.);
-vec3 c=dif*amb+env(R,g)*F*mix(.25,1.1,g)*ao;c+=lit(N,V,uL,uLC*sh,dif,F0,r,fol);
+vec3 c=dif*amb+env(R,g)*F*mix(.25,1.1,g)*ao*mix(.54,1.,sh);c+=lit(N,V,uL,uLC*sh,dif,F0,r,fol)*min(1.,ao);
 if(uPC.x+uPC.y>0.){vec3 d=uPP-wp;float l2=dot(d,d);c+=lit(N,V,normalize(d),uPC/(1.+l2*.35),dif,F0,r,fol);}
 if(uFlash>0.){vec3 d=uFP-wp;float l=length(d);d/=l;float s=smoothstep(.86,.975,dot(-d,uFD));c+=lit(N,V,d,uFC*(s+.04)*uFlash/(1.+l*l*.12),dif,F0,r,fol);}
 if(fuz>0.)c+=alb*fuz*pow(clamp(1.-nv,0.,1.),2.5)*(amb+uLC*sh*.6)*2.2;
-float D=length(uE-wp);float f=1.-exp(-pow(D*uFogD,1.4));c=mix(c,uFog,f);
+float D=length(uE-wp);float f=1.-exp(-pow(max(0.,D-uFogStart)*uFogD,1.4));c=mix(c,uFog,f);
 c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);o=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),1.);}`;
 const VD = `#version 300 es
 layout(location=0) in vec3 p;uniform mat4 uM,uS;void main(){gl_Position=uS*uM*vec4(p,1.);}`;
@@ -185,9 +295,17 @@ class Engine {
     gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(g.d), gl.STATIC_DRAW);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, i); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(g.i), gl.STATIC_DRAW);
     [[0, 3, 0], [1, 3, 12], [2, 3, 24], [3, 4, 36]].forEach(([l, n, o]) => { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, gl.FLOAT, false, 52, o); });
-    gl.bindVertexArray(null); return { v, b, i, n: g.i.length };
+    // 紋理座標僅配置給複眼和鞘翅，其他網格沿用原來的頂點格式。
+    let detail;
+    if(g.detail){
+      detail=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,detail);
+      const uv=new Float32Array(g.n*4); uv.set(g.detail);
+      gl.bufferData(gl.ARRAY_BUFFER,uv,gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(4); gl.vertexAttribPointer(4,4,gl.FLOAT,false,16,0);
+    }
+    gl.bindVertexArray(null); return { v, b, i, detail, n: g.i.length };
   }
-  free(m) { const gl = this.gl; gl.deleteVertexArray(m.v); gl.deleteBuffer(m.b); gl.deleteBuffer(m.i); }
+  free(m) { const gl = this.gl; gl.deleteVertexArray(m.v); gl.deleteBuffer(m.b); gl.deleteBuffer(m.i); if(m.detail) gl.deleteBuffer(m.detail); }
   size() {
     if (this.fixed) { const [w, h] = this.fixed; if (this.cv.width != w || this.cv.height != h) { this.cv.width = w; this.cv.height = h; } return w / h; }
     const d = Math.min(this.maxDpr, devicePixelRatio || 1), w = Math.max(1, Math.round(this.cv.clientWidth * d)), h = Math.max(1, Math.round(this.cv.clientHeight * d));
@@ -215,7 +333,7 @@ class Engine {
     const u = this.P.u; gl.useProgram(this.P.p);
     gl.uniformMatrix4fv(u.uVP, false, VPm); gl.uniformMatrix4fv(u.uS, false, S);
     gl.uniform3fv(u.uE, s.eye); gl.uniform3fv(u.uL, Ld); gl.uniform3fv(u.uLC, e.LC); gl.uniform3fv(u.uSky, e.sky); gl.uniform3fv(u.uGnd, e.gnd); gl.uniform3fv(u.uFog, e.fog);
-    gl.uniform1f(u.uFogD, e.fogD || 0); gl.uniform1f(u.uAO, e.amb ?? 1); gl.uniform1f(u.uBox, e.box ?? 1); gl.uniform1f(u.uSh, s.shadow ? 1.1 / this.SZ : 0);
+    gl.uniform1f(u.uFogStart,e.focusFog ? V.len(V.sub(s.eye,s.at)) : 0); gl.uniform1f(u.uFogD, e.fogD || 0); gl.uniform1f(u.uAO, e.amb ?? 1); gl.uniform1f(u.uBox, e.box ?? 1); gl.uniform1f(u.uSh, s.shadow ? 1.1 / this.SZ : 0);
     gl.uniform3fv(u.uPP, e.PP || [0, 0, 0]); gl.uniform3fv(u.uPC, e.PC || [0, 0, 0]); gl.uniform1f(u.uFlash, e.flash || 0);
     gl.uniform3fv(u.uFP, e.FP || s.eye); gl.uniform3fv(u.uFD, V.norm(V.sub(s.at, s.eye))); gl.uniform3fv(u.uFC, e.FC || [1, 1, 1]);
     gl.uniform1f(u.uT, s.time || 0); gl.uniform1f(u.uSway, s.sway || 0); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.dt); gl.uniform1i(u.uD, 0);

@@ -5,74 +5,166 @@ const part = (G, k, piv) => G[k] || (G[k] = Object.assign(new Geo(), { piv: piv 
 
 function legSet(G, o) {
   const { hip, knee, ank, toe } = o.j, r = (o.r || 1) * 1.12;
+  const up = [0, 1, 0], hairCol = o.hairC || hex('#68503a');
   for (let i = o.skip ? 1 : 0; i < 3; i++) for (const s of [-1, 1]) {
-    const X = p => [p[0] * s, p[1], p[2]], g = part(G, 'leg' + i + (s < 0 ? 'L' : 'R'), X(hip[i]));
-    const h = X(hip[i]), k = X(knee[i]), a = X(ank[i]), t = X(toe[i]), c = o.col, fc = o.fem || c, m = o.mat || [.72, .25, 26, 0];
-    const up = [0, 1, 0], md = V.add(V.lerp(h, k, .55), [0, .05, 0]);
-    g.tube({ path: [[...h, .15 * r, .15 * r], [...md, .17 * r, .15 * r], [...V.lerp(h, k, .9), .12 * r, .11 * r], [...k, .09 * r, .09 * r]], rows: 10, cols: 10, col: fc, mat: m, ref: up });
-    g.ball(k, .105 * r, c, m, 6, 8);
-    const tm = V.add(V.lerp(k, a, .5), [0, .03, 0]);
-    g.tube({ path: [[...k, .075 * r, .07 * r], [...tm, .09 * r, .065 * r], [...V.lerp(k, a, .88), .125 * r, .075 * r], [...a, .11 * r, .07 * r]], rows: 10, cols: 9, col: c, mat: m, ref: up });
-    const T = V.norm(V.sub(a, k)); let out = V.norm(V.cross(T, up)); if (out[0] * s < 0) out = V.mul(out, -1); if (i == 0 && out[2] < -.2 && !o.keep) out = V.mul(out, 1);
-    const teeth = o.teeth[i];
-    teeth.forEach(([u, l]) => g.tooth(V.add(V.lerp(k, a, u), V.mul(out, .06 * r)), V.add(out, V.mul(T, .55)), l * r, .055 * r, c, m));
-    for (const q of [-1, 1]) g.tooth(V.add(a, V.mul(out, .05 * q)), V.add(T, V.mul(out, .5 * q)), .2 * r, .035 * r, c, m);
-    // 跗節 5 節 + 爪
-    let pv = a; const sag = i == 0 ? .06 : .09;
-    for (let n = 1; n <= 5; n++) {
-      const u = n < 5 ? n * .165 : 1, p = V.add(V.lerp(a, t, u), [0, sag * Math.sin(u * Math.PI), 0]);
-      g.tube({ path: [[...pv, .025 * r, .025 * r], [...V.lerp(pv, p, .75), (n < 5 ? .052 : .034) * r, .04 * r], [...p, (n < 5 ? .045 : .05) * r, .04 * r]], rows: 4, cols: 7, col: c, mat: m, ref: up }); pv = p;
+    const X = p => [p[0] * s, p[1], p[2]];
+    const h = X(hip[i]), k = X(knee[i]), a = X(ank[i]), t = X(toe[i]);
+    const g = part(G, 'leg' + i + (s < 0 ? 'L' : 'R'), h);
+    const c = o.col, fc = o.fem || c, m = o.mat || [.72, .25, 26, 0];
+    // 股節中段飽滿，兩端收束；原關節座標與動畫軸心不變。
+    g.tube({ path: [[...h, .12 * r, .12 * r], [...V.add(V.lerp(h, k, .42), [0, .045 * r, 0]), .18 * r, .145 * r], [...V.lerp(h, k, .8), .145 * r, .12 * r], [...k, .075 * r, .075 * r]], rows: 8, cols: 8, col: fc, mat: m, ref: up });
+    g.ball(k, [.09 * r, .08 * r, .09 * r], c, m, 4, 6);
+    const T = V.norm(V.sub(a, k));
+    let out = V.cross(T, up);
+    if (V.len(out) < .05) out = [s, 0, 0]; else out = V.norm(out);
+    if (out[0] * s < 0) out = V.mul(out, -1);
+    // 前脛節較寬扁，後兩對細長；末端擴張承接跗節。
+    const width = i == 0 ? 1.18 : .94;
+    g.tube({ path: [[...k, .065 * r, .06 * r], [...V.lerp(k, a, .24), .075 * r * width, .06 * r], [...V.lerp(k, a, .7), .095 * r * width, .06 * r], [...V.lerp(k, a, .94), .12 * r * width, .07 * r], [...a, .065 * r, .05 * r]], rows: 8, cols: 8, col: c, mat: m, ref: up,
+      prof: angle => 1 + .055 * Math.cos(3 * angle) });
+    const teeth = (o.teeth && o.teeth[i]) || [];
+    teeth.forEach(([u, l]) => {
+      const w = (.075 + .04 * u) * r * width;
+      g.tooth(V.add(V.lerp(k, a, u), V.mul(out, w * .82)), V.add(out, V.mul(T, .42)), l * r, .043 * r, c, m, V.mul(T, .025 * r));
+    });
+    for (const q of [-1, 1]) g.tooth(V.add(a, V.mul(out, .045 * q * r)), V.add(T, V.mul(out, .36 * q)), (q < 0 ? .17 : .22) * r, .027 * r, c, m, [0, -.035 * r, 0]);
+    // 僅三根脛節剛毛，每根兩個三角形，避免密集毛叢。
+    for (let j = 0; j < 3; j++) {
+      const u = .35 + j * .22;
+      const p = V.add(V.lerp(k, a, u), V.add(V.mul(out, -.055 * r), [0, .045 * r, 0]));
+      g.hair(p, V.add(V.mul(out, -.55), V.add(V.mul(T, .35), up)), (.065 + j * .012) * r, .0035 * r, hairCol);
     }
-    const D = V.norm(V.sub(t, V.lerp(a, t, .7))); let sd = V.norm(V.cross(D, up));
-    for (const q of [-1, 1]) g.tooth(t, V.add(D, V.mul(sd, q * .75)), .24 * r, .032 * r, c, m, [-sd[0] * q * .05, -.09, -sd[2] * q * .05], 1);
+    // 五個獨立跗節，節端收頸形成節間縫；末節細長而非珠串。
+    const sag = (i == 0 ? .06 : .09) * r;
+    const foot = u => V.add(V.lerp(a, t, u), [0, sag * Math.sin(u * Math.PI), 0]);
+    const ends = [0, .24, .43, .59, .73, 1];
+    for (let n = 0; n < 5; n++) {
+      const u0 = ends[n], u1 = ends[n + 1], d = u1 - u0;
+      const w = (n == 4 ? .034 : .05 - n * .004) * r;
+      g.tube({ path: [[...foot(u0), .021 * r, .019 * r], [...foot(u0 + d * .25), w, .034 * r], [...foot(u0 + d * .72), w * .92, .032 * r], [...foot(u1), .019 * r, .017 * r]], rows: 4, cols: 6, col: c, mat: m, ref: up });
+      if (n < 4) g.hair(V.add(foot(u0 + d * .7), [0, -.025 * r, 0]), [s * .2, -.8, -.2], .048 * r, .003 * r, hairCol);
+    }
+    const D = V.norm(V.sub(t, foot(.88)));
+    let sd = V.cross(D, up);
+    sd = V.len(sd) < .05 ? [s, 0, 0] : V.norm(sd);
+    // 成對鉤爪先分叉再內彎、下鉤，末端尖細；取代原直錐爪。
+    for (const q of [-1, 1]) {
+      const P = (f, side, drop) => V.add(t, V.add(V.mul(D, f * r), V.add(V.mul(sd, q * side * r), [0, drop * r, 0])));
+      g.tube({ path: [[...P(0, .018, 0), .026 * r, .022 * r], [...P(.09, .065, .015), .025 * r, .021 * r], [...P(.18, .075, -.035), .017 * r, .015 * r], [...P(.2, .035, -.115), .003 * r, .003 * r]], rows: 5, cols: 6, col: c, mat: m, ref: up });
+    }
   }
 }
+
+
 
 // 左右鞘翅
 function elytra(G, st, o) {
   for (const s of [-1, 1]) {
     const g = part(G, s < 0 ? 'elyL' : 'elyR', [s * .25, .3, 0]);
-    g.grid(o.rows || 44, o.cols || 26, (u, v) => {
+    // 沿鞘翅弧線配置刻點；保留每個物種的斑紋函式及較高的取樣設定。
+    const ridge = Math.min(1.5, G.coat?.rows ?? o.stri ?? 0);
+    g.micro = 1 + ridge * .25;
+    g.grid(Math.max(48, o.rows || 0), Math.max(ridge > .24 ? 60 : 40, o.cols || 0), (u, v) => {
       const q = cr(st, u), w = Math.pow(v, 1.35), a = mix(Math.PI / 2, -.42, w), c = Math.cos(a), n = Math.sin(a), e = o.e || .82;
       let x = Math.pow(Math.max(0, c), e) * q[1], y = n > 0 ? Math.pow(n, e) * q[2] : n * .3;
-      y -= .075 * Math.exp(-v * v * 900) * Math.min(1, q[2] * 1.4); x += .006;
+      const end = sstep(1, .84, u), edge = Math.min(1, q[2] * 1.4);
+      // 縫合線、略隆起的縫緣，以及外側向腹面內折的側緣。
+      y += edge * (.012 * Math.exp(-(((v-.061)/.026)**2)) - .054 * Math.exp(-v*v*1400));
+      x += .003;
+      x += end * .018 * Math.exp(-(((v-.855)/.032)**2));
       if (v > .9) x -= (v - .9) * .5 * q[1] * .5;
       // 肩部隆起
       const hu = Math.exp(-Math.pow((u - .07) / .06, 2) - Math.pow((v - .52) / .13, 2)); y += hu * .05;
-      if (o.stri && n > 0) y += .012 * o.stri * Math.sin(w * Math.PI * 2 * 9) * sstep(0, .1, u) * sstep(1, .9, u);
+      if (ridge && n > 0) {
+        const groove = Math.pow(.5 + .5 * Math.cos(TAU * (w*10.7+.08*u)), 2);
+        const depth = .011 * ridge * groove * sstep(0,.14,u)*end*sstep(.03,.11,v)*sstep(.86,.7,v);
+        x -= depth*c; y -= depth*n;
+      }
       return [s * x, y + (q[3] || 0), q[0]];
-    }, (p, u, v) => o.col(p, u, v), o.mat);
+    }, (p, u, v) => {
+      const color = o.col(p,u,v), shade = (.58+.42*sstep(0,.048,v))*(1-.42*sstep(.85,1,v))*(.72+.28*sstep(0,.07,u));
+      return V.mul(color,shade);
+    }, o.mat);
+    g.micro = 0;
   }
 }
 function belly(G, st, o) {
   const g = part(G, 'body');
   const n = st.length, L = st.map(q => [q[0], q[1] * .9, .1, o.deep * Math.pow(q[1] / o.hw, .45), 0]);
-  g.shell({ st: L, rows: 30, cols: 26, e: 1, eb: .8, col: o.under || BLK, mat: [.5, .5, 18, 0], warp: (p, t, q, a) => { if (a < 0) p[1] += .025 * Math.sin(t * 46) * (t < .7 ? 1 : 0); return p; } });
+  g.shell({ st: L, rows: 48, cols: 28, e: 1, eb: .8, col: o.under || BLK, mat: [.5, .5, 18, 0], warp: (p, t, q, a) => { if (a < 0) {
+    const lateral = Math.abs(q), segment = (t - .042*lateral*lateral) * 6.2;
+    const lip = Math.pow(.5+.5*Math.cos(TAU*segment), 4);
+    p[1] += (.05*lip-.013)*sstep(.04,.2,t)*sstep(1,.87,t)*sstep(0,-.38,a);
+  } return p; } });
 }
 function scutellum(G, w, l, y, z, col, mat) {
   const g = part(G, 'body');
   g.grid(8, 10, (u, v) => { const q = (v * 2 - 1), ww = w * (1 - Math.pow(u, 1.25)); return [q * ww, y + .05 * (1 - q * q) * (1 - u) - u * .03, z - u * l]; }, col, mat);
 }
-const eye = (g, x, y, z, r, col) => { for (const s of [-1, 1]) g.ball([s * x, y, z], r, col, [.95, .15, 60, 0], 10, 12); };
+const eye = (g, x, y, z, r, col) => {
+  const d = Array.isArray(r) ? r : [r,r,r];
+  for (const s of [-1,1]) {
+    // 暗色眼緣內嵌透鏡層，使用獨立球面座標。
+    g.ball([s*(x-d[0]*.24),y,z], [d[0]*.96,d[1]*1.09,d[2]*1.07], BLK,[.58,.22,35,0],8,14);
+    g.micro = 2;
+    g.grid(14,20,(u,v)=>{
+      const a=u*Math.PI,b=v*TAU;
+      return [s*(x+d[0]*Math.sin(a)*Math.cos(b)), y+d[1]*Math.cos(a), z+d[2]*Math.sin(a)*Math.sin(b)];
+    }, col,[.89,.035,60,0],true);
+    g.micro=0;
+  }
+};
 
 function lucAntenna(g, x, y, z, k = 1, col = BLK, n = 4) { // n：鰓葉節數
   for (const s of [-1, 1]) {
-    const P = (a, b, c) => [s * (x + a * k), y + b * k, z + c * k], m = [.6, .2, 40, 0];
-    g.tube({ path: [[...P(0, 0, 0), .03 * k, .03 * k], [...P(.22, .05, .16), .026 * k, .026 * k], [...P(.5, .08, .42), .042 * k, .042 * k]], rows: 6, cols: 6, col, mat: m });
+    const P = (a, b, c) => [s * (x + a * k), y + b * k, z + c * k];
+    const m = [.6, .2, 40, 0], membrane = [.35, .26, 32, 0];
+    // 明確的長柄與肘節，基部較粗、柄中收束。
+    g.tube({ path: [[...P(0, 0, 0), .038 * k, .033 * k], [...P(.22, .05, .16), .025 * k, .023 * k], [...P(.46, .08, .38), .031 * k, .028 * k], [...P(.5, .08, .42), .042 * k, .036 * k]], rows: 6, cols: 6, col, mat: m });
     const A = P(.5, .08, .42), B = P(.62, .02, 1.12);
-    for (let i = 0; i < 7; i++) g.ball(V.lerp(A, B, .06 + i * .085), [.03 * k, .03 * k, .037 * k], col, m, 5, 6);
-    for (let i = 0; i < n; i++) { const c = V.lerp(A, B, .68 + i * .105 - (n - 4) * .05); g.ball([c[0] - s * .055 * k, c[1], c[2]], [.085 * k, .035 * k, .034 * k], hex('#3a2a20'), [.2, .3, 60, 0], 6, 8); }
+    const F = u => V.lerp(A, B, u);
+    // 連續的細軸避免珠節浮空；各節收頸可見但不另加球體。
+    g.tube({ path: [[...A, .018 * k, .018 * k], [...B, .015 * k, .014 * k]], rows: 4, cols: 5, col, mat: membrane });
+    for (let i = 0; i < 7; i++) {
+      const u = .025 + i * .086;
+      g.tube({ path: [[...F(u), .018 * k, .017 * k], [...F(u + .025), .032 * k, .028 * k], [...F(u + .063), .028 * k, .025 * k], [...F(u + .079), .017 * k, .016 * k]], rows: 3, cols: 6, col, mat: m });
+    }
+    // 鰓瓣自細軸向內伸展，薄扁、尖端圓收，彼此留出狹縫。
+    const leafCol = hex('#3a2a20');
+    for (let i = 0; i < n; i++) {
+      const u = n <= 1 ? .86 : .65 + i * (.32 / (n - 1));
+      const c = F(u), fan = n <= 1 ? 0 : i / (n - 1) - .5;
+      const len = (.16 + .05 * Math.sin((i + 1) / (n + 1) * Math.PI)) * k;
+      const Q = (t, lift) => [c[0] - s * len * t, c[1] + lift * k, c[2] + fan * .075 * k * t];
+      const half = Math.min(.036, n > 1 ? .7 * .32 / (n - 1) * .38 : .036) * k;
+      g.tube({ path: [[...Q(0, 0), .018 * k, .014 * k], [...Q(.3, .007), half * .85, .025 * k], [...Q(.78, .012), half, .023 * k], [...Q(1, .006), half * .45, .011 * k]], rows: 4, cols: 6, col: leafCol, mat: membrane, ref: [0, 1, 0] });
+    }
+    g.hair(F(.28), [s * .5, .6, .1], .045 * k, .0025 * k, leafCol);
+    g.hair(F(.5), [s * .5, .4, .2], .04 * k, .0025 * k, leafCol);
   }
 }
 function scarAntenna(g, x, y, z, k = 1, col = hex('#1d0f0a')) {
   for (const s of [-1, 1]) {
     const m = [.6, .2, 30, 0], P = (a, b, c) => [s * (x + a * k), y + b * k, z + c * k];
-    g.tube({ path: [[...P(0, 0, 0), .04 * k, .04 * k], [...P(.2, -.02, .06), .03 * k, .03 * k], [...P(.36, -.03, .1), .03 * k, .03 * k]], rows: 6, cols: 7, col, mat: m });
-    for (let i = 0; i < 3; i++) g.ball(P(.4 + i * .035, -.03, .24), [.022 * k, .06 * k, .15 * k], col, m, 6, 8);
+    g.tube({ path: [[...P(0, 0, 0), .04 * k, .033 * k], [...P(.2, -.02, .06), .028 * k, .024 * k], [...P(.3, -.03, .095), .035 * k, .03 * k], [...P(.37, -.03, .13), .023 * k, .023 * k]], rows: 6, cols: 6, col, mat: m });
+    // 三個短鞭節保留細頸，與鰓瓣基部連成一體。
+    for (let i = 0; i < 3; i++) {
+      const a = .29 + i * .035;
+      g.tube({ path: [[...P(a, -.03, .095 + i * .012), .018 * k, .018 * k], [...P(a + .015, -.03, .107 + i * .012), .03 * k, .025 * k], [...P(a + .034, -.03, .12 + i * .012), .018 * k, .018 * k]], rows: 2, cols: 5, col, mat: m });
+    }
+    g.tube({ path: [[...P(.36, -.03, .13), .018 * k, .018 * k], [...P(.51, -.025, .16), .016 * k, .016 * k]], rows: 3, cols: 5, col, mat: m });
+    // 鰓瓣如三片薄匙，長軸朝前，略張開；不再用橢球堆出實心球棒。
+    for (let i = 0; i < 3; i++) {
+      const a = .4 + i * .05, f = i - 1;
+      g.tube({ path: [[...P(a, -.03, .145), .016 * k, .016 * k], [...P(a + f * .01, -.022, .22), .022 * k, .055 * k], [...P(a + f * .023, -.014, .34), .021 * k, .062 * k], [...P(a + f * .03, -.02, .405), .009 * k, .023 * k]], rows: 5, cols: 6, col, mat: m });
+    }
+    g.hair(P(.3, -.01, .1), [s * .5, .7, .2], .042 * k, .0025 * k, hex('#68503a'));
   }
 }
 
 // ───── 鍬形蟲通用 ─────
+
+
 function luc(sp, G) {
   const c0 = sp.c, k = 1.35 / Math.max(...sp.el.map(e => e[1])), J = (sp.pn[sp.pn.length - 1][0] + sp.el[0][0]) / 2, Z = y => (J - y) * k, vol = sp.vol ?? 1.24, H = (sp.h || .62) * vol, rel = sp.rel ?? .13, lift = sp.lift || [.05, .1];
   const mx = Math.max(...sp.el.map(e => e[1])) * k, mat = sp.mat || [.8, .3, 34, 0];
@@ -97,6 +189,7 @@ function luc(sp, G) {
   const hz = pf - .05, gh = part(G, 'head', [0, 0, hz]), hd = sp.hd.map(([y, w], i) => [Z(y), w * k, H * (i == 0 ? .46 : i == sp.hd.length - 1 ? .8 : .84), .46]).reverse(), front = Z(sp.hd[0][0]), hB = sp.hdFront ?? .22;
   hd.unshift([hd[0][0] - .22, hd[0][1] * .88, H * .66, .44]);
   gh.shell({ st: hd, rows: sp.hdR || 36, cols: sp.hdK || 60, e: sp.he ?? .72, eb: .85, col: sp.hdC || sp.pnC, mat: sp.hdMat || mat, warp: (p, t, q, n) => { if (n > 0) { const a = Math.abs(q), g2 = (x, m, w) => Math.exp(-Math.pow((x - m) / w, 2)); p[1] += H * (rel * g2(a, .56, .2) * g2(t, .42, .2) - (.1 + rel * .45) * g2(q, 0, .4) * g2(t, .74, .22) + rel * .35 * g2(a, .72, .14) * g2(t, .82, .12) - .04 * g2(q, 0, .1) * g2(t, .3, .2)); } const w = sstep(.5, 1, t); p[2] += w * hB * (q * q - .6); if (sp.hdWarp) sp.hdWarp(p, t, q); return p; } });
+  headPlate(gh,sp.id,front-hB*.6,mat);
   const cw = sp.clyp || .2; gh.shell({ st: [[front - hB * .6 - .12, cw, .1, .16, .02], [front - hB * .6 + .04, cw, .09, .12, .02], [front - hB * .6 + .14, cw * .7, .05, .08, .01]], rows: 6, cols: 16, col: sp.pnC, mat });
   for (let i = 0; i < 14; i++) gh.hair([(i - 6.5) * .016, -.06, front - hB * .6 + .1], [(i - 6.5) * .05, -.1, 1], .16, .008, hex('#c07a22'));
   for (const s of [-1, 1]) gh.tube({ path: [[s * .14, -.1, front - hB * .5, .02, .02], [s * .22, -.12, front + .06, .022, .022], [s * .16, -.12, front + .2, .03, .03]], rows: 6, cols: 6, col: BLK, mat });
@@ -369,8 +462,10 @@ function chalco(sp, G, chi) {
 }
 
 function buildBeetle(id, sex) {
-  const sp = MODEL[id], G = {}; sp.id = id;
+  const sp = jawProfile(MODEL[id],id,sex), G = {}; sp.id = id;
+  Object.defineProperty(G,'coat',{value:specimenFor(id,sex)});
   if (sp.m) sex == 'f' ? (sp.mf ? sp.mf(G) : scarF(sp, G)) : sp.m(G); else sex == 'f' ? lucF(sp, G) : luc(sp, G);
+  refineSpecimen(G,G.coat);
   if (sp.pnWet) G.info.pw = 1; // 前胸背板也會隨濕度變黑
   return G;
 }

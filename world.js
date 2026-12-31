@@ -67,31 +67,55 @@ const gH = (x, z) => noise(x * .16 + 40, 1, z * .16) * 1.3 + noise(x * .6, 2, z 
 const leafM = [.35, 0, 1, 2];
 
 function leafCard(g, p, dir, up, L, w, col) { // 折葉，兩片四邊形
-  const d = V.norm(dir), s = V.norm(V.cross(d, up)), u = V.cross(s, d), P = (a, b, c) => [0, 1, 2].map(i => p[i] + d[i] * a * L + s[i] * b * w + u[i] * c * w);
-  const A = P(0, 0, 0), M1 = P(.45, -1, .35), M2 = P(.45, 1, .35), C = P(.5, 0, 0), T = P(1, 0, -.25);
-  g.tri(A, M1, C, col, leafM); g.tri(M1, T, C, col, leafM); g.tri(A, C, M2, col, leafM); g.tri(C, T, M2, col, leafM);
+  const d = V.len(dir) < .0001 ? [0, 0, 1] : V.norm(dir), cross = V.cross(d, up), s = V.norm(V.len(cross) < .001 ? V.cross(d, Math.abs(d[1]) < .9 ? [0, 1, 0] : [1, 0, 0]) : cross), u = V.cross(s, d), P = (a, b, c) => [0, 1, 2].map(i => p[i] + d[i] * a * L + s[i] * b * w + u[i] * c * w);
+  // 保持四個三角形；偏心葉肩與下垂葉尖避免紙片般的對稱菱形。
+  const A = P(0, 0, 0), M1 = P(.38, -.92, -.12), M2 = P(.48, 1, -.2), C = P(.48, 0, .24), T = P(1, .06, -.4), dk = V.mul(col, .86), tip = V.mul(col, .94);
+  g.tri(A, M1, C, dk, leafM); g.tri(M1, T, C, V.mul(dk, .94), leafM); g.tri(A, C, M2, col, leafM); g.tri(C, T, M2, tip, leafM);
 }
 function leaf2(g, p, dir, up, L, w, col, curl = .3) { // 橢圓葉形，帶主脈摺線
-  const d = V.norm(dir), s = V.norm(V.cross(d, up)), u = V.cross(s, d), P = (a, b) => [0, 1, 2].map(i => p[i] + d[i] * a * L + s[i] * b * w + u[i] * (Math.abs(b) * w * .45 - curl * L * a * a * .5));
-  const A = [0, .18, .42, .7, 1], B = [0, .72, 1, .68, 0], m = A.map(a => P(a, 0)), dk = V.mul(col, .8);
-  for (const q of [-1, 1]) { const e = A.map((a, i) => P(a, q * B[i])), c = q > 0 ? col : dk; g.tri(m[0], e[1], m[1], c, leafM); for (let i = 1; i < 3; i++) { g.tri(m[i], e[i], e[i + 1], c, leafM); g.tri(m[i], e[i + 1], m[i + 1], c, leafM); } g.tri(m[3], e[3], m[4], c, leafM); }
+  const d = V.len(dir) < .0001 ? [0, 0, 1] : V.norm(dir), cross = V.cross(d, up), s = V.norm(V.len(cross) < .001 ? V.cross(d, Math.abs(d[1]) < .9 ? [0, 1, 0] : [1, 0, 0]) : cross), u = V.cross(s, d), twist = Math.sin(p[0] * 2.1 + p[2] * 1.7) * .14;
+  const P = (a, b) => [0, 1, 2].map(i => p[i] + d[i] * a * L + s[i] * b * w + u[i] * (Math.sin(a * Math.PI) * w * .18 - Math.abs(b) * w * .28 + b * w * twist * a - curl * L * a * a * .5));
+  const A = [0, .18, .42, .7, 1], B = [0, .65, 1, .62, 0], m = A.map(a => P(a, 0)), dk = V.mul(col, .87);
+  // 同樣十二個三角形，利用面色帶出主脈與葉緣，不增加細脈網格。
+  for (const q of [-1, 1]) { const e = A.map((a, i) => P(a, q * B[i] * (q < 0 ? .94 : 1))), c = q > 0 ? col : dk; g.tri(m[0], e[1], m[1], V.mul(c, .92), leafM); for (let i = 1; i < 3; i++) { g.tri(m[i], e[i], e[i + 1], V.mul(c, i == 1 ? .93 : .88), leafM); g.tri(m[i], e[i + 1], m[i + 1], V.mul(c, i == 1 ? 1.04 : .97), leafM); } g.tri(m[3], e[3], m[4], V.mul(c, .9), leafM); }
 }
-function fern(g, x, y, z, r, R, cols, n = 8) {
+function fern(g, x, y, z, r, R, cols, n = 8, near = false) {
   for (let i = 0; i < n; i++) {
     const a = i / n * TAU + R() * .6, L = r * (.75 + R() * .5), c = c3(cols[0], cols[1], R()); let pv = [x, y, z];
     for (let k = 1; k <= 9; k++) {
       const t = k / 9, d = L * t, h = Math.sin(t * 2.3) * L * .62, p = [x + Math.cos(a) * d, y + h, z + Math.sin(a) * d], sd = [-Math.sin(a), 0, Math.cos(a)], w = L * .3 * Math.sin(Math.min(1, t * 1.15) * Math.PI * .93 + .1), b = V.norm(V.sub(p, pv));
-      for (const s of [-1, 1]) g.tri(V.lerp(pv, p, .1), V.lerp(pv, p, .95), [p[0] + sd[0] * w * s + b[0] * w * .35, p[1] - w * .28, p[2] + sd[2] * w * s + b[2] * w * .35], c, leafM);
+      if (near) {
+        // 近景蕨葉：連續葉軸承接兩列前彎、下垂的羽片。
+        const offset = V.mul(sd,.009*L*(1-.65*t)), stem = V.mul(c,.62);
+        const a0=V.sub(pv,offset), a1=V.add(pv,offset), b0=V.sub(p,offset), b1=V.add(p,offset);
+        g.tri(a0,b0,a1,stem,leafM); g.tri(a1,b0,b1,stem,leafM);
+        for (const side of [-1,1]) {
+          const root=V.lerp(pv,p,.46+side*.11), reach=V.add(V.mul(sd,side*.78),V.mul(b,.53));
+          const tip=V.add(root,V.add(V.mul(reach,w),[0,-w*(.26+.16*t),0]));
+          const m=V.add(V.lerp(root,tip,.46),[0,.081*w,0]);
+          const edge=V.mul(b,.037*L*(1-.45*t));
+          const dark=V.mul(c,.56+.26*t), light=V.mul(c,.78+.24*t);
+          for(const q of [-1,1]){
+            const e=V.add(m,V.mul(edge,q)); e[1]-=.06*w;
+            g.tri(root,m,e,dark,leafM); g.tri(m,tip,e,light,leafM);
+          }
+        }
+      } else for (const s of [-1, 1]) g.tri(V.lerp(pv, p, .1), V.lerp(pv, p, .95), [p[0] + sd[0] * w * s + b[0] * w * .35, p[1] - w * .28, p[2] + sd[2] * w * s + b[2] * w * .35], c, leafM);
       pv = p;
     }
   }
 }
 function trunk(g, x, z, r, h, S, R, o = {}) {
   const y0 = gH(x, z) - .3, sd = R() * 50, lx = (R() - .5) * .5, lz = (R() - .5) * .5, b0 = hex(S.bark[0]), b1 = hex(S.bark[1]), moss = hex('#3b531f'), ml = o.moss ?? .5;
+  // 板根直接沿用樹幹網格；不增加物件、碰撞或任何隨機取樣。
   g.grid(o.rows || 26, 20, (u, v) => {
-    const a = v * TAU, y = Math.pow(u, 1.5) * h, fl = 1 + .9 * Math.exp(-y * 2.2) * (1 + .55 * Math.sin(a * 5 + sd)), rr = r * (1 - u * .35) * fl * (1 + .13 * (noise(Math.cos(a) * 3 + sd, y * .9, Math.sin(a) * 3) - .5) + .05 * Math.sin(a * 11 + noise(y * 2, sd) * 4));
+    const a = v * TAU, y = Math.pow(u, 1.5) * h, root = Math.pow(.5 + .5 * Math.sin(a * 5 + sd), 3), fl = 1 + Math.exp(-y * 2.2) * (.38 + 1.01 * root), grain = Math.sin(a * 11 + .28 * Math.sin(y * 1.8 + sd)), rr = r * (1 - u * .35) * fl * (1 + .13 * (noise(Math.cos(a) * 3 + sd, y * .9, Math.sin(a) * 3) - .5) + .05 * grain);
     return [x + Math.cos(a) * rr + lx * u * u * 2, y0 + y, z + Math.sin(a) * rr + lz * u * u * 2];
-  }, (p, u, v) => { const n = noise(p[0] * 5, p[1] * 1.6, p[2] * 5), c = c3(b0, b1, n); return c3(c, moss, sstep(.5, .75, noise(p[0] * 2.3 + 5, p[1] * 1.3, p[2] * 2.3) + ml * .35 * Math.exp(-(p[1] - y0) * .5)) * ml * 1.3); }, [.1, 1.25, 11, .001], true);
+  }, (p, u, v) => {
+    const y = p[1] - y0, a = v * TAU, n = noise(p[0] * 5, p[1] * 1.6, p[2] * 5), fissure = Math.pow(.5 + .5 * Math.sin(a * 11 + .28 * Math.sin(y * 1.8 + sd)), 6), c = V.mul(c3(b0, b1, n * .7 + fissure * .3), 1 - fissure * .24 - .14 * Math.exp(-y * 1.8));
+    const patch = noise(p[0] * 2.3 + 5, p[1] * 1.3, p[2] * 2.3), wet = sstep(.5, .75, patch + ml * .35 * Math.exp(-y * .5));
+    return c3(c, V.mul(moss, .8 + patch * .4), Math.min(.88, wet * ml * 1.3));
+  }, [.08, 1.15, 13, .001], true);
   return { x, z, r, y0, lx, lz, h };
 }
 const FACT = {};
@@ -163,11 +187,11 @@ function buildArena(E) {
   g.grid(120, 60, (u, v) => { const x = (u - .5) * 44, a = v * TAU, rr = r * (1 + .07 * (noise(x * .7, Math.cos(a) * 3, Math.sin(a) * 3) - .5) + .02 * Math.sin(a * 26 + noise(x * .8, 3) * 5)); return [x, Math.sin(a) * rr - r, Math.cos(a) * rr * 1.25]; }, p => c3(c3(hex('#7d6448'), hex('#3f2f20'), noise(p[0] * .8, p[1] * 5, p[2] * 5)), hex('#2e3a1c'), sstep(.5, .72, noise(p[0] * .45, 8, p[2] * .9)) * sstep(-1.6, -.3, p[1])), [.12, 1.25, 4.5, .003], true);
   for (let i = 0; i < 26; i++) { const a = -2.6 + i / 25 * 2.1 + R() * .05, d = 26 + R() * 26, x = Math.cos(a) * d * 1.4, z = Math.sin(a) * d, w = 1.2 + R() * 1.8; g.tube({ path: [[x, -16, z, w * 1.3, w * 1.3], [x + R(), 8, z, w, w], [x + R() * 2, 34, z, w * .8, w * .8]], rows: 10, cols: 12, col: hex(S.bark[i % 2]), mat: [.05, 1, 1.6, .001] }); }
   g.grid(20, 30, (u, v) => { const x = (v - .5) * 150, z = 16 - u * 80; return [x, -9 + noise(x * .1, 1, z * .1) * 3, z]; }, p => c3(hex('#4a3a1e'), hex('#38521c'), noise(p[0] * .3, 2, p[2] * .3)), [.05, 1, 2, 0]);
-  for (let i = 0; i < 34; i++) fern(lf, (R() - .5) * 60, -7.5, -6 - R() * 22, 4 + R() * 3, R, [cols[0], cols[1]], 8);
+  for (let i = 0; i < 34; i++) fern(lf, (R() - .5) * 60, -7.5, -6 - R() * 22, 4 + R() * 3, R, [cols[0], cols[1]], 8, true);
   for (let i = 0; i < 500; i++) { const x = (R() - .5) * 90, z = -10 - R() * 34; leafCard(lf, [x, 9 + R() * 16, z], [R() - .5, -.2, R() - .5], [0, 1, 0], 2 + R() * 2, .8, cols[i % 3]); }
   for (let i = 0; i < 26; i++) { const x = (R() - .5) * 34; if (Math.abs(x) < 8) continue; g.ball([x, .02, (R() - .3) * 2.5], [.4 + R() * .3, .07, .4], c3(hex('#c78f46'), hex('#ead6a8'), R()), [.2, .4, 8, 0], 8, 12); }
   const items = [{ mesh: E.mesh(g), m: M.id() }, { mesh: E.mesh(lf), m: M.id() }];
-  return { items, env: { L: [-.35, 1, .55], LC: [2.5, 2.25, 1.75], sky: [.4, .48, .46], gnd: [.13, .13, .07], fog: [.13, .19, .12], fogD: .016, bgTop: [.36, .45, .28], amb: .85, box: 3 } };
+  return { items, env: { L: [-.35, 1, .55], LC: [2.5, 2.25, 1.75], sky: [.4, .48, .46], gnd: [.13, .13, .07], fog: [.075, .108, .072], focusFog: true, fogD: .033, bgTop: [.36, .45, .28], amb: .85, box: 3 } };
 }
 // ── 飼育箱剖面 ──
 function buildTank(E, mode) {

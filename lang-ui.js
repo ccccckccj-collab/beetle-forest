@@ -1042,6 +1042,12 @@ Firebase 還沒啟用電子郵件登入|Email sign-in is not enabled in Firebase
 角幅遺傳 {0} mm|carries horn width {0} mm|角幅の遺伝 {0} mm
 角幅約 {0} mm|Horn width about {0} mm|角幅 約{0} mm
 羽化失敗機率 {0}%|{0}% chance to die at emergence|羽化失敗の確率 {0}%
+預估體長 {0} mm，羽化失敗機率 {1}%。|Expected length {0} mm, {1}% chance to die at emergence.|予想体長 {0} mm、羽化失敗の確率 {1}%。
+{0}羽化失敗，沒有撐過來。體長 {1} mm，失敗機率 {2}%。|{0} died while emerging. Length {1} mm, {2}% failure chance.|{0}は羽化に失敗し、助かりませんでした。体長 {1} mm、失敗確率 {2}%。
+BE-KUWA 紀錄最大 184.3 mm，遊戲的飼育上限是 190.0 mm。雄蟲 180 mm 以上羽化容易失敗，機率 30% 到 90%，越長越高。|The BE-KUWA record is 184.3 mm; the game's rearing limit is 190.0 mm. Males of 180 mm or more often die at emergence: 30% to 90%, rising with length.|BE-KUWAの記録は最大184.3 mm、ゲームの飼育上限は190.0 mmです。180 mm以上のオスは羽化に失敗しやすく、確率は30〜90%で、長いほど高くなります。
+收到官方贈送的{0}，已放進飼育架|Official gift received: {0}. It's on your rearing shelf|公式からの贈り物：{0}。飼育棚に入れました
+收到官方贈送的{0}|Official gift received: {0}|公式からの贈り物：{0}
+官方贈送|Official gift|公式プレゼント
 {0}羽化失敗，沒有撐過來。角幅 {1} mm，失敗機率 {2}%。|{0} died while emerging. Horn width {1} mm, {2}% failure chance.|{0}は羽化に失敗し、助かりませんでした。角幅 {1} mm、失敗確率 {2}%。
 檸檬血統 S 級|Lemon line, grade S|レモン血統 S級
 檸檬血統 A 級|Lemon line, grade A|レモン血統 A級

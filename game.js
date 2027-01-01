@@ -740,7 +740,7 @@ async function ticks() {
 }
 const give = (d, k, n) => { d.st[k] = n; (d.st.fr ||= {})[k] = 1; };
 const gain = s => { if (!s.st.lock) s.en = Math.min(3, s.en + 1); }; // st.lock：還有幾回合不能增加鬥志
-const base = a => (a.st.weak ? .5 : 1) * a.atk * (1 + Math.min(.15, (a.b.win || 0) * .015));
+const base = a => (a.st.weak ? .5 : 1) * a.atk; // 勝場數不影響傷害（v54 移除）
 const bR = (a, b) => B.rg ? a + (b - a) * B.rg() : rnd(a, b); // 線上對戰用雙方共同的亂數，兩邊算出來才會一樣
 function dmg(d, v) { if (d.st.eva) { d.st.eva = 0; fx('evade'); toast(`${d.D.zh}閃開了`, 1200); return 0; } if (d.st.guard) { fx('guard'); v *= .5; d.st.guard = 0; } v = Math.max(1, Math.round(v)); d.hp = Math.max(0, d.hp - v); const u = B.sum ||= { n: 0, d: [0, 0], m: [0, 0], sp: [0, 0] }, k = d.foe ? 0 : 1; u.d[k] += v; u.m[k] = Math.max(u.m[k], v); hud(); return v; }
 function impact(d, k = 1) { B.shake = .35 * k; sound.hit(Math.min(1.2, k)); d.pose.flash = .5; const c = [d.x * 1.2, 1, 0]; for (let i = 0; i < 22 * k; i++) B.pts.push({ p: [...c], v: [rnd(-4, 4), rnd(1, 7), rnd(-1, 5)], l: 1, c: pick([[.9, .6, .25], [.6, .4, .2], [1, .85, .5]]) }); }
@@ -1023,14 +1023,14 @@ const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), ni
 const vOK = (sp, v) => !v || (v == 'blue' && HERC.includes(sp)) || isLn(sp, v) || (sp == 'trot' && ['red', 'blu', 'pur'].includes(v));
 function foeOf(t, old) { // r：對戰規則版本，即時對戰兩邊必須相同；old 是排行榜上登錄的資料，舊的也能用
   // 對手送來的資料一律檢查，體長不能超過該種上限
-  const q = JSON.parse(t), sp = String(q.sp); if (![6, 7].includes(q.r) && !(old && [2, 3, 4, 5].includes(q.r))) throw 'OLD'; if (!LADDER.includes(sp) || !vOK(sp, q.v)) throw 0; const b = { sp, sex: 'm', st: 'adult', size: +q.size, win: clamp(Math.floor(+q.win) || 0, 0, 999) }; if (q.v) b.v = q.v; if (b.v == 'bull') b.hg = Number.isFinite(q.hg) ? clamp(q.hg) : .3; const [lo, hi] = rng_(b); if (!(b.size > 0)) throw 0; b.size = clamp(b.size, lo * .8, hi); for (const k of ['hr', 'ar']) b[k] = Number.isFinite(q[k]) ? clamp(q[k]) : .5; if (Number.isFinite(q.h0)) b.h0 = clamp(q.h0); return { b, n: String(q.n || '').slice(0, 12) };
+  const q = JSON.parse(t), sp = String(q.sp); if (![8, 9].includes(q.r) && !(old && q.r >= 2 && q.r <= 7)) throw 'OLD'; if (!LADDER.includes(sp) || !vOK(sp, q.v)) throw 0; const b = { sp, sex: 'm', st: 'adult', size: +q.size, win: clamp(Math.floor(+q.win) || 0, 0, 999) }; if (q.v) b.v = q.v; if (b.v == 'bull') b.hg = Number.isFinite(q.hg) ? clamp(q.hg) : .3; const [lo, hi] = rng_(b); if (!(b.size > 0)) throw 0; b.size = clamp(b.size, lo * .8, hi); for (const k of ['hr', 'ar']) b[k] = Number.isFinite(q[k]) ? clamp(q[k]) : .5; if (Number.isFinite(q.h0)) b.h0 = clamp(q.h0); return { b, n: String(q.n || '').slice(0, 12) };
 }
 let mt = 0;
 async function goPvp() {
   if (!Net.on) { dialog('<h2>線上對戰</h2><p>線上服務還沒開通，暫時不能配對。</p>', [['關閉', 0]]); return; }
   if (!Net.me()) { if (await dialog('<h2>線上對戰</h2><p>要先登入帳號，才能和其他玩家配對。</p>', [['登入或註冊', 1], ['取消', 0, 'b2']])) show('set'); return; }
   const me = fCur(); if (!me || noFood(me)) return;
-  const my = JSON.stringify({ n: nick().slice(0, 12), sp: me.sp, ...(me.v ? { v: me.v } : {}), size: mm1(me.size), win: me.win || 0, ...(isBull(me) ? { hg: me.hg } : {}), hr: me.hr ?? .5, ar: me.ar ?? .5, ...(me.h0 && ODO.includes(me.sp) ? { h0: me.h0 } : {}), r: 6 }), id = ++mt, t0 = Date.now(); let R = null, bad = '';
+  const my = JSON.stringify({ n: nick().slice(0, 12), sp: me.sp, ...(me.v ? { v: me.v } : {}), size: mm1(me.size), win: me.win || 0, ...(isBull(me) ? { hg: me.hg } : {}), hr: me.hr ?? .5, ar: me.ar ?? .5, ...(me.h0 && ODO.includes(me.sp) ? { h0: me.h0 } : {}), r: 8 }), id = ++mt, t0 = Date.now(); let R = null, bad = '';
   const box = dialog(`<h2>尋找對手中</h2><p id="mtT">已等 0 秒</p><p class="sm">先找綜合戰力接近的玩家，等久了會放寬範圍。</p>`, [['取消配對', 0, 'b2']]); box.then(() => { if (mt == id) mt++; });
   const iv = setInterval(() => { const e = $('mtT'); if (mt == id && e) e.textContent = `已等 ${Math.floor((Date.now() - t0) / 1000)} 秒`; }, 1000);
   try { R = await Net.match(my, power(me), () => mt == id); } catch (e) { bad = netMsg(e); } clearInterval(iv);
@@ -1108,7 +1108,7 @@ async function startRank(k) {
   if (!Net.on || !Net.me() || RQ.run) return; const me = fCur(); if (!me || noFood(me)) return; if (clBad) { toast('雲端有另一台裝置的進度，請到設定選擇要用哪一份'); return; } RQ.run = 1; let R = null;
   try {
     toast(S.rkq?.d != null ? '正在送出上一場的結果…' : '正在找對手…', 2500); await Net.clock(); await rkFlush(); const sid = sidOf(Net.now()); if (sidEnd(sid) - Net.now() < 3e5) { toast('賽季即將結算，最後 5 分鐘不能開打', 4000); return; }
-    const e = await rkMine(k, sid), my = payOf(me, { r: 7, s: e.s }); let O = null;
+    const e = await rkMine(k, sid), my = payOf(me, { r: 9, s: e.s }); let O = null;
     if (k == 'man') { const id = ++mt, t0 = Date.now(), W = 15, box = dialog(`<h2>尋找對手中</h2><p id="mtT">已等 0 秒</p><p class="sm">先找正在線上的玩家，${W} 秒內沒有人就由電腦操作的甲蟲應戰。</p>`, [['取消配對', 0, 'b2']]); let stop = 0; box.then(() => { stop = 1; }); const iv = setInterval(() => { const x = $('mtT'); if (x) x.textContent = `已等 ${Math.floor((Date.now() - t0) / 1000)} 秒`; }, 1000);
       try { R = await Net.match(my, e.s + 2000, () => !stop && Date.now() - t0 < W * 1000); } catch (x) { if (x.code == 'OUT') { clearInterval(iv); $('dlg').hidden = true; throw x; } } clearInterval(iv); if (stop) { if (R) Net.leave(R); return; } $('dlg').hidden = true; if (R) try { O = { ...foeOf(R.o), s: clamp(+JSON.parse(R.o).s || 0, 0, 1e6) }; } catch (x) { Net.leave(R); R = null; } }
     O ||= await rkFoe(k, sid, e.s); const pt = rkPts(e.s, O.s), z = { n: nick().slice(0, 12) || '-', p: my, s: Math.max(0, e.s - pt.lose), w: e.w || 0, l: (e.l || 0) + 1, t: SVT, ...(e.ps ? { ps: e.ps } : {}) }; let r; try { r = await Net.put(rkP(k, sid), z); } catch (x) { if (R) Net.leave(R); throw x; }

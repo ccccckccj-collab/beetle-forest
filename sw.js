@@ -1,5 +1,5 @@
 // 離線快取：有網路時拿最新版，沒網路時用存好的版本
-const CACHE = 'beetle-forest-v53';
+const CACHE = 'beetle-forest-v54';
 const FILES = ['./', 'index.html', 'engine.js', 'beetles.js', 'beetles2.js', 'beetles3.js', 'beetles4.js', 'beetles5.js', 'beetles6.js', 'beetles7.js', 'beetles8.js', 'beetles9.js', 'beetles10.js', 'beetles11.js', 'beetles12.js', 'specimen-data.js', 'specimen.js', 'world.js', 'data.js', 'music.js', 'sfx.js', 'i18n.js', 'lang-ui.js', 'lang-sp.js', 'net.js', 'game.js', 'pwa.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n != CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())));

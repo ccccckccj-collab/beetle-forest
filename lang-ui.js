@@ -913,6 +913,8 @@ Firebase 還沒啟用電子郵件登入|Email sign-in is not enabled in Firebase
 {0} {1} 回合內持續恢復，並免疫負面效果|{0} heals and ignores harmful effects for {1} turns|{0}は{1}ターン回復し、悪い効果を受けません
 {0}吸取了 {1} 點體力|{0} absorbed {1} health|{0}が体力を{1}吸い取りました
 {0}恢復了全部體力|{0} recovered all health|{0}の体力が全回復しました
+{0}回復了 {1} 點體力|{0} restored {1} health|{0}が体力を{1}回復しました
+{0} {1} 回合內免疫負面效果|{0} ignores harmful effects for {1} turns|{0}は{1}ターン悪い効果を受けません
 {0}免疫了負面效果|{0} ignored the harmful effect|{0}は悪い効果を受けませんでした
 封必殺 {0} 回合|No special: {0}|必殺技封じ あと{0}
 鬥志不減 {0} 回合|Spirit kept: {0}|闘志維持 あと{0}
@@ -1187,6 +1189,8 @@ Firebase 還沒啟用電子郵件登入|Email sign-in is not enabled in Firebase
 選擇蟲種|Choose a species|種類を選ぶ
 全部蟲種（{0} 隻）|All species ({0})|すべての種類（{0}匹）
 {0}・戰力 {1}・{2} 隻|{0} · rating {1} · {2} owned|{0}・戦力{1}・{2}匹
+每場的時間、對手、勝負、積分和雙方甲蟲數值會記錄 60 天，供官方查核。|Each match's time, opponent, result, points and both beetles' stats are logged for 60 days for official review.|各試合の時刻・相手・勝敗・ポイント・両者の能力値は、公式確認のため60日間記録されます。
+上一場的結果被伺服器拒絕，沒有計分|The server rejected the last result, so no points were given|前の試合の結果がサーバーに拒否され、ポイントは付きませんでした
 一擊決勝|One-hit finish|一撃決着
 對手陷進地面，爬不起來了|The rival is stuck in the ground and cannot get up|相手は地面にめり込んで動けない
 開戰！|Fight!|いざ勝負！

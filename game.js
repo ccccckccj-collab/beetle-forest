@@ -653,7 +653,7 @@ const mm1 = x => Math.round(Math.round(x * 1000) / 100) / 10; // 能力只看到
 const RKM = { N: [.56, .57], R: [.81, .75] };
 const stat = b => { const [mh, ma] = RKM[SP[b.sp].rk] || [1, 1], g = grpOf(b.sp), [lo, hi] = GRR[g], k = .85 + .3 * clamp(isBull(b) ? (hwOf(b) - HW0) / (HW1 - HW0) : (mm1(b.size) - lo) / (hi - lo)), f = v => 1 + .3 * (clamp(v ?? .5) * 2 - 1); return { hp: Math.round(REF[g][0] * k * f(b.hr) * mh), atk: Math.round(REF[g][1] * k * f(b.ar) * ma) }; };
 // 綜合戰力 0–100：生命 × 攻擊佔 80 分，必殺技（總倍率加上附帶效果）佔 8–20 分
-const SKW = { lock: .5, weak: .6, bleed: .5, mute: .6, keep: .6, regen: .6, free: .6, flo: .8, full: .4, guard: .3, eva: .3, reveal: .2, seal: .3, drain: .4, spw: .4, sap: .3, ko: 1.5, rev: .3 }, skR = sp => { const K = SP[sp].sk, n = K.hits || 1; let v = K.mul * n * (K.crit ? 3 : 1) + (K.free ? K.mul * 4 : 0) + (K.heal || 0) * 1.5 + (K.suck ? .8 : 0) - (K.self || 0) * 2; for (const k in SKW) if (K[k] != null) v += SKW[k]; return v; };
+const SKW = { lock: .5, weak: .6, bleed: .5, mute: .6, keep: .6, regen: .6, free: .6, imm: .45, healMiss: .35, flo: .8, full: .4, guard: .3, eva: .3, reveal: .2, seal: .3, drain: .4, spw: .4, sap: .3, ko: .8, rev: .3 }, skR = sp => { const K = SP[sp].sk, n = K.hits || 1; let v = K.mul * n * (K.crit ? 3 : 1) + (K.a == 'javelin' ? K.mul * 4 : 0) + (K.heal || 0) * 1.5 + (K.healMiss || 0) * 1.5 + (K.suck || K.suckPct ? .8 : 0) - (K.self || 0) * 2; for (const k in SKW) if (K[k] != null) v += SKW[k]; return v; };
 const SKV = {}; { const A = Object.keys(SP).map(k => [k, skR(k)]), lo = Math.min(...A.map(q => q[1])), hi = Math.max(...A.map(q => q[1])); for (const [k, v] of A) SKV[k] = 8 + 12 * (v - lo) / (hi - lo); }
 const PMAX = Math.max(...Object.values(REF).map(q => q[0] * q[1])) * Math.pow(1.15 * 1.2, 2), power = b => { const q = stat(b); return Math.min(100, Math.round(80 * Math.sqrt(q.hp * q.atk / PMAX) + SKV[b.sp])); };
 // 雄成蟲與雄標本才有戰鬥能力；沒有天生數值的舊個體在這裡補上，之後固定不變
@@ -991,15 +991,16 @@ async function special(a, d) {
       const y2 = p.y; await anim(480, t => { p.y = y2 * (1 - S2(t)); p.pitch = -.15 * (1 - t); p.mand = mix(.6, .12, t); }); p.wing = 0; for (let i = 0; i < 24; i++) { const g = FX.at(d), h = FX.at(a); FX.add({ p: [g[0] + rnd(-.7, .7), rnd(.3, 1.5), rnd(-.7, .7)], v: [(h[0] - g[0]) * 1.4, rnd(1.2, 3), 0], c: pick(['#ff3d3d', '#ff8a7a']), t: .72, s: rnd(.2, .4), g: 4 }); } await anim(560, t => { p.flash = .3 * Math.sin(t * Math.PI); }); p.flash = 0; await anim(280, t => { q.pitch = Math.PI * (1 - t); q.y = .7 * Math.sin(t * Math.PI); }); q.pitch = 0; break; }
     case 'whirl': await dash(2.3); p.mand = -.12; hit(1.2); q.splay = .5; await anim(1100, t => { const w = 2.5 * TAU * t * t; p.yaw = w; q.x = 1 + (1 - Math.cos(w)) * 1.6; q.z = Math.sin(w) * 2.6; q.y = .8 * Math.min(1, t * 2); q.yaw = w; B.shake = .06 * t; }); p.yaw = 0; q.yaw = 0; q.z = 0; q.x = 1; p.mand = .5; await toss(2.6, 1.5, 3.4, 640); break;
   }
-  if (K.heal == 1 && a.hp < a.max) { FX.th = 'leaf'; for (let i = 0; i < 3; i++) FX.ring([a.x * (a.home - p.x), .1 + i * .7, p.z], 2.4, .7, 1.1, 0); FX.burst(FX.at(a), 30, 1); toast(`${a.D.zh}恢復了全部體力`, 2200); }
+  if ((K.heal == 1 || K.healMiss) && a.hp < a.max) { FX.th = 'leaf'; for (let i = 0; i < 3; i++) FX.ring([a.x * (a.home - p.x), .1 + i * .7, p.z], 2.4, .7, 1.1, 0); FX.burst(FX.at(a), 30, 1); if (K.healMiss) { const hv = Math.round((a.max - a.hp) * K.healMiss); a.hp = Math.min(a.max, a.hp + hv); toast(`${a.D.zh}回復了 ${hv} 點體力`, 2200); } else toast(`${a.D.zh}恢復了全部體力`, 2200); }
   if (K.heal) a.hp = Math.min(a.max, a.hp + a.max * K.heal); if (K.self) a.hp = Math.max(1, a.hp - a.max * K.self); if (K.guard) a.st.guard = 1; if (K.eva) a.st.eva = 1; const im = d.st.imm || d.st.free, bad = (k, m) => { if (!K[k] || d.hp <= 0 || im) return; give(d, k, K[k]); toast(m, 2200); };
   if (!im) { if (K.seal != null) d.st.seal = K.seal; if (K.drain && !d.st.keep) d.en = d.st.flo || 0; if (K.spw && d.hp > 0) { d.st.spw = K.spw; toast(`${d.D.zh}這場的必殺技傷害減少 25%`, 2200); } } else if (d.hp > 0 && (K.seal != null || K.drain || K.spw || K.lock || K.weak || K.bleed || K.mute || K.sap)) toast(`${d.D.zh}免疫了負面效果`, 2200);
   bad('lock', `${d.D.zh} ${K.lock} 回合內無法增加鬥志`); bad('weak', `${d.D.zh} ${K.weak} 回合內造成的傷害減半`); bad('bleed', `${d.D.zh}接下來 ${K.bleed} 回合會持續扣血`); bad('mute', `${d.D.zh} ${K.mute} 回合內不能使用必殺技`);
-  if (K.suck) { const v = Math.min(K.suck, d.hp); if (v > 0) { d.hp -= v; a.hp = Math.min(a.max, a.hp + v); const u = B.sum; u.d[a.foe ? 1 : 0] += v; const e = K.sap && !im && !d.st.keep ? Math.min(K.sap, Math.max(0, d.en - (d.st.flo || 0))) : 0; d.en -= e; if (!a.st.lock) a.en = Math.min(3, a.en + e); toast(e ? `${a.D.zh}吸取了 ${Math.round(v)} 點體力和 ${e} 格鬥志` : `${a.D.zh}吸取了 ${Math.round(v)} 點體力`, 2200); } }
+  if (K.suck || K.suckPct) { const v = Math.min(K.suckPct ? Math.round(d.max * K.suckPct) : K.suck, d.hp); if (v > 0) { d.hp -= v; a.hp = Math.min(a.max, a.hp + v); const u = B.sum; u.d[a.foe ? 1 : 0] += v; const e = K.sap && !im && !d.st.keep ? Math.min(K.sap, Math.max(0, d.en - (d.st.flo || 0))) : 0; d.en -= e; if (!a.st.lock) a.en = Math.min(3, a.en + e); toast(e ? `${a.D.zh}吸取了 ${Math.round(v)} 點體力和 ${e} 格鬥志` : `${a.D.zh}吸取了 ${Math.round(v)} 點體力`, 2200); } }
   if (K.free) { a.st.free = 1; for (const k of ['lock', 'weak', 'bleed', 'mute', 'spw']) a.st[k] = 0; a.st.seal = null; toast(`${a.D.zh}這場免疫所有負面效果`, 2200); }
+  if (K.imm) { give(a, 'imm', K.imm); for (const k of ['lock', 'weak', 'bleed', 'mute', 'spw']) a.st[k] = 0; a.st.seal = null; toast(`${a.D.zh} ${K.imm} 回合內免疫負面效果`, 2200); }
   if (K.keep && !a.st.kept) { a.st.kept = 1; give(a, 'keep', K.keep); toast(`${a.D.zh} ${K.keep} 回合內鬥志不會減少`, 2200); }
   if (K.regen) { give(a, 'regen', K.regen); give(a, 'imm', K.regen); for (const k of ['lock', 'weak', 'bleed', 'mute', 'spw']) a.st[k] = 0; a.st.seal = null; toast(`${a.D.zh} ${K.regen} 回合內持續恢復，並免疫負面效果`, 2200); }
-  if (K.ko && !B.rk) { const yes = bR(0, 1) < K.ko; if (yes && d.hp > 0) { d.hp = 0; hud(); say('一擊決勝', '對手陷進地面，爬不起來了', 1); B.shake = 1; fx('el', FX.th, 1.4, 1); await wait(1100); if (!B) return; say(''); } } if (K.reveal && B.pvp) a.en = a.st.lock ? 0 : 1; else if (K.reveal && !a.foe) a.st.reveal = 1; if (d.foe && !im && K.seal === B.next) B.next = null;
+  if (K.ko && !B.rk) { const kop = typeof K.ko == 'object' ? K.ko : { p: K.ko }, yes = bR(0, 1) < kop.p && (!kop.hp || d.hp <= d.max * kop.hp); if (yes && d.hp > 0) { d.hp = 0; hud(); say('一擊決勝', '對手陷進地面，爬不起來了', 1); B.shake = 1; fx('el', FX.th, 1.4, 1); await wait(1100); if (!B) return; say(''); } } if (K.reveal && B.pvp) a.en = a.st.lock ? 0 : 1; else if (K.reveal && !a.foe) a.st.reveal = 1; if (d.foe && !im && K.seal === B.next) B.next = null;
   p.wingT = 0; FX.end(); hud(); if (d.hp <= 0) await ko(a, d, 'end'); else await reset(a, d);
 }
 // 結算畫面：w 1 勝、0 敗、.5 平手、-1 中止；gain 是獎勵列，msg 是說明
@@ -1023,14 +1024,14 @@ const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), ni
 const vOK = (sp, v) => !v || (v == 'blue' && HERC.includes(sp)) || isLn(sp, v) || (sp == 'trot' && ['red', 'blu', 'pur'].includes(v));
 function foeOf(t, old) { // r：對戰規則版本，即時對戰兩邊必須相同；old 是排行榜上登錄的資料，舊的也能用
   // 對手送來的資料一律檢查，體長不能超過該種上限
-  const q = JSON.parse(t), sp = String(q.sp); if (![8, 9].includes(q.r) && !(old && q.r >= 2 && q.r <= 7)) throw 'OLD'; if (!LADDER.includes(sp) || !vOK(sp, q.v)) throw 0; const b = { sp, sex: 'm', st: 'adult', size: +q.size, win: clamp(Math.floor(+q.win) || 0, 0, 999) }; if (q.v) b.v = q.v; if (b.v == 'bull') b.hg = Number.isFinite(q.hg) ? clamp(q.hg) : .3; const [lo, hi] = rng_(b); if (!(b.size > 0)) throw 0; b.size = clamp(b.size, lo * .8, hi); for (const k of ['hr', 'ar']) b[k] = Number.isFinite(q[k]) ? clamp(q[k]) : .5; if (Number.isFinite(q.h0)) b.h0 = clamp(q.h0); return { b, n: String(q.n || '').slice(0, 12) };
+  const q = JSON.parse(t), sp = String(q.sp); if (![10, 11].includes(q.r) && !(old && q.r >= 2 && q.r <= 9)) throw 'OLD'; if (!LADDER.includes(sp) || !vOK(sp, q.v)) throw 0; const b = { sp, sex: 'm', st: 'adult', size: +q.size, win: clamp(Math.floor(+q.win) || 0, 0, 999) }; if (q.v) b.v = q.v; if (b.v == 'bull') b.hg = Number.isFinite(q.hg) ? clamp(q.hg) : .3; const [lo, hi] = rng_(b); if (!(b.size > 0)) throw 0; b.size = clamp(b.size, lo * .8, hi); for (const k of ['hr', 'ar']) b[k] = Number.isFinite(q[k]) ? clamp(q[k]) : .5; if (Number.isFinite(q.h0)) b.h0 = clamp(q.h0); return { b, n: String(q.n || '').slice(0, 12) };
 }
 let mt = 0;
 async function goPvp() {
   if (!Net.on) { dialog('<h2>線上對戰</h2><p>線上服務還沒開通，暫時不能配對。</p>', [['關閉', 0]]); return; }
   if (!Net.me()) { if (await dialog('<h2>線上對戰</h2><p>要先登入帳號，才能和其他玩家配對。</p>', [['登入或註冊', 1], ['取消', 0, 'b2']])) show('set'); return; }
   const me = fCur(); if (!me || noFood(me)) return;
-  const my = JSON.stringify({ n: nick().slice(0, 12), sp: me.sp, ...(me.v ? { v: me.v } : {}), size: mm1(me.size), win: me.win || 0, ...(isBull(me) ? { hg: me.hg } : {}), hr: me.hr ?? .5, ar: me.ar ?? .5, ...(me.h0 && ODO.includes(me.sp) ? { h0: me.h0 } : {}), r: 8 }), id = ++mt, t0 = Date.now(); let R = null, bad = '';
+  const my = JSON.stringify({ n: nick().slice(0, 12), sp: me.sp, ...(me.v ? { v: me.v } : {}), size: mm1(me.size), win: me.win || 0, ...(isBull(me) ? { hg: me.hg } : {}), hr: me.hr ?? .5, ar: me.ar ?? .5, ...(me.h0 && ODO.includes(me.sp) ? { h0: me.h0 } : {}), r: 10 }), id = ++mt, t0 = Date.now(); let R = null, bad = '';
   const box = dialog(`<h2>尋找對手中</h2><p id="mtT">已等 0 秒</p><p class="sm">先找綜合戰力接近的玩家，等久了會放寬範圍。</p>`, [['取消配對', 0, 'b2']]); box.then(() => { if (mt == id) mt++; });
   const iv = setInterval(() => { const e = $('mtT'); if (mt == id && e) e.textContent = `已等 ${Math.floor((Date.now() - t0) / 1000)} 秒`; }, 1000);
   try { R = await Net.match(my, power(me), () => mt == id); } catch (e) { bad = netMsg(e); } clearInterval(iv);
@@ -1076,11 +1077,30 @@ async function rkMine(k, sid) { // 這一季自己的紀錄；還沒打過就依
   return { s: 500, w: 0, l: 0, nw: 1 };
 }
 async function rkFlush() { // 把上一場的結果補送到伺服器；伺服器規定開打滿 15 秒才能加分
-  const q = S.rkq; if (!q || RQ.fl) return RQ.fl; if (q.d == null) { if (B?.rk) return; delete S.rkq; save(); toast('上一場排位賽中途離開，算輸', 4000); return; }
-  RQ.fl = (async () => { const e = await Net.get(rkP(q.k, q.sid)); if (!e || e.t !== q.t || sidOf(Net.now()) != q.sid) { delete S.rkq; save(); return; } const w = q.t + 15500 - Net.now(); if (w > 0) await Net.wait(Math.min(w, 16000)); await Net.put(rkP(q.k, q.sid), { ...e, s: q.d == 1 ? q.b + q.win : q.b, w: (e.w || 0) + (q.d == 1 ? 1 : 0), l: Math.max(0, (e.l || 0) - 1), t: SVT }); delete S.rkq; save(); })().finally(() => { RQ.fl = null; }); return RQ.fl;
+  const q = S.rkq; if (!q || RQ.fl) return RQ.fl; if (q.d == null) { if (B?.rk) return; rlEnd(q.lg, -1, Math.max(0, q.b - q.lose), q.b); delete S.rkq; save(); toast('上一場排位賽中途離開，算輸', 4000); return; }
+  RQ.fl = (async () => { const e = await Net.get(rkP(q.k, q.sid)); if (!e || e.t !== q.t || sidOf(Net.now()) != q.sid) { delete S.rkq; save(); return; } const w = q.t + 15500 - Net.now(); if (w > 0) await Net.wait(Math.min(w, 16000)); const o = { ...e, s: q.d == 1 ? q.b + q.win : q.b, w: (e.w || 0) + (q.d == 1 ? 1 : 0), l: Math.max(0, (e.l || 0) - 1), t: SVT }; delete o.b; try { await Net.put(rkP(q.k, q.sid), o); } catch (x) { if (x.code != 'DENY') throw x; await Net.wait(1500); try { await Net.put(rkP(q.k, q.sid), o); } catch (y) { if (y.code != 'DENY') throw y; toast('上一場的結果被伺服器拒絕，沒有計分', 5000); } } delete S.rkq; save(); })().finally(() => { RQ.fl = null; }); return RQ.fl;
 }
 const rkRe = () => { if (mode == 'fight' && fv && $('dlg').hidden && document.activeElement?.id != 'fk') { // 選單打開時不重畫
   const y = $('sheet').scrollTop, x = $('sheet').querySelector('.hs')?.scrollLeft; uiFight(); $('sheet').scrollTop = y; const h = $('sheet').querySelector('.hs'); if (h && x) h.scrollLeft = x; } };
+// ───── 逐場紀錄：rlog/玩家/日期/場次。開打先寫一筆，打完再補結果，兩段都只能寫一次；滿 60 天由連線的玩家順手清掉（rlx 是日期索引）
+const LOGD = 60, day8 = t => new Date(t + TZ8).toISOString().slice(0, 10).replace(/-/g, ''), tm6 = t => new Date(t + TZ8).toISOString().slice(11, 19).replace(/:/g, '');
+const rlB = s => ({ sp: s.b.sp, ...(s.b.v ? { v: s.b.v } : {}), mm: mm1(s.b.size), hp: s.max, atk: s.atk, pw: s.pw }), rlS = s => `${nm(s.b)} ${mm1(s.b.size)}mm 生命${s.max} 攻擊${s.atk} 戰力${s.pw}`;
+function rlOpen(k, sid, base, O, R, rt) {
+  const u = Net.me().uid, n = Net.now(), day = day8(n), id = `${tm6(n)}-${k}-${Math.random().toString(36).slice(2, 6).padEnd(4, '0')}`, ty = R ? '玩家即時' : O.bot ? '電腦' : '玩家登錄的甲蟲', on = String(O.n || '電腦').slice(0, 12), ou = O.u || R?.u || '';
+  (S.rlq ||= []).push({ u, day, id, o: { s: `${RKN[k]}｜賽前 ${base} 分｜對手 ${on}（${ty}，${O.s} 分）｜我方 ${rlS(B.me)}｜對手 ${rlS(B.op)}`.slice(0, 600), d: JSON.stringify({ k, sid, b: base, on, ...(ou ? { ou } : {}), os: O.s, ty: R ? 'pvp' : O.bot ? 'bot' : 'reg', rt, m: rlB(B.me), o: rlB(B.op) }) } });
+  S.rlq = S.rlq.slice(-30); save(); rlFlush(); return id;
+}
+function rlEnd(id, w, to, base, b, why) { // w：1 勝、0 敗、.5 同時倒下、-1 中途離開
+  const q = (S.rlq || []).find(x => x.id == id); if (!q || q.r) return; const d = to - base, n = b?.sum?.n || 0; q.r = { s: `${w == 1 ? '勝' : w == .5 ? '不計分' : '敗'}｜${d > 0 ? '+' : ''}${d} 分｜賽後 ${to} 分${b ? `｜${n} 回合｜剩餘生命 我方${Math.round(b.me.hp)} 對手${Math.round(b.op.hp)}` : ''}${w == -1 ? '｜中途離開' : why ? '｜' + why : ''}`, d: JSON.stringify({ w, d, e: to, n, ...(b ? { h: [Math.round(b.me.hp), Math.round(b.op.hp)] } : {}) }) }; save(); rlFlush();
+}
+let rlG = 0; async function rlFlush() { // 送不出去就留著下次再送；被規則拒絕就放棄，不影響對戰
+  if (rlG) { rlG = 2; return; } if (!Net.on || !Net.me()) return; rlG = 1; const u = Net.me().uid;
+  try { for (const q of [...(S.rlq || [])]) { if (q.u != u) continue; const p = `rlog/${u}/${q.day}/${q.id}`; try { if (!q.w) { await Net.put(p, { ...q.o, t: SVT }).catch(e => { if (e.code != 'DENY') throw e; }); q.w = 1; // 被拒絕多半是上次已寫入、還沒存到就關掉；接著補結果
+      delete q.o; save(); await Net.put(`rlx/${q.day}/${u}`, SVT).catch(() => { }); } if (q.r) { await Net.put(p + '/r', { ...q.r, t: SVT }); S.rlq = S.rlq.filter(x => x != q); save(); } } catch (e) { if (e.code != 'DENY') throw e; S.rlq = S.rlq.filter(x => x != q); save(); } } } catch (e) { } const again = rlG == 2; rlG = 0; if (again) rlFlush();
+}
+async function rlPurge() {
+  const lim = Net.now() - LOGD * 864e5, D = await Net.rlOld(day8(lim)); let n = 0; for (const day in D || {}) for (const u in D[day]) { if (!(D[day][u] < lim) || n++ > 40) continue; await Net.rm(`rlog/${u}/${day}`).catch(() => { }); await Net.rm(`rlx/${day}/${u}`).catch(() => { }); }
+}
 async function rkLoad(k, force) {
   if (!Net.on || !Net.me() || !k || RQ.busy || !force && RQ.at[k] > Date.now() - 45000) return; RQ.busy = 1; RQ.err = ''; rkRe();
   try { await Net.clock(); await rkFlush(); const sid = sidOf(Net.now()); if (sid != RQ.sid) { RQ.sid = sid; RQ.me = {}; RQ.L = {}; } RQ.me[k] = await rkMine(k, sid); RQ.L[k] = rkSort(await Net.rankTop(k, sid, 100), Net.now()).slice(0, 100); RQ.at[k] = Date.now(); } catch (e) { RQ.err = rkErr(e); } RQ.busy = 0; rkRe();
@@ -1096,7 +1116,7 @@ function rankUI(k, picker, me) {
 }
 const rkRule = () => dialog(`<h2>排位賽規則</h2><p class="sm">模擬對戰和手動對戰的積分、排行榜、獎勵分開計算。活體和標本都能上場。</p>
   <table class="rkt"><tr><th>牌位</th><th>分數</th><th>勝</th><th>敗</th><th>獎勵鑽石</th></tr>${RKT.map((t, i) => `<tr><td>${tierB(t[1])}</td><td>${sNum(t[1])}</td><td>+${RKW[i][0]}</td><td>−${RKW[i][1]}</td><td>${sNum(RKG[i])}</td></tr>`).reverse().join('')}</table>
-  <ul class="rku"><li>對手每高一階，贏的分數多 10%，輸的分數少 10%。</li><li>對手每低一階，輸的分數多 10%。</li><li>猜拳平手時，雙方各扣對方攻擊力 10% 的生命值。</li><li>一擊決勝的效果在排位賽無效，鬥志果凍等道具也不能用。</li><li>中途離開或自己斷線算輸；雙方同時倒下不計分。</li><li>找不到其他玩家時，由電腦對手或其他玩家登錄的甲蟲應戰。</li><li>精英每滿 7 天沒比賽扣 300 分，掉出精英就停止。</li><li>每月 1 日 00:00（台灣時間）結算，賽季最後 5 分鐘不能開打。</li><li>精英前 10 名另外獲得：第 1 名 3,000、第 2 名 2,500、第 3 名 2,000、第 4 到 10 名 1,500 鑽石。</li><li>換季後，4,000 分以上回到 4,000 分，其他人回到 500 分。</li><li>至少打一場才有獎勵。季前賽不發獎勵。</li></ul>`, [['知道了', 0]]);
+  <ul class="rku"><li>對手每高一階，贏的分數多 10%，輸的分數少 10%。</li><li>對手每低一階，輸的分數多 10%。</li><li>猜拳平手時，雙方各扣對方攻擊力 10% 的生命值。</li><li>一擊決勝的效果在排位賽無效，鬥志果凍等道具也不能用。</li><li>中途離開或自己斷線算輸；雙方同時倒下不計分。</li><li>找不到其他玩家時，由電腦對手或其他玩家登錄的甲蟲應戰。</li><li>精英每滿 7 天沒比賽扣 300 分，掉出精英就停止。</li><li>每月 1 日 00:00（台灣時間）結算，賽季最後 5 分鐘不能開打。</li><li>精英前 10 名另外獲得：第 1 名 3,000、第 2 名 2,500、第 3 名 2,000、第 4 到 10 名 1,500 鑽石。</li><li>換季後，4,000 分以上回到 4,000 分，其他人回到 500 分。</li><li>至少打一場才有獎勵。季前賽不發獎勵。</li><li>每場的時間、對手、勝負、積分和雙方甲蟲數值會記錄 60 天，供官方查核。</li></ul>`, [['知道了', 0]]);
 async function rkFoe(k, sid, s) { // 對手：分數接近的玩家登錄的甲蟲；人數太少時混入電腦對手
   let o = {}; try { o = { ...await Net.rankNear(k, sid, s, 1), ...await Net.rankNear(k, sid, s, 0) }; } catch (e) { }
   const C = rkSort(o, Net.now()).filter(q => q.u != Net.me().uid).map(q => { try { return { ...foeOf(q.p, 1), n: q.n || '甲蟲玩家', s: q.s, u: q.u }; } catch (e) { return null; } }).filter(Boolean).sort((a, b) => Math.abs(a.s - s) - Math.abs(b.s - s)).slice(0, 8), D = C.length > 1 ? C.filter(q => q.u != RQ.last[k]) : C;
@@ -1108,12 +1128,12 @@ async function startRank(k) {
   if (!Net.on || !Net.me() || RQ.run) return; const me = fCur(); if (!me || noFood(me)) return; if (clBad) { toast('雲端有另一台裝置的進度，請到設定選擇要用哪一份'); return; } RQ.run = 1; let R = null;
   try {
     toast(S.rkq?.d != null ? '正在送出上一場的結果…' : '正在找對手…', 2500); await Net.clock(); await rkFlush(); const sid = sidOf(Net.now()); if (sidEnd(sid) - Net.now() < 3e5) { toast('賽季即將結算，最後 5 分鐘不能開打', 4000); return; }
-    const e = await rkMine(k, sid), my = payOf(me, { r: 9, s: e.s }); let O = null;
+    const e = await rkMine(k, sid), my = payOf(me, { r: 11, s: e.s }); let O = null;
     if (k == 'man') { const id = ++mt, t0 = Date.now(), W = 15, box = dialog(`<h2>尋找對手中</h2><p id="mtT">已等 0 秒</p><p class="sm">先找正在線上的玩家，${W} 秒內沒有人就由電腦操作的甲蟲應戰。</p>`, [['取消配對', 0, 'b2']]); let stop = 0; box.then(() => { stop = 1; }); const iv = setInterval(() => { const x = $('mtT'); if (x) x.textContent = `已等 ${Math.floor((Date.now() - t0) / 1000)} 秒`; }, 1000);
       try { R = await Net.match(my, e.s + 2000, () => !stop && Date.now() - t0 < W * 1000); } catch (x) { if (x.code == 'OUT') { clearInterval(iv); $('dlg').hidden = true; throw x; } } clearInterval(iv); if (stop) { if (R) Net.leave(R); return; } $('dlg').hidden = true; if (R) try { O = { ...foeOf(R.o), s: clamp(+JSON.parse(R.o).s || 0, 0, 1e6) }; } catch (x) { Net.leave(R); R = null; } }
-    O ||= await rkFoe(k, sid, e.s); const pt = rkPts(e.s, O.s), z = { n: nick().slice(0, 12) || '-', p: my, s: Math.max(0, e.s - pt.lose), w: e.w || 0, l: (e.l || 0) + 1, t: SVT, ...(e.ps ? { ps: e.ps } : {}) }; let r; try { r = await Net.put(rkP(k, sid), z); } catch (x) { if (R) Net.leave(R); throw x; }
+    O ||= await rkFoe(k, sid, e.s); const pt = rkPts(e.s, O.s), z = { n: nick().slice(0, 12) || '-', p: my, s: Math.max(0, e.s - pt.lose), w: e.w || 0, l: (e.l || 0) + 1, t: SVT, ...(e.ps ? { ps: e.ps } : {}) }; let r; try { try { r = await Net.put(rkP(k, sid), { ...z, b: e.s }); } catch (x) { if (x.code != 'DENY') throw x; r = await Net.put(rkP(k, sid), z); } } catch (x) { if (R) Net.leave(R); throw x; } // 第二次是給還沒換新規則的資料庫
     S.rkq = { k, sid, t: r.t, b: e.s, win: pt.win, lose: e.s - z.s }; if (me.st) me.food -= 12; save(); RQ.at[k] = 0; FX.reset();
-    B = { rk: { ...pt, k0: k, base: e.s, os: O.s, bot: O.bot }, ...(R ? { pvp: R, n: 0 } : {}), real: me, spar: true, me: side(R ? foeOf(my).b : me, false), op: side(O.b, true), busy: true, shake: 0, t: 0, zoom: 1, pts: [] }; B.me.nick = nick().slice(0, 12); if (O.n) B.op.nick = O.n;
+    B = { rk: { ...pt, k0: k, base: e.s, os: O.s, bot: O.bot }, ...(R ? { pvp: R, n: 0 } : {}), real: me, spar: true, me: side(R ? foeOf(my).b : me, false), op: side(O.b, true), busy: true, shake: 0, t: 0, zoom: 1, pts: [] }; B.me.nick = nick().slice(0, 12); if (O.n) B.op.nick = O.n; S.rkq.lg = B.rk.lg = rlOpen(k, sid, e.s, O, R, r.t); save();
     fitScale(); mode = 'battle'; $('bat').hidden = false; $('sheet').hidden = $('nav').hidden = $('top').hidden = true; hud(); $('hands').hidden = true; tune(); intro();
   } catch (e) { toast(rkErr(e), 5000); } finally { RQ.run = 0; if (mode == 'fight') rkRe(); }
 }
@@ -1128,7 +1148,7 @@ function turnS() {
 }
 async function finishR(w, why = '', run) { // 1 贏、0 輸、.5 同時倒下
   const b = B, q = b.rk, quit = run && run == b.me; clearInterval(b.iv); if (b.pvp && !quit) Net.leave(b.pvp); if (!$('dlg').hidden) $('dlg').hidden = true; $('hands').hidden = true; say('');
-  if (S.rkq) { if (w == 0) delete S.rkq; else S.rkq.d = w; } if (w == 1) { if (b.real) b.real.win = (b.real.win || 0) + 1; cnt('win'); } save(); if (w > 0) rkFlush().catch(() => { });
+  rlEnd(q.lg, w, w == 1 ? q.base + q.win : w == 0 ? Math.max(0, q.base - q.lose) : q.base, q.base, b, quit ? '投降' : run ? '對手離開' : ''); if (S.rkq) { if (w == 0) delete S.rkq; else S.rkq.d = w; } if (w == 1) { if (b.real) b.real.win = (b.real.win || 0) + 1; cnt('win'); } save(); if (w > 0) rkFlush().catch(() => { });
   if (run) { say(quit ? '投降' : '對手逃走了'); await flee(run); if (B != b) return; say(''); } endMus(b, w);
   const to = w == 1 ? q.base + q.win : w == 0 ? Math.max(0, q.base - q.lose) : q.base, a = tierOf(q.base), c = tierOf(to), g = [`積分 ${w == .5 ? '不變' : (w ? '+' : '−') + sNum(Math.abs(to - q.base))}`, `現在 ${sNum(to)} 分，${RKT[c][0]}`]; if (q.k && w != .5 && (w == 1 ? q.win != RKW[a][0] : q.lose != RKW[a][1])) g.push(`對手${tierOf(q.os) > a ? '高' : '低'} ${Math.abs(tierOf(q.os) - a)} 階`);
   const r = await settle(b, w, why || (w == .5 ? '雙方同時倒下，不計分。' : ''), g, [['再打一場', 1], ['回擂台', 0, 'b2']], quit ? '投降' : c > a ? `晉升${RKT[c][0]}` : c < a ? `降為${RKT[c][0]}` : ''); RQ.at = {}; B = null; FX.reset(); show('fight'); if (r) startRank(q.k0);
@@ -1280,7 +1300,7 @@ async function giftCheck() { // 信箱或玩家編號有一個符合就發，每
   for (const g of GIFTS) { const i = g.mail.indexOf(hm), key = `${g.id}:${u.slice(0, 8)}`, F_ = S.gf || []; if (i < 0 && !g.uid.includes(hu) || F_.includes(key) || i >= 0 && F_.includes(`${g.id}-${i + 1}`)) continue; S.gf = [...F_, key]; S.gem = (S.gem || 0) + g.gem; logT(`收到贈送的 ${num(g.gem)} 鑽石`); save(); coinUI(); coinSnd(); toast(`收到贈送的 ${num(g.gem)} 鑽石`, 5000); }
 }
 async function settleAll(quiet) { if (Net.on && Net.me()) await giftCheck().catch(() => { }); if (!Net.on || !Net.me() || !mkN() && !onN()) return; setT = Date.now(); await Net.clock().catch(() => { }); await netSync(quiet); await mkSync(quiet); }
-async function rkBoot() { if (!Net.on || !Net.me()) return; await Net.clock().catch(() => { }); await rkFlush().catch(() => { }); await rkSettle(); }
+async function rkBoot() { if (!Net.on || !Net.me()) return; await Net.clock().catch(() => { }); await rkFlush().catch(() => { }); await rkSettle(); await rlFlush(); await rlPurge().catch(() => { }); }
 function mkAdopt(k, L) { // 伺服器上是自己得標或買下、本機卻沒有紀錄（存檔被還原、出價時斷線）：補扣款並補登，結標時照常領取
   const o = MK(), me = Net.me().uid; if (mkLk || clBad) return; for (const a of L) if (a && a.top?.u == me && !a.got && !o.B[a.id] && a.top.p <= (S.gem || 0)) { S.gem -= a.top.p; o.B[a.id] = { u: me, k, b: a.b, p: a.top.p, e: a.e }; logT(`補登${nm(a.b)}的出價，扣 ${num(a.top.p)} 鑽石`); save(); coinUI(); }
 }

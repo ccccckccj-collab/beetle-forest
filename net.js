@@ -35,6 +35,7 @@ const Net = (() => {
     mBid(id, name, p) { const k = Date.now().toString(36) + Math.random().toString(36).slice(2, 6).padEnd(4, '0'), o = { u: A.uid, n: name, p, t: { '.sv': 'timestamp' } }; return db('PATCH', `bid/${id}`, { top: { ...o, k }, [`h/${k}`]: o }); },
     // 排行榜
     rankTop: (k, s, c) => db('GET', `rank/${k}/${s}`, undefined, `&orderBy=%22s%22&limitToLast=${c}`), rankNear: (k, s, v, up) => db('GET', `rank/${k}/${s}`, undefined, `&orderBy=%22s%22&${up ? `startAt=${v}&limitToFirst` : `endAt=${v}&limitToLast`}=12`),
+    rlOld: d => db('GET', 'rlx', undefined, `&orderBy=%22%24key%22&endAt=%22${d}%22&limitToFirst=3`),
     // 配對：每個人都排進 queue；uid 較大的一方先把自己標成 x（不能再被別人選），再去認領 uid 較小的對手。規則保證 m 只能寫一次
     async match(pay, pw, live) {
       const ver = p => (/"r":(\d+)/.exec(p) || [])[1]; // 能力公式的版本不同就不配在一起
@@ -44,13 +45,13 @@ const Net = (() => {
           await wait(1600 + Math.random() * 900); if (!live()) break;
           try {
             await db('PUT', q + '/t', { '.sv': 'timestamp' }); const Q = await db('GET', 'queue') || {}, me = Q[u]; bad = 0; if (!me || !me.p) { await enter(); continue; }
-            if (me.m) { if (me.m != 'x') { const R = await db('GET', `rooms/${me.m}`).catch(() => null); if (R && R.a == u && R.pa === pay) { await db('DELETE', q); return { r: me.m, s: 'a', o: R.pb }; } } await db('DELETE', q); await enter(); continue; }
+            if (me.m) { if (me.m != 'x') { const R = await db('GET', `rooms/${me.m}`).catch(() => null); if (R && R.a == u && R.pa === pay) { await db('DELETE', q); return { r: me.m, s: 'a', o: R.pb, u: R.b }; } } await db('DELETE', q); await enter(); continue; }
             for (const k in Q) if (Q[k]?.t < me.t - 9e4) db('DELETE', `queue/${k}`).catch(() => { });
             const old = Date.now() - t0 > 12000, L = Object.entries(Q).filter(([k, v]) => k < u && v?.p && !v.m && ver(v.p) == ver(pay) && v.t > me.t - 15000 && (old || Math.max(v.pw, pw) / Math.min(v.pw, pw) < 1.3)).sort((a, b) => Math.abs(a[1].pw - pw) - Math.abs(b[1].pw - pw)); if (!L.length) continue;
             try { await db('PUT', q + '/m', 'x'); } catch (e) { continue; } // 剛好被別人選走，下一圈會看到房號
             const [k, v] = L[0], r = u.slice(0, 10) + Date.now().toString(36); let ok = false;
             try { await db('PUT', `rooms/${r}`, { a: k, b: u, pa: v.p, pb: pay, t: { '.sv': 'timestamp' } }); await db('PUT', `queue/${k}/m`, r); ok = true; } catch (e) { db('DELETE', `rooms/${r}`).catch(() => { }); }
-            await db('DELETE', q); if (ok) return { r, s: 'b', o: v.p }; await enter();
+            await db('DELETE', q); if (ok) return { r, s: 'b', o: v.p, u: k }; await enter();
           } catch (e) { if (e.code == 'OUT' || ++bad > 5) throw e; }
         }
       } catch (e) { db('DELETE', q).catch(() => { }); throw e; }

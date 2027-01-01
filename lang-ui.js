@@ -1184,6 +1184,9 @@ Firebase 還沒啟用電子郵件登入|Email sign-in is not enabled in Firebase
 這份獎勵已經領過了|This reward was already claimed|この報酬は受け取り済みです
 得到 {0} 鑽石|You got {0} diamonds|ダイヤを{0}個獲得
 排位賽獎勵：{0} 鑽石|Ranked reward: {0} diamonds|ランク戦の報酬：ダイヤ{0}個
+選擇蟲種|Choose a species|種類を選ぶ
+全部蟲種（{0} 隻）|All species ({0})|すべての種類（{0}匹）
+{0}・戰力 {1}・{2} 隻|{0} · rating {1} · {2} owned|{0}・戦力{1}・{2}匹
 一擊決勝|One-hit finish|一撃決着
 對手陷進地面，爬不起來了|The rival is stuck in the ground and cannot get up|相手は地面にめり込んで動けない
 開戰！|Fight!|いざ勝負！

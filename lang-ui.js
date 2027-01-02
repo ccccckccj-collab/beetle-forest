@@ -1332,4 +1332,31 @@ BE-KUWA 紀錄最大 184.3 mm，遊戲的飼育上限是 190.0 mm。雄蟲 180 m
 飼育架空位不夠，需要 {0} 格。可以先賣掉幾隻，或到「我的甲蟲」擴充|Not enough shelf space: {0} needed. Sell some, or expand in My beetles|飼育棚の空きが足りません（{0}枠必要）。売るか「マイ甲虫」で拡張してください
 今天還能零售 {0}／{1} 隻，批發不限數量。想拿更高的價錢，可以到市場的商店標案。|Retail left today: {0}/{1}. Bulk has no limit. For a better price, try the market's shop auctions.|今日の小売は残り{0}／{1}匹。卸売は無制限。もっと高く売りたいときは市場のショップ競売へ。
 信件|Mail|受信箱
+修正|Fix|修正
+甲蟲不見的問題|Missing beetles|甲虫がいなくなる問題
+蟄伏中的成蟲不會再因為太乾而死。有甲蟲離開時會跳出視窗說明原因，「我的甲蟲」新增飼育紀錄可以查。|Resting adults no longer die from dryness. When a beetle is lost, a window now tells you why, and My beetles has a rearing log.|休眠中の成虫が乾燥で死ななくなりました。甲虫がいなくなると理由が表示され、「マイ甲虫」の飼育記録で確認できます。
+另一個分頁有比較新的進度，重新載入中…|Another tab has newer progress. Reloading…|別のタブに新しい進行があります。再読み込み中…
+存檔寫不進這台裝置，請先到設定備份存檔，再清出瀏覽器空間|Could not save on this device. Back up your save in Settings, then free some browser space|この端末に保存できません。設定でバックアップしてから、ブラウザの空きを増やしてください
+太乾|too dry|乾燥
+太濕|too wet|過湿
+溫度不合|wrong temperature|温度が不適
+沒有食物|no food|エサ切れ
+照顧不足|poor care|世話不足
+{0}（{1}）沒有撐過來：{2}。|{0} ({1}) did not make it: {2}.|{0}（{1}）は死んでしまいました：{2}。
+沒有撐過來：{0}|Died: {0}|死亡：{0}
+羽化失敗：{0}|Failed to emerge: {0}|羽化失敗：{0}
+體長 {0} mm|length {0} mm|体長 {0} mm
+走完一生，做成標本|Lived its full life, now a specimen|寿命を全うし標本に
+拍賣賣出|Sold at auction|競売で売却
+批發賣出|Sold in bulk|卸売で売却
+零售賣出|Sold at retail|小売で売却
+上架到玩家市場|Listed on the player market|プレイヤー市場に出品
+有 {0} 隻沒有撐過來|{0} did not make it|{0}匹が死んでしまいました
+不想每天補水、換食物的話，可以打開「自動照顧」。離開的甲蟲都記在「我的甲蟲」最下面的飼育紀錄。|If you do not want to mist and feed every day, turn on Auto care. Lost beetles are listed in the rearing log at the bottom of My beetles.|毎日の霧吹きやエサ替えが大変なら「おまかせ世話」をオンに。いなくなった甲虫は「マイ甲虫」の一番下の飼育記録に残ります。
+打開自動照顧|Turn on auto care|おまかせ世話をオン
+飼育紀錄|Rearing log|飼育記録
+離開飼育架的甲蟲，最近 80 筆。v64 之後才開始記錄。|Beetles that left the shelf, last 80. Recorded from v64 on.|飼育棚を離れた甲虫、最新80件。v64から記録しています。
+還沒有紀錄。|No records yet.|まだ記録がありません。
+蟄伏中|Resting|休眠中
+{0} mm，戰力 {1}，{2} 隻要照顧|{0} mm, rating {1}, {2} need care|{0} mm、戦力 {1}、{2}匹が要世話
 `);

@@ -1369,4 +1369,10 @@ BE-KUWA 紀錄最大 184.3 mm，遊戲的飼育上限是 190.0 mm。雄蟲 180 m
 離開遊戲太久，這場算輸。|You were away too long. This counts as a loss.|長く離れていたため、この試合は負けです。
 手動對戰遇到真人時，5 秒內沒出拳會隨機出一拳；遇到電腦則算輸那一回合。|In manual battles against a real player, a random move is played if you do not choose within 5 seconds. Against the computer you lose that round.|手動対戦で相手がプレイヤーのとき、5秒以内に選ばないとランダムで手が出ます。相手がコンピューターならその回合は負けです。
 對手超過 25 秒沒有回應，算你贏。|If your opponent does not respond for over 25 seconds, you win.|相手が25秒以上応答しないと、あなたの勝ちです。
+再顯示 {0} 隻（還有 {1} 隻）|Show {0} more ({1} left)|あと{0}匹表示（残り{1}匹）
+存檔太大，雲端存不進去。請先賣掉一些標本或甲蟲|Your save is too large for the cloud. Sell some specimens or beetles first|セーブが大きすぎてクラウドに保存できません。標本か甲虫をいくつか売ってください
+自動整理|Auto arrange|自動で整理
+同一種放在一起，由大到小排好了|Grouped by species, largest first|種ごとに大きい順で並べました
+共 {0} 件，點一下看完整標籤，上方會換成那一隻。同一種放在一起，由大到小。|{0} in total. Tap one to read its full label and show it above. Grouped by species, largest first.|全{0}点。タップでラベルを表示し、上の展示も切り替わります。種ごとに大きい順です。
+拖曳標本到想放的格子，或先點一隻、再點要放的位置。有新標本或賣出標本時，會自動重新整理。|Drag a specimen to a cell, or tap one and then tap where it goes. Specimens are arranged again when one is added or sold.|標本をドラッグするか、標本をタップしてから置く場所をタップ。標本が増えたり売れたりすると自動で並べ直します。
 `);

@@ -216,8 +216,8 @@ function lifeDlg() {
 let bf = 'all';
 function uiBugs() {
   const A = S.bugs, F_ = A.filter(b => bf == 'all' || SP[b.sp].fam == bf), L = F_.filter(RF[rf][1]); head('我的甲蟲', `飼育架 ${A.length}／${slots()}`, 1); if (L.length && !L.some(b => b.i == sel)) sel = L[0].i; const c = L.find(b => b.i == sel), mate = c?.st == 'adult' && adults(o => o.sp == c.sp && o.sex != c.sex).length;
-  $('sheet').innerHTML = `${tabsH([['all', '全部'], ['兜蟲', '兜蟲'], ['鍬形蟲', '鍬形蟲'], ['金龜', '金龜']], bf, 'bf')}<div class="seg" style="margin:0 0 10px">${Object.entries(RF).map(([k, r]) => `<button data-rf="${k}" class="${rf == k ? 'on' : ''}" style="padding:0 2px">${r[0]} ${F_.filter(r[1]).length}</button>`).join('')}</div>${L.length ? `<div class="hs rack">${L.map(o => `<button class="card ${o == c ? 'on' : ''}" data-b="${o.i}" aria-pressed="${o == c}">${o.st == 'adult' || o.st == 'dorm' ? thumb(vk(o), o.sex) : rkB(o.sp) + stagePic(o.st)}<b>${nm(o)}</b><span>${label(o)}<br>${o.hp < 40 ? '<b class="wn">虛弱</b>' : o.food < 15 && (isL(o.st) || o.st == 'adult') ? '<b class="wn">餓了</b>' : o.st == 'dorm' ? '<b class="gn">蟄伏中</b>' : canF(o) ? `<b class="gn">${pwS(o)}</b>` : genL(o)}</span></button>`).join('')}</div>` : `<p class="sm" style="margin:6px 0">${A.length ? '這一類目前沒有。' : '飼育架是空的。到森林裡找成蟲或幼蟲，帶回來就能開始養。'}</p>`}
-  <div class="row" style="margin-top:12px"><button class="btn b2" data-a="sprayall" ${A.length ? '' : 'disabled'}>全部噴水</button><button class="btn b2" data-a="feedall" ${A.length ? '' : 'disabled'}>全部餵食</button><button class="btn b2" data-a="slots">擴充格數</button></div><div class="row" style="margin-top:8px"><button class="btn b2" data-a="blog">飼育紀錄</button><button class="btn b2" data-a="auto2">自動照顧：${S.auto ? '開' : '關'}</button></div>
+  $('sheet').innerHTML = `${tabsH([['all', '全部'], ['兜蟲', '兜蟲'], ['鍬形蟲', '鍬形蟲'], ['金龜', '金龜']], bf, 'bf')}<div class="row" style="margin:0 0 10px"><button class="btn b2" data-a="sprayall" ${A.length ? '' : 'disabled'}>全部噴水</button><button class="btn b2" data-a="feedall" ${A.length ? '' : 'disabled'}>全部餵食</button></div><div class="seg" style="margin:0 0 10px">${Object.entries(RF).map(([k, r]) => `<button data-rf="${k}" class="${rf == k ? 'on' : ''}" style="padding:0 2px">${r[0]} ${F_.filter(r[1]).length}</button>`).join('')}</div>${L.length ? `<div class="hs rack">${L.map(o => `<button class="card ${o == c ? 'on' : ''}" data-b="${o.i}" aria-pressed="${o == c}">${o.st == 'adult' || o.st == 'dorm' ? thumb(vk(o), o.sex) : rkB(o.sp) + stagePic(o.st)}<b>${nm(o)}</b><span>${label(o)}<br>${o.hp < 40 ? '<b class="wn">虛弱</b>' : o.food < 15 && (isL(o.st) || o.st == 'adult') ? '<b class="wn">餓了</b>' : o.st == 'dorm' ? '<b class="gn">蟄伏中</b>' : canF(o) ? `<b class="gn">${pwS(o)}</b>` : genL(o)}</span></button>`).join('')}</div>` : `<p class="sm" style="margin:6px 0">${A.length ? '這一類目前沒有。' : '飼育架是空的。到森林裡找成蟲或幼蟲，帶回來就能開始養。'}</p>`}
+  <div class="row" style="margin-top:12px"><button class="btn b2" data-a="slots">擴充格數</button><button class="btn b2" data-a="blog">飼育紀錄</button><button class="btn b2" data-a="auto2">自動照顧：${S.auto ? '開' : '關'}</button></div>
   <div class="foot col">${c ? `<div class="bgn"><b class="nm">${nm(c)}</b><span>${label(c)}${canF(c) ? `，${pwS(c)}` : ''}</span></div><div class="f4"><button class="btn b3" data-go="raise">照顧</button><button class="btn" data-a="tofight" ${males().includes(c) ? '' : 'disabled'}>上場</button><button class="btn b2" data-a="mate" ${mate ? '' : 'disabled'}>配對</button><button class="btn b2" data-a="sell1">賣出</button></div>` : '<div class="row"><button class="btn" data-go="go">去採集</button><button class="btn b2" data-go="shop">逛商城</button></div>'}</div>`;
 }
 async function ioDlg() {
@@ -560,12 +560,12 @@ async function claim(key) {
 }
 
 // ───── 飼育格擴充 ─────
-const SLOT_P = 10, SLOT_MAX = 500, slots = () => 200 + (S.slot || 0);
+const SLOT_G = 100, SLOT_N = 10, SLOT_MAX = 500, slots = () => 200 + (S.slot || 0); // 一次 10 格 100 鑽石；舊存檔的格數可能不是整十，最後不足 10 格時按比例收
 async function moreSlots() {
-  const lf = SLOT_MAX - slots(), mx = Math.min(lf, Math.floor(S.coin / SLOT_P)), tx = `每格 ${SLOT_P} 金幣，擴充後永久有效。現在有 ${slots()} 格，最多 ${SLOT_MAX} 格。`;
-  if (mx < 1) return dialog(`<h2>擴充飼育格</h2><p>${tx}</p><p>${lf <= 0 ? '已經擴充到上限了。' : '金幣不夠，先去賣幾隻甲蟲吧。'}</p>`, [['取消', 0, 'b2']]);
-  const n = await askN('擴充飼育格', SLOT_P, mx, tx, '格');
-  if (!n) return; S.coin -= n * SLOT_P; S.slot = (S.slot || 0) + n; coinSnd(); toast(`多了 ${n} 格，現在共 ${slots()} 格`); rePage(); coinUI(); save();
+  const n = Math.min(SLOT_N, SLOT_MAX - slots()), c = n * SLOT_G / SLOT_N, tx = `一次擴充 ${SLOT_N} 格，${SLOT_G} 鑽石，永久有效。現在有 ${slots()} 格，最多 ${SLOT_MAX} 格。`;
+  if (n <= 0 || (S.gem || 0) < c) return dialog(`<h2>擴充飼育格</h2><p>${tx}</p><p>${n <= 0 ? '已經擴充到上限了。' : `鑽石不夠，你有 ${S.gem || 0} 顆。`}</p>`, [['關上', 0, 'b2']]);
+  if (!await dialog(`<h2>擴充飼育格</h2><p>${tx}</p><p>你有 ${S.gem.toLocaleString('zh-TW')} 鑽石。</p>`, [[`擴充 ${n} 格：${c} 鑽石`, 1], ['取消', 0, 'b2']]) || (S.gem || 0) < c) return;
+  S.gem -= c; S.slot = (S.slot || 0) + n; logT(`擴充飼育格 ${n} 格：花 ${c} 鑽石`); coinSnd(); toast(`多了 ${n} 格，現在共 ${slots()} 格`); rePage(); coinUI(); save();
 }
 
 // ═════ 圖鑑 ═════
@@ -784,7 +784,7 @@ $('skip').onclick = () => { if (B && B.intro) B.skip = 1; };
 function fitScale() { for (const s of [B.me, B.op]) { const md = model(`${vk(s.b)}/m/adult`), r = clamp(s.b.size / 80, .4, 2); s.sc = .74 * Math.pow(r, .42); s.md = md; s.tip = md.info.len[1] * s.sc; s.home = 1.25 + s.tip * .5; } }
 const say = (t, s = '', sp) => { $('say').className = sp ? 'sp' : ''; $('say').innerHTML = t || s ? `<b>${t}</b><span>${s}</span>` : ''; };
 function hud() { [[B.me, 'h0'], [B.op, 'h1']].forEach(([s, id]) => { const p = clamp(s.hp / s.max) * 100; $(id).innerHTML = `<b>${s.nick ? `<span data-raw>${esc(s.nick)}</span>` : ''}${s.D.zh}${s.foe ? '<em>資訊</em>' : ''}</b><div class="hp ${p < 30 ? 'lo' : ''}"><u style="width:${p}%"></u></div><small>${Math.max(0, Math.ceil(s.hp))}／${s.max}</small> <span class="en" aria-label="鬥志 ${s.en}／3">${[0, 1, 2].map(i => `<u class="${i < s.en ? 'on' : ''}"></u>`).join('')}</span>${[['lock', '鬥志鎖住'], ['weak', '傷害減半'], ['bleed', '流血'], ['mute', '封必殺'], ['keep', '鬥志不減'], ['regen', '恢復'], ['imm', '免疫']].map(([k, t]) => s.st[k] ? `<em class="lk">${t} ${s.st[k]} 回合</em>` : '').join('')}${s.st.spw ? '<em class="lk">必殺技 −25%</em>' : ''}${s.st.free ? '<em class="lk">免疫負面效果</em>' : ''}${s.st.flo ? `<em class="lk">鬥志至少 ${s.st.flo} 格</em>` : ''}`; }); }
-const anim = (ms, f) => new Promise(r => { const t0 = FX.clock, d = REDUCE ? ms * .5 : ms; const go = () => { if (!B) return r(); const t = Math.min(1, (FX.clock - t0) / d); f(t); t < 1 ? requestAnimationFrame(go) : r(); }; go(); });
+const anim = (ms, f) => new Promise(r => { const t0 = FX.clock, d = REDUCE ? ms * .5 : ms; let ok = 0; const end = () => { ok = 1; clearInterval(iv); r(); }, iv = setInterval(() => { if (!ok && document.hidden) { if (B) f(1); end(); } }, 200); const go = () => { if (ok) return; if (!B) return end(); const t = Math.min(1, (FX.clock - t0) / d); f(t); t < 1 ? requestAnimationFrame(go) : end(); }; go(); }); // 畫面在背景時瀏覽器不跑動畫，直接跳到結尾，線上對手才不會一直等
 const TELL = ['壓低身體，六腳蓄力', '張開武器，左右試探', '前身抬高，像要鑽到下方'];
 function turn() {
   if (!B) return; if (B.pvp) return turnP(); if (B.rk?.k0 == 'sim') return turnS(); B.busy = false; const o = B.op; const w = o.D.hand.map((v, i) => o.st.seal === i ? 0 : v); if (o.en >= 3 && !o.st.mute) w[o.D.sk.h] += 7; B.oh = [0, 1, 2].includes(B.next) ? B.next : wpick([0, 1, 2], w); if (o.st.seal === B.oh) B.oh = (B.oh + 1) % 3; B.next = null;
@@ -794,7 +794,7 @@ function turn() {
   if (B.rk) { const b = B, t = $('hint').textContent; let left = 5; const tick = () => { if (B != b || b.busy) return clearInterval(b.iv); $('hint').textContent = `${t}　剩 ${left} 秒`; if (left-- <= 0) { clearInterval(b.iv); play(3); } }; clearInterval(b.iv); b.iv = setInterval(tick, 1000); tick(); }
 }
 const HX = i => HSV[i] || '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="4"/><path d="M24 14v11l7 5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>'; // 3 是超時沒出拳
-$('hg').onclick = e => { const b = e.target.closest('[data-h]'); if (b && B && !B.busy) play(+b.dataset.h); };
+$('hg').onclick = e => { const b = e.target.closest('[data-h]'); if (b && B && !B.busy) B.pvp ? goP(B, +b.dataset.h) : play(+b.dataset.h); };
 async function play(h) {
   clearInterval(B.iv); B.busy = true; $('hands').hidden = true; if (!$('dlg').hidden && $('dl').querySelector('.gupd')) $('dlg').hidden = true; if (B.pvp && !await swap(h)) return; (B.sum ||= { n: 0, d: [0, 0], m: [0, 0], sp: [0, 0] }).n++; const o = B.oh, me = B.me, op = B.op; me.st.seal = op.st.seal = null; me.pose.head = op.pose.head = 0; for (const c of ['剪刀', '石頭', '布']) { say(c + '…'); fx('count', ['剪刀', '石頭', '布'].indexOf(c)); await wait(230); if (!B) return; }
   const r = h == 3 || o == 3 ? h == o ? 0 : h == 3 ? 1 : 2 : (h - o + 3) % 3; // 0 平手, 2 贏(石0剪1布2: 石勝剪 => 0-1=-1→2), 1 輸
@@ -1114,13 +1114,15 @@ function startPvp(R, M_, O, real) {
   if (real?.st) real.food -= 12; FX.reset(); B = { pvp: R, n: 0, real, spar: true, me: side(M_.b, false), op: side(O.b, true), busy: true, shake: 0, t: 0, zoom: 1, pts: [] }; B.me.nick = M_.n; B.op.nick = O.n || '甲蟲玩家'; fitScale(); mode = 'battle'; $('bat').hidden = false; $('sheet').hidden = $('nav').hidden = $('top').hidden = true; hud(); $('hands').hidden = true; tune();
   intro();
 }
+// 真人對戰：時間到沒出拳就隨機出一拳，能出的拳機率相同。用實際時間倒數，切到背景再回來也不會重新算
+const rndH = b => pick([0, 1, 2].filter(i => i !== b.me.st.seal)), goP = (b, h) => play(h).catch(e => { console.error(e); if (B == b) finishP(-1); });
 function turnP() {
-  const b = B, K = B.me.D.sk, full = B.me.en >= 3 && !B.me.st.mute; B.n++; B.busy = false; let left = b.rk ? 5 : 20; const tick = () => { if (B != b || b.busy) return clearInterval(b.iv); $('hint').textContent = `選一拳，剩 ${left} 秒`; if (left-- <= 0) { clearInterval(b.iv); play(b.rk ? 3 : pick([0, 1, 2].filter(i => i !== b.me.st.seal))); } }; clearInterval(b.iv); b.iv = setInterval(tick, 1000); tick();
+  const b = B, K = B.me.D.sk, full = B.me.en >= 3 && !B.me.st.mute, T = b.rk ? 5 : 20; B.n++; B.busy = false; b.t0 = Date.now(); const tick = () => { if (B != b || b.busy) return clearInterval(b.iv); const left = Math.ceil(T - (Date.now() - b.t0) / 1000); $('hint').textContent = `選一拳，剩 ${Math.max(0, left)} 秒`; if (left <= 0) { clearInterval(b.iv); toast('時間到，隨機出了一拳', 1500); goP(b, rndH(b)); } }; clearInterval(b.iv); b.iv = setInterval(tick, 500); tick();
   $('hg').innerHTML = [0, 1, 2].map(i => `<button class="h ${full && K.h == i ? 'sp' : ''}" data-h="${i}" ${B.me.st.seal === i ? 'disabled' : ''}>${HSV[i]}<b>${HANDS[i]}</b><span>${full && K.h == i ? K.n : MOVES[i]}</span></button>`).join(''); say(''); $('hands').hidden = false; hud();
 }
 async function swap(h) { // 和對手交換出拳；失敗時直接結束這一場
-  const b = B; clearInterval(b.iv); say('等對手出拳'); try { const q = await Net.turn(b.pvp, b.n, h, () => B == b); if (B != b) return false; if (b.op.st.seal === q.o || q.o == 3 && !b.rk) throw { code: 'CHEAT' }; b.oh = q.o; b.rg = rng(q.seed); b.log = (b.log || '') + h + q.o; return true; }
-  catch (e) { if (B == b) finishP(['LEFT', 'GAVE', 'CHEAT'].includes(e.code) ? 1 : -1, e.code == 'GAVE' ? '對手投降了，這場算你贏。' : e.code == 'LEFT' ? '對手離開了，這場算你贏。' : e.code == 'CHEAT' ? '對手的資料不正確，這場算你贏。' : '連線中斷，這場不計勝負。', ['LEFT', 'GAVE'].includes(e.code) ? b.op : null); return false; }
+  const b = B; clearInterval(b.iv); say('等對手出拳'); try { const q = await Net.turn(b.pvp, b.n, h, () => B == b, b.t0, b.rk ? 25000 : 40000, n => { if (B == b) say('等對手出拳', n > 0 ? `最多再等 ${n} 秒` : ''); }); if (B != b) return false; if (b.op.st.seal === q.o || q.o == 3 && !b.rk) throw { code: 'CHEAT' }; b.oh = q.o; b.rg = rng(q.seed); b.log = (b.log || '') + h + q.o; return true; }
+  catch (e) { if (B == b) finishP(e.code == 'LATE' ? 0 : ['LEFT', 'GAVE', 'CHEAT'].includes(e.code) ? 1 : -1, e.code == 'LATE' ? '離開遊戲太久，這場算輸。' : e.code == 'GAVE' ? '對手投降了，這場算你贏。' : e.code == 'LEFT' ? '對手離開了，這場算你贏。' : e.code == 'CHEAT' ? '對手的資料不正確，這場算你贏。' : '連線中斷，這場不計勝負。', ['LEFT', 'GAVE'].includes(e.code) ? b.op : null); return false; }
 }
 async function finishP(w, why = '', run) { // 1 贏、0 輸、.5 同時倒下、-1 不計；run：逃走的那一方
   if (B.rk) return finishR(w < 0 ? 0 : w, w < 0 ? '連線中斷，這場算輸。' : why, run);
@@ -1190,7 +1192,7 @@ function uiRank() {
 }
 const rkRule = () => dialog(`<h2>排位賽規則</h2><p class="sm">模擬對戰和手動對戰的積分、排行榜、獎勵分開計算。活體和標本都能上場。</p>
   <table class="rkt"><tr><th>牌位</th><th>分數</th><th>勝</th><th>敗</th><th>獎勵鑽石</th></tr>${RKT.map((t, i) => `<tr><td>${tierB(t[1])}</td><td>${sNum(t[1])}</td><td>+${RKW[i][0]}</td><td>−${RKW[i][1]}</td><td>${sNum(RKG[i])}</td></tr>`).reverse().join('')}</table>
-  <ul class="rku"><li>對手每高一階，贏的分數多 10%，輸的分數少 10%。</li><li>對手每低一階，輸的分數多 10%。</li><li>猜拳平手時，雙方各扣對方攻擊力 10% 的生命值。</li><li>一擊決勝的效果在排位賽無效，鬥志果凍等道具也不能用。</li><li>中途離開或自己斷線算輸；雙方同時倒下不計分。</li><li>找不到其他玩家時，由電腦對手或其他玩家登錄的甲蟲應戰。</li><li>精英每滿 7 天沒比賽扣 300 分，掉出精英就停止。</li><li>每月 1 日 00:00（台灣時間）結算，賽季最後 5 分鐘不能開打。</li><li>精英前 10 名另外獲得：第 1 名 3,000、第 2 名 2,500、第 3 名 2,000、第 4 到 10 名 1,500 鑽石。</li><li>換季後，4,000 分以上回到 4,000 分，其他人回到 500 分。</li><li>至少打一場才有獎勵。季前賽不發獎勵。</li><li>每場的時間、對手、勝負、積分和雙方甲蟲數值會記錄 60 天，供官方查核。</li></ul>`, [['知道了', 0]]);
+  <ul class="rku"><li>對手每高一階，贏的分數多 10%，輸的分數少 10%。</li><li>對手每低一階，輸的分數多 10%。</li><li>猜拳平手時，雙方各扣對方攻擊力 10% 的生命值。</li><li>一擊決勝的效果在排位賽無效，鬥志果凍等道具也不能用。</li><li>手動對戰遇到真人時，5 秒內沒出拳會隨機出一拳；遇到電腦則算輸那一回合。</li><li>對手超過 25 秒沒有回應，算你贏。</li><li>中途離開或自己斷線算輸；雙方同時倒下不計分。</li><li>找不到其他玩家時，由電腦對手或其他玩家登錄的甲蟲應戰。</li><li>精英每滿 7 天沒比賽扣 300 分，掉出精英就停止。</li><li>每月 1 日 00:00（台灣時間）結算，賽季最後 5 分鐘不能開打。</li><li>精英前 10 名另外獲得：第 1 名 3,000、第 2 名 2,500、第 3 名 2,000、第 4 到 10 名 1,500 鑽石。</li><li>換季後，4,000 分以上回到 4,000 分，其他人回到 500 分。</li><li>至少打一場才有獎勵。季前賽不發獎勵。</li><li>每場的時間、對手、勝負、積分和雙方甲蟲數值會記錄 60 天，供官方查核。</li></ul>`, [['知道了', 0]]);
 async function rkFoe(k, sid, s) { // 對手：分數接近的玩家登錄的甲蟲；人數太少時混入電腦對手
   let o = {}; try { o = { ...await Net.rankNear(k, sid, s, 1), ...await Net.rankNear(k, sid, s, 0) }; } catch (e) { }
   const C = rkSort(o, Net.now()).filter(q => q.u != Net.me().uid).map(q => { try { return { ...foeOf(q.p, 1), n: q.n || '甲蟲玩家', s: q.s, u: q.u, p: q.p }; } catch (e) { return null; } }).filter(Boolean).sort((a, b) => Math.abs(a.s - s) - Math.abs(b.s - s)).slice(0, 8), D = C.length > 1 ? C.filter(q => q.u != RQ.last[k]) : C;

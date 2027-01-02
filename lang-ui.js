@@ -1359,4 +1359,14 @@ BE-KUWA 紀錄最大 184.3 mm，遊戲的飼育上限是 190.0 mm。雄蟲 180 m
 還沒有紀錄。|No records yet.|まだ記録がありません。
 蟄伏中|Resting|休眠中
 {0} mm，戰力 {1}，{2} 隻要照顧|{0} mm, rating {1}, {2} need care|{0} mm、戦力 {1}、{2}匹が要世話
+一次擴充 {0} 格，{1} 鑽石，永久有效。現在有 {2} 格，最多 {3} 格。|Each upgrade adds {0} slots for {1} diamonds and is permanent. You have {2} slots, up to {3}.|1回で{0}枠、{1}ダイヤ。ずっと有効です。現在{2}枠、最大{3}枠。
+鑽石不夠，你有 {0} 顆。|Not enough diamonds. You have {0}.|ダイヤが足りません。所持 {0}。
+你有 {0} 鑽石。|You have {0} diamonds.|所持 {0}ダイヤ。
+擴充 {0} 格：{1} 鑽石|Add {0} slots: {1} diamonds|{0}枠増やす：{1}ダイヤ
+擴充飼育格 {0} 格：花 {1} 鑽石|Added {0} slots for {1} diamonds|飼育枠を{0}増やした：{1}ダイヤ
+時間到，隨機出了一拳|Time's up. A random move was played|時間切れ。ランダムで手を出しました
+最多再等 {0} 秒|Up to {0} more seconds|あと最大{0}秒待ちます
+離開遊戲太久，這場算輸。|You were away too long. This counts as a loss.|長く離れていたため、この試合は負けです。
+手動對戰遇到真人時，5 秒內沒出拳會隨機出一拳；遇到電腦則算輸那一回合。|In manual battles against a real player, a random move is played if you do not choose within 5 seconds. Against the computer you lose that round.|手動対戦で相手がプレイヤーのとき、5秒以内に選ばないとランダムで手が出ます。相手がコンピューターならその回合は負けです。
+對手超過 25 秒沒有回應，算你贏。|If your opponent does not respond for over 25 seconds, you win.|相手が25秒以上応答しないと、あなたの勝ちです。
 `);

@@ -58,11 +58,12 @@ const Net = (() => {
       db('DELETE', q).catch(() => { }); return null;
     },
     // 一回合：先交換雜湊，再公開出拳，誰都不能看完對方再決定。傳回 {o: 對手的拳, seed}
-    async turn(R, n, h, live) {
+    async turn(R, n, h, live, t0 = Date.now(), max = 60000, tell = () => { }) { // t0：這回合開始的時間；max：從回合開始最多等對手多久
       const o = R.s == 'a' ? 'b' : 'a', salt = [...crypto.getRandomValues(new Uint8Array(12))].map(x => x.toString(16).padStart(2, '0')).join(''), mine = `${h}:${salt}`;
       const put = async (p, v) => { for (let i = 0; ; i++) try { return await db('PUT', p, v); } catch (e) { if (e.code == 'DENY' && i && await db('GET', p).catch(() => 0) === v) return; if (i > 5) throw err('NET'); await wait(900); } };
-      const see = async (p, ms) => { const t = Date.now(); let ok = Date.now(); while (live()) { try { const x = await db('GET', `rooms/${R.r}`); ok = Date.now(); if (!x) throw err('LEFT'); if (x[p]?.[n]?.[o]) return x[p][n][o]; if (x.q?.[o]) throw err(x.q[o] == 2 ? 'GAVE' : 'LEFT'); } catch (e) { if (e.code == 'LEFT' || e.code == 'GAVE' || e.code == 'OUT') throw e; if (e.code == 'DENY') throw err('LEFT'); if (Date.now() - ok > 25000) throw err('NET'); } if (Date.now() - t > ms) throw err('LEFT'); await wait(800); } throw err('QUIT'); };
-      await put(`rooms/${R.r}/c/${n}/${R.s}`, await N.hash(mine)); const c = await see('c', 60000); await put(`rooms/${R.r}/v/${n}/${R.s}`, mine); const v = await see('v', 25000);
+      let at = t0, late = 0; const beat = g => { if (Date.now() - at > g) late = 1; at = Date.now(); }, lim = max / 2.5 + 8000; // 兩步之間隔太久，代表自己的遊戲被切到背景
+      const see = async (p, t, ms) => { let ok = Date.now(); while (live()) { beat(lim); tell(Math.ceil((t + ms - Date.now()) / 1000)); try { const x = await db('GET', `rooms/${R.r}`); ok = Date.now(); if (!x) throw err(late ? 'LATE' : 'LEFT'); if (x.q?.[o] == 1 && (late || p == 'c' && x.c?.[n]?.[o])) throw err('LATE'); if (x[p]?.[n]?.[o]) return x[p][n][o]; if (x.q?.[o]) throw err(x.q[o] == 2 ? 'GAVE' : 'LEFT'); } catch (e) { if (['LEFT', 'GAVE', 'OUT', 'LATE'].includes(e.code)) throw e; if (e.code == 'DENY') throw err(late ? 'LATE' : 'LEFT'); if (Date.now() - ok > 25000) throw err('NET'); } if (Date.now() - at > lim) continue; if (Date.now() - t > ms) throw err('LEFT'); await wait(800); } throw err('QUIT'); };
+      beat(lim); await put(`rooms/${R.r}/c/${n}/${R.s}`, await N.hash(mine)); const c = await see('c', t0, max); await put(`rooms/${R.r}/v/${n}/${R.s}`, mine); beat(lim); const v = await see('v', Date.now(), 20000);
       if (typeof v != 'string' || !/^[0-3]:[0-9a-f]{24}$/.test(v) || await N.hash(v) !== c) throw err('CHEAT');
       const s = await N.hash(R.s == 'a' ? mine + v : v + mine); return { o: +v[0], seed: parseInt(s.slice(0, 8), 16) };
     },

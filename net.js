@@ -1,5 +1,5 @@
 // 線上服務（Firebase REST）：帳號、雲端存檔、玩家配對。FBASE 兩格填好才會啟用；網頁用的 apiKey 本來就是公開識別碼，權限由資料庫規則把關
-const FBASE = { key: 'AIzaSyD3RY74cRhKLMJThs2DNBRpqFWT76j0-xo', url: 'https://beetle-forest-default-rtdb.firebaseio.com' };
+const FBASE = { key: '', url: '' };
 const Net = (() => {
   const KEY = 'beetle-forest-acct', T0 = window.__FB || {}, cfg = { key: T0.key || FBASE.key, url: (T0.url || FBASE.url).replace(/\/$/, ''), id: T0.id || 'https://identitytoolkit.googleapis.com/v1', tk: T0.tk || 'https://securetoken.googleapis.com/v1' };
   let A = null, tok = '', exp = 0; try { A = JSON.parse(localStorage.getItem(KEY)); } catch (e) { }

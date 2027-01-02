@@ -1204,4 +1204,132 @@ BE-KUWA 紀錄最大 184.3 mm，遊戲的飼育上限是 190.0 mm。雄蟲 180 m
 對手陷進地面，爬不起來了|The rival is stuck in the ground and cannot get up|相手は地面にめり込んで動けない
 開戰！|Fight!|いざ勝負！
 點一下跳過|Tap to skip|タップでスキップ
+回上一頁|Back|戻る
+金幣與鑽石，前往商城|Coins and gems, go to the shop|コインとダイヤ、ショップへ
+{0}，{1} 個新項目|{0}, {1} new|{0}、新着{1}件
+公告|News|お知らせ
+商城|Shop|ショップ
+包包|Bag|バッグ
+市場|Market|市場
+飼料|Feed|エサ
+我的甲蟲|My beetles|マイ甲虫
+擂台／模擬／手動／線上|Arena / ranked / online|闘技場・ランク・対人
+道具、飼料、買賣甲蟲|Items, feed, beetles|道具・エサ・甲虫の売買
+道具與抽獎券|Items and tickets|道具とくじ券
+抽出一隻成蟲|Draw an adult|成虫を1匹
+有 {0} 張抽獎券|{0} tickets|くじ券{0}枚
+模擬對戰與手動對戰|Simulated and manual battles|シミュと手動
+查看名次|View ranks|順位を見る
+排位 {0}|Rank: {0}|ランク {0}
+{0} mm，戰力 {1}|{0} mm, rating {1}|{0} mm、戦力 {1}
+戰力 {0}|Rating {0}|戦力 {0}
+到森林裡找第一隻甲蟲|Find your first beetle in the forest|森で最初の1匹を見つけよう
+飼育中 {0} 隻|Raising {0}|飼育中 {0}匹
+更新內容與活動|Updates and events|更新内容とイベント
+更新|Update|更新
+調整|Balance|調整
+新|New|新
+大廳、包包和公告上線|Lobby, bag and news are here|ロビー・バッグ・お知らせを追加
+進遊戲會先看到大廳。道具、飼料和抽獎券都收在包包裡，可以直接使用。|The game now opens in the lobby. Items, feed and tickets are all in the bag and can be used from there.|ゲームを開くとロビーが表示されます。道具・エサ・くじ券はバッグにまとまり、そのまま使えます。
+甲蟲照片改成九宮格|Beetle photos in a 3-wide grid|甲虫の写真を3列表示に
+商城、市場和我的甲蟲都改成一排三張照片，比較好挑。|The shop, market and My beetles now show three photos per row, so it is easier to choose.|ショップ・市場・マイ甲虫が1列3枚になり、選びやすくなりました。
+長戟大兜蟲原名亞種體長上限 190 mm|Nominate Hercules beetle size limit: 190 mm|ヘラクレス原名亜種の体長上限は190 mm
+雄蟲 180 mm 以上羽化容易失敗，越長越難成功。|Males of 180 mm or more often fail to emerge, and the longer they are the harder it gets.|オスは180 mm以上になると羽化に失敗しやすく、長いほど難しくなります。
+排位賽單場加分上限 320 分|Ranked: at most 320 points per win|ランク戦の1勝の加点は最大320点
+贏牌位高很多的對手時，一場最多加 320 分。|Beating a much higher-ranked opponent gives at most 320 points.|ずっと上のランクの相手に勝っても、1戦の加点は最大320点です。
+對戰次數不再提高戰力|Battles no longer raise power|対戦回数で戦力は上がらなくなりました
+勝場多的個體，售價仍然比較高。|Beetles with more wins still sell for more.|勝ち数の多い個体は、今も高く売れます。
+官方贈禮請到設定按「領取贈禮」。|For official gifts, go to Settings and press "Claim gift".|公式ギフトは設定の「ギフトを受け取る」から受け取れます。
+點一格看說明，直接使用|Tap an item to read and use it|タップで説明、そのまま使えます
+抽 1 次|Draw 1|1回引く
+抽 10 次|Draw 10|10回引く
+抽 1 次，只會抽出 {0} 級的甲蟲|One draw, {0} beetles only|1回分。{0}級の甲虫だけが出ます
+抽到的甲蟲會放進「我的甲蟲」。|The beetle goes to My beetles.|当たった甲虫は「マイ甲虫」に入ります。
+選擇幼蟲|Choose larvae|幼虫を選ぶ
+每隻用 1 份，可以一次選多隻。|One portion each. You can pick several.|1匹に1つ。まとめて選べます。
+選擇成蟲|Choose an adult|成虫を選ぶ
+每隻最多用 2 份。|At most 2 per beetle.|1匹に2つまで。
+更換指定|Change target|指定を変える
+已指定{0}，進森林時才會消耗。|Target: {0}. Used when you enter the forest.|{0}を指定中。森に入るときに使います。
+選好之後就帶你去挑採集地。|After choosing, you pick where to go.|選んだら採集地の選択に進みます。
+取消使用|Cancel|使うのをやめる
+下次採集使用|Use on next trip|次の採集で使う
+下一場擂台使用|Use in next arena fight|次の闘技場で使う
+已經準備好，進森林時會自動消耗。|Ready. Used when you enter the forest.|準備完了。森に入ると使われます。
+進森林時才會消耗。|Used when you enter the forest.|森に入るときに使います。
+已經準備好，開打時會自動消耗。|Ready. Used when the fight starts.|準備完了。対戦開始で使われます。
+只在擂台和練習賽有效，開打時才會消耗。|Arena and practice only. Used when the fight starts.|闘技場と練習試合だけで有効。対戦開始で使われます。
+{0}，{1} 份|{0}, {1}|{0}、{1}個
+{0} 份|×{0}|{0}個
+有 {0} 份|Have {0}|所持 {0}
+這次使用|Using now|今回使う
+使用中|In use|使用中
+這一類目前沒有東西。|Nothing in this category.|この種類はまだありません。
+包包是空的。完成任務可以拿到道具和抽獎券，也可以到商城買。|Your bag is empty. Get items and tickets from tasks, or buy items in the shop.|バッグは空です。任務で道具やくじ券がもらえます。ショップでも買えます。
+去解任務|Go to tasks|任務へ
+去商城買|Go to shop|ショップへ
+給哪一隻？|Which beetle?|どの子に使う？
+剩餘壽命短的排在前面。|Shortest remaining life first.|残りの寿命が短い順です。
+剩 {0} 天|{0} days left|残り{0}日
+沒有可以使用的成蟲|No adult can use this|使える成虫がいません
+飼育架是空的。到森林裡找成蟲或幼蟲，帶回來就能開始養。|The shelf is empty. Find adults or larvae in the forest and bring them home.|飼育棚は空です。森で成虫や幼虫を見つけて連れ帰りましょう。
+照顧|Care|世話
+上場|Fight|出場
+配對|Pair|ペア
+賣出|Sell|売る
+派去對戰|Send to battle|対戦に出す
+逛商城|Visit shop|ショップへ
+看飼育架|See shelf|飼育棚へ
+只有開始進食的成年雄蟲才能上場|Only feeding adult males can fight|後食を始めたオスの成虫だけが出場できます
+再過 {0} 天換一批活體|New beetles in {0} days|あと{0}日で入れ替え
+一份給一隻幼蟲用 30 天，期滿時有機會讓體重額外增加 5%：初級 1%、中級 2%、高級 3%。|One portion lasts one larva 30 days, with a chance of 5% extra weight at the end: basic 1%, medium 2%, high 3%.|1つで幼虫1匹が30日使えます。使い終わると体重が5%増えることがあります（初級1%・中級2%・高級3%）。
+各種血統主要在這裡和市場的商店標案買得到。|Bloodlines are mostly sold here and in the market's shop auctions.|血統個体は主にここと、市場のショップ競売で買えます。
+換一批|Refresh|入れ替え
+今天還能零售 {0}／{1} 隻，批發不限數量。點照片可以一次選多隻。|Retail left today: {0}/{1}. Bulk has no limit. Tap photos to pick several.|今日の小売は残り{0}／{1}匹。卸売は無制限。写真をタップしてまとめて選べます。
+成蟲越接近該種的最大體長越值錢，飼育週期越長、勝場越多也越貴。野生個體比飼育品貴：{0}；列入保育名單的種類再乘 {1}。|Adults are worth more the closer they are to the species' maximum length, and with longer rearing cycles and more wins. Wild beetles cost more than captive ones: {0}. Protected species are multiplied by {1}.|成虫は種の最大体長に近いほど高く、飼育期間が長いほど、勝ち数が多いほど高値になります。野生個体は飼育品より高値：{0}。保護種はさらに{1}倍。
+已選 {0} 隻|{0} selected|{0}匹を選択
+零售共 {0} 金幣|Retail {0} coins|小売 {0}コイン
+零售今天只剩 {0} 隻|Only {0} retail left|小売は残り{0}匹
+批發 {0}|Bulk {0}|卸売 {0}
+減 1|Minus 1|1減らす
+加 1|Plus 1|1増やす
+加 10|+10|+10
+和其他玩家買賣、競標|Trade and bid with players|プレイヤーと売買・競売
+性別和體型隨機，十連抽保證至少 1 隻 SR 級以上。同一級裡每種機率相同；保育類、各種血統和青藍型態不在獎池裡。|Sex and size are random. Ten draws guarantee at least one SR or better. Every species in a tier is equally likely. Protected species, bloodlines and blue forms are not in the pool.|性別と大きさはランダム。10連でSR以上が1匹以上確定。同じ級の中の確率は同じです。保護種・血統・ブルー型は出ません。
+用抽獎券抽|Use a ticket|くじ券で引く
+{0} 級|{0}|{0}級
+完成任務可以拿到抽獎券，每一級的券只會抽出那一級的甲蟲。|Earn tickets from tasks. Each ticket draws only its own tier.|くじ券は任務でもらえます。券の級と同じ級の甲虫だけが出ます。
+每日|Daily|毎日
+每週|Weekly|毎週
+長期|Long-term|長期
+每日 {0}|Daily {0}|毎日 {0}
+每週 {0}|Weekly {0}|毎週 {0}
+長期 {0}|Long-term {0}|長期 {0}
+還沒遇見|Not yet met|未発見
+上一種|Previous species|前の種
+下一種|Next species|次の種
+換一隻|Change|交代
+換一隻上場|Choose a fighter|出場する甲虫を選ぶ
+依綜合戰力由高到低|Highest rating first|総合戦力の高い順
+{0} mm，綜合戰力 {1}，標本|{0} mm, rating {1}, specimen|{0} mm、総合戦力 {1}、標本
+第 {0} 位對手：{1}（{2}）|Opponent {0}: {1} ({2})|{0}人目の相手：{1}（{2}）
+排位賽。自動出拳，每 3 秒一回合|Ranked. Auto hands, one round every 3 s|ランク戦。自動で手を出し、3秒で1ラウンド
+排位賽。自己選拳，每回合 5 秒|Ranked. You choose, 5 s per round|ランク戦。自分で選ぶ、1ラウンド5秒
+和其他玩家即時配對，不影響積分|Live matches, no effect on points|他のプレイヤーと対戦。ポイントに影響なし
+登入帳號後才能參加。|Log in to take part.|ログインすると参加できます。
+這個版本沒有連線功能，請用網站版。|This version is offline. Please use the website.|この版はオフラインです。ウェブ版を使ってください。
+需要網站版|Website only|ウェブ版のみ
+每天前 {0} 場有金幣，贏 {1}、輸 {2}。|Coins for the first {0} matches a day: win {1}, lose {2}.|1日{0}戦までコインがもらえます。勝ち{1}、負け{2}。
+打贏這一關可得 {0} 金幣。練習賽獲勝得 20 金幣。|Win this stage for {0} coins. Practice wins give 20.|この相手に勝つと{0}コイン。練習試合の勝利は20コイン。
+全部過關後，每勝一場可得 100 金幣。練習賽獲勝得 20 金幣。|After clearing all stages each win gives 100 coins. Practice wins give 20.|全員に勝った後は1勝100コイン。練習試合の勝利は20コイン。
+石頭衝撞贏剪刀，剪刀夾擊贏布，布翻摔贏石頭。每種甲蟲有自己愛出的拳，觀察對手架勢再決定。|Rock beats scissors, scissors beat paper, paper beats rock. Each species has a favourite hand, so watch its stance.|グーはチョキに、チョキはパーに、パーはグーに勝ちます。種ごとに出しやすい手があるので、構えをよく見て決めましょう。
+挑戰第 {0} 位|Challenge no. {0}|{0}人目に挑戦
+開始配對|Find a match|対戦相手を探す
+去打一場|Go fight|対戦する
+積分賽|Ranked season|ランク戦
+出發去{0}|Go: {0}|{0}へ出発
+換個時段再出發|Try another time of day|時間帯を変えて出発
+飼育架空位不夠，需要 {0} 格。可以先賣掉幾隻，或到「我的甲蟲」擴充|Not enough shelf space: {0} needed. Sell some, or expand in My beetles|飼育棚の空きが足りません（{0}枠必要）。売るか「マイ甲虫」で拡張してください
+今天還能零售 {0}／{1} 隻，批發不限數量。想拿更高的價錢，可以到市場的商店標案。|Retail left today: {0}/{1}. Bulk has no limit. For a better price, try the market's shop auctions.|今日の小売は残り{0}／{1}匹。卸売は無制限。もっと高く売りたいときは市場のショップ競売へ。
+信件|Mail|受信箱
 `);
